@@ -179,10 +179,10 @@
   "timeline-title": "Linha do tempo",
   "tab-textos-title": "Textos sobre Panahi",
   "tab-noticias-title": "Notícias",
-  "tl1-text": "<span style=\"color: rgb(0, 0, 0);\">Jafar Panahi nasce em Mianeh, no noroeste do Irã.</span>",
+  "tl1-text": "<span style=\"color: rgb(212, 215, 223);\">Jafar Panahi nasce em Mianeh, no noroeste do Irã.</span>",
   "tl2-text": "Começa a trabalhar como assistente de direção de Abbas Kiarostami.",
   "tl3-text": "Estreia na direção com \"O Balão Branco\", vencedor da Caméra d'Or em Cannes.",
-  "home-eyebrow": "ACERVO DIGITAL",
+  "home-eyebrow": "<span style=\"color: rgb(245, 158, 11);\">ACERVO DIGITAL</span>",
   "__align__home-eyebrow": "left",
   "videos-title": "<span style=\"color: rgb(232, 236, 244);\">Vídeos</span>",
   "__box_color__": "#141d2e",
@@ -231,5 +231,11 @@
   "__link__film5-letterboxd": "https://letterboxd.com/film/akharin-emtehan/",
   "__link__film4-letterboxd": "https://letterboxd.com/film/the-friend-1992/",
   "__link__film2-letterboxd": "https://letterboxd.com/film/yarali-bashlar/",
-  "__link__film1-letterboxd": "https://letterboxd.com/film/the-second-look/"
+  "__link__film1-letterboxd": "https://letterboxd.com/film/the-second-look/",
+  "__tl_dot_color__": "#f59e0b",
+  "__tl_date_color__": "#38bdf8",
+  "__tl_text_color__": "#cbd5e1",
+  "tl3-date": "1995",
+  "tl7-date": "2022",
+  "tl6-date": "2015"
 }
