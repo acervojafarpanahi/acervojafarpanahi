@@ -18,8 +18,10 @@ header{position:sticky;top:0;z-index:10;background:var(--bg-translucent);border-
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;color:var(--primary);letter-spacing:.5px}
 .logo-img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:block;flex-shrink:0}
 .nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap;align-items:center}
-.nav-links a{color:var(--muted);transition:color .2s;font-weight:600}
-.nav-links a:hover{color:var(--primary);text-decoration:none}
+.nav-links a{color:var(--muted);transition:color .2s;font-weight:600;display:inline-block;position:relative;padding-bottom:4px;text-decoration:none}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .22s ease}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--primary);text-decoration:none}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1)}
 .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:1.5rem;padding:.25rem .6rem;border-radius:8px;cursor:pointer}
 section{padding:4.5rem 0;position:relative;border-top:1px solid var(--border)}
 #inicio{border-top:none;padding-top:3rem}
@@ -371,7 +373,7 @@ body.edit-mode .synopsis-btn{cursor:text}
 <div class="home-photo">
 <figure style="margin:0;">
 <img data-key="home-photo" data-resize-key="home-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Jafar_Panahi_2018.jpg/440px-Jafar_Panahi_2018.jpg" alt="Foto de Jafar Panahi" />
-<figcaption class="caption" data-key="home-photo-caption">Jafar Panahi, 2018. Foto: Wikimedia Commons.</figcaption>
+<figcaption class="caption" data-key="home-photo-caption" data-resize-key="home-photo-caption">Jafar Panahi, 2018. Foto: Wikimedia Commons.</figcaption>
 </figure>
 </div>
 </div>
@@ -638,6 +640,7 @@ body.edit-mode .synopsis-btn{cursor:text}
 <div class="image-modal-body">
 <div class="size-modal-row"><label for="sizeWidthInput">Largura</label><input type="number" id="sizeWidthInput" min="0" step="10" placeholder="auto" /><span class="size-unit">px</span><button type="button" id="sizeWidthAuto" class="size-auto-btn">Auto</button></div>
 <div class="size-modal-row"><label for="sizeHeightInput">Altura</label><input type="number" id="sizeHeightInput" min="0" step="10" placeholder="auto" /><span class="size-unit">px</span><button type="button" id="sizeHeightAuto" class="size-auto-btn">Auto</button></div>
+<div class="size-modal-row" id="sizeFontRow" style="display:none"><label for="sizeFontInput">Fonte</label><input type="number" id="sizeFontInput" min="1" step="1" placeholder="padrão" /><span class="size-unit">px</span><button type="button" id="sizeFontAuto" class="size-auto-btn">Auto</button></div>
 <div class="size-modal-row"><label for="sizeXInput">Mover X</label><input type="number" id="sizeXInput" step="10" placeholder="0" /><span class="size-unit">px</span><button type="button" id="sizeXAuto" class="size-auto-btn">0</button></div>
 <div class="size-modal-row"><label for="sizeYInput">Mover Y</label><input type="number" id="sizeYInput" step="10" placeholder="0" /><span class="size-unit">px</span><button type="button" id="sizeYAuto" class="size-auto-btn">0</button></div>
 <p class="image-modal-hint">💡 Deixe um campo em branco (ou clique em <strong>Auto</strong>/<strong>0</strong>) para o navegador decidir.</p>
@@ -738,7 +741,7 @@ function setElementTransform(el,x,y){
     if(btn)btn.style.transform=tr;
   }
 }
-function applySizes(p,l){document.querySelectorAll("[data-resize-key]").forEach(el=>{const k=SIZE_PREFIX+el.dataset.resizeKey;const s=(isEditor&&l[k]!==undefined)?l[k]:p&&p[k];if(!s)return;if("width"in s){el.style.width=s.width||"";el.style.maxWidth=s.width?"none":""}if("height"in s){el.style.height=s.height||"";el.style.maxHeight=s.height?"none":""}if(s.offsetX!==undefined||s.offsetY!==undefined){const x=parseFloat(s.offsetX)||0;const y=parseFloat(s.offsetY)||0;setElementTransform(el,x,y)}})}
+function applySizes(p,l){document.querySelectorAll("[data-resize-key]").forEach(el=>{const k=SIZE_PREFIX+el.dataset.resizeKey;const s=(isEditor&&l[k]!==undefined)?l[k]:p&&p[k];if(!s)return;if("width"in s){el.style.width=s.width||"";el.style.maxWidth=s.width?"none":""}if("height"in s){el.style.height=s.height||"";el.style.maxHeight=s.height?"none":""}if("fontSize"in s){el.style.fontSize=s.fontSize||""}if(s.offsetX!==undefined||s.offsetY!==undefined){const x=parseFloat(s.offsetX)||0;const y=parseFloat(s.offsetY)||0;setElementTransform(el,x,y)}})}
 function applyLinkEdits(p,l){document.querySelectorAll("[data-link-key]").forEach(a=>{const k=LINK_PREFIX+a.dataset.linkKey;const v=(isEditor&&l[k]!==undefined)?l[k]:p&&p[k];if(v!==undefined)a.href=v})}
 function applyAlignEdits(p,l){document.querySelectorAll("[data-key]:not(img)").forEach(el=>{const k=ALIGN_PREFIX+el.dataset.key;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);if(v)el.style.textAlign=v})}
 function applyFontSizes(p,l){document.querySelectorAll("[data-key]:not(img)").forEach(el=>{const k=FONT_PREFIX+el.dataset.key;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);if(v)el.style.fontSize=v})}
@@ -1233,23 +1236,26 @@ const sizeModal=document.getElementById("sizeModal");
 const sizeModalTitle=document.getElementById("sizeModalTitle");
 const sizeWidthInput=document.getElementById("sizeWidthInput");
 const sizeHeightInput=document.getElementById("sizeHeightInput");
+const sizeFontRow=document.getElementById("sizeFontRow");
+const sizeFontInput=document.getElementById("sizeFontInput");
 const sizeXInput=document.getElementById("sizeXInput");
 const sizeYInput=document.getElementById("sizeYInput");
 function parseTransformOffset(tr){if(!tr)return{x:0,y:0};const m=tr.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);if(m)return{x:parseFloat(m[1]),y:parseFloat(m[2])};return{x:0,y:0}}
-function openSizeModal(el){currentSizeEl=el;const r=el.getBoundingClientRect();sizeWidthInput.value=el.style.width?parseInt(el.style.width,10):Math.round(r.width);sizeHeightInput.value=el.style.height?parseInt(el.style.height,10):Math.round(r.height);const off=parseTransformOffset(el.style.transform);sizeXInput.value=off.x||"";sizeYInput.value=off.y||"";sizeOrig={width:el.style.width,height:el.style.height,maxWidth:el.style.maxWidth,maxHeight:el.style.maxHeight,transform:el.style.transform};sizeModalTitle.textContent="Alterar tamanho e posição: "+(el.dataset.resizeKey||"elemento");sizeModal.classList.add("open")}
+function openSizeModal(el){currentSizeEl=el;const r=el.getBoundingClientRect();const isCaption=el.dataset.resizeKey==="home-photo-caption";sizeWidthInput.value=el.style.width?parseInt(el.style.width,10):Math.round(r.width);sizeHeightInput.value=el.style.height?parseInt(el.style.height,10):(isCaption?"":Math.round(r.height));sizeFontRow.style.display=isCaption?"flex":"none";sizeFontInput.value=isCaption?Math.round(parseFloat(getComputedStyle(el).fontSize)||14):"";const off=parseTransformOffset(el.style.transform);sizeXInput.value=off.x||"";sizeYInput.value=off.y||"";sizeOrig={width:el.style.width,height:el.style.height,maxWidth:el.style.maxWidth,maxHeight:el.style.maxHeight,fontSize:el.style.fontSize,transform:el.style.transform};sizeModalTitle.textContent="Alterar tamanho e posição: "+(el.dataset.resizeKey||"elemento");sizeModal.classList.add("open")}
 function closeSizeModal(){sizeModal.classList.remove("open");currentSizeEl=null;sizeOrig=null}
-function previewSize(){if(!currentSizeEl)return;const w=sizeWidthInput.value.trim();const h=sizeHeightInput.value.trim();const x=sizeXInput.value.trim();const y=sizeYInput.value.trim();if(w){currentSizeEl.style.width=w+"px";currentSizeEl.style.maxWidth="none"}else{currentSizeEl.style.width="";currentSizeEl.style.maxWidth=""}if(h){currentSizeEl.style.height=h+"px";currentSizeEl.style.maxHeight="none"}else{currentSizeEl.style.height="";currentSizeEl.style.maxHeight=""}if(x||y)setElementTransform(currentSizeEl,parseFloat(x)||0,parseFloat(y)||0);else setElementTransform(currentSizeEl,0,0)}
-sizeWidthInput.addEventListener("input",previewSize);sizeHeightInput.addEventListener("input",previewSize);sizeXInput.addEventListener("input",previewSize);sizeYInput.addEventListener("input",previewSize);
+function previewSize(){if(!currentSizeEl)return;const w=sizeWidthInput.value.trim();const h=sizeHeightInput.value.trim();const fs=sizeFontInput.value.trim();const x=sizeXInput.value.trim();const y=sizeYInput.value.trim();if(w){currentSizeEl.style.width=w+"px";currentSizeEl.style.maxWidth="none"}else{currentSizeEl.style.width="";currentSizeEl.style.maxWidth=""}if(h){currentSizeEl.style.height=h+"px";currentSizeEl.style.maxHeight="none"}else{currentSizeEl.style.height="";currentSizeEl.style.maxHeight=""}if(currentSizeEl.dataset.resizeKey==="home-photo-caption")currentSizeEl.style.fontSize=fs?fs+"px":"";if(x||y)setElementTransform(currentSizeEl,parseFloat(x)||0,parseFloat(y)||0);else setElementTransform(currentSizeEl,0,0)}
+sizeWidthInput.addEventListener("input",previewSize);sizeHeightInput.addEventListener("input",previewSize);sizeFontInput.addEventListener("input",previewSize);sizeXInput.addEventListener("input",previewSize);sizeYInput.addEventListener("input",previewSize);
 document.getElementById("sizeWidthAuto").addEventListener("click",()=>{sizeWidthInput.value="";previewSize()});
 document.getElementById("sizeHeightAuto").addEventListener("click",()=>{sizeHeightInput.value="";previewSize()});
+document.getElementById("sizeFontAuto").addEventListener("click",()=>{sizeFontInput.value="";previewSize()});
 document.getElementById("sizeXAuto").addEventListener("click",()=>{sizeXInput.value="";previewSize()});
 document.getElementById("sizeYAuto").addEventListener("click",()=>{sizeYInput.value="";previewSize()});
 document.getElementById("sizeModalCancel").addEventListener("click",()=>{
-  if(currentSizeEl&&sizeOrig){currentSizeEl.style.width=sizeOrig.width;currentSizeEl.style.height=sizeOrig.height;currentSizeEl.style.maxWidth=sizeOrig.maxWidth;currentSizeEl.style.maxHeight=sizeOrig.maxHeight;currentSizeEl.style.transform=sizeOrig.transform||"";if(currentSizeEl.tagName==="IMG"&&currentSizeEl.parentElement){const btn=currentSizeEl.parentElement.querySelector(':scope > .resize-btn[data-for="'+currentSizeEl.dataset.resizeKey+'"]');if(btn)btn.style.transform=sizeOrig.transform||""}}
+  if(currentSizeEl&&sizeOrig){currentSizeEl.style.width=sizeOrig.width;currentSizeEl.style.height=sizeOrig.height;currentSizeEl.style.maxWidth=sizeOrig.maxWidth;currentSizeEl.style.maxHeight=sizeOrig.maxHeight;currentSizeEl.style.fontSize=sizeOrig.fontSize;currentSizeEl.style.transform=sizeOrig.transform||"";if(currentSizeEl.tagName==="IMG"&&currentSizeEl.parentElement){const btn=currentSizeEl.parentElement.querySelector(':scope > .resize-btn[data-for="'+currentSizeEl.dataset.resizeKey+'"]');if(btn)btn.style.transform=sizeOrig.transform||""}}
   closeSizeModal();
 });
 document.getElementById("sizeModalSave").addEventListener("click",()=>{
-  if(!currentSizeEl)return;const key=SIZE_PREFIX+currentSizeEl.dataset.resizeKey;const w=sizeWidthInput.value.trim();const h=sizeHeightInput.value.trim();const x=sizeXInput.value.trim();const y=sizeYInput.value.trim();const ed=loadEdits();const entry={};if(w)entry.width=w+"px";if(h)entry.height=h+"px";if(x)entry.offsetX=parseFloat(x);if(y)entry.offsetY=parseFloat(y);if(Object.keys(entry).length)ed[key]=entry;else delete ed[key];saveEdits(ed);updateIndicator(window.__published||{},ed);closeSizeModal();
+  if(!currentSizeEl)return;const key=SIZE_PREFIX+currentSizeEl.dataset.resizeKey;const w=sizeWidthInput.value.trim();const h=sizeHeightInput.value.trim();const fs=sizeFontInput.value.trim();const x=sizeXInput.value.trim();const y=sizeYInput.value.trim();const ed=loadEdits();const entry={};if(w)entry.width=w+"px";if(h)entry.height=h+"px";if(currentSizeEl.dataset.resizeKey==="home-photo-caption"&&fs)entry.fontSize=fs+"px";if(x)entry.offsetX=parseFloat(x);if(y)entry.offsetY=parseFloat(y);if(Object.keys(entry).length)ed[key]=entry;else delete ed[key];saveEdits(ed);updateIndicator(window.__published||{},ed);closeSizeModal();
 });
 sizeModal.addEventListener("click",e=>{if(e.target===sizeModal)document.getElementById("sizeModalCancel").click()});
 let currentLinkEl=null;
