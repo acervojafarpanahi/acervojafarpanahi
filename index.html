@@ -61,6 +61,13 @@ body.edit-mode .home-photo .caption a{max-width:100%;white-space:normal;overflow
 .film-links a[data-link-key$="-access"]{background:transparent;color:var(--film-ac);border-color:var(--film-ac)}
 .film-links a:hover{background:var(--film-lb);color:var(--film-link-text);text-decoration:none}
 .film-links a[data-link-key$="-access"]:hover{background:var(--film-ac);color:var(--film-link-text)}
+.bibliography-topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.85rem;}
+.bibliography-topic{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:0;min-height:58px;padding:.9rem 1rem;background:var(--box);border:1px solid var(--border);border-radius:11px;color:var(--text);font-weight:700;line-height:1.3;text-decoration:none;transition:border-color .2s,background .2s,transform .2s;}
+.bibliography-topic:hover,.bibliography-topic:focus-visible{border-color:var(--primary);background:rgba(56,189,248,.07);color:var(--primary);text-decoration:none;transform:translateY(-2px);outline:none;}
+.bibliography-topic-label{min-width:0;overflow-wrap:anywhere;}
+.bibliography-topic-arrow{flex:0 0 auto;color:var(--primary);font-size:1rem;opacity:.8;}
+body.edit-mode .bibliography-topic{padding-right:2.35rem;}
+body.edit-mode .bibliography-topic .link-btn{top:50%;right:5px;transform:translateY(-50%);}
 .biblio-list{display:grid;gap:1.5rem}
 .biblio-item{position:relative;background:var(--box);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
 .biblio-item h3{color:var(--primary);font-size:1.2rem;margin-bottom:.5rem}
@@ -212,6 +219,7 @@ body.edit-mode .contact-box{padding-left:1.5rem;padding-right:1.5rem}
 .contact-box .resize-btn{top:-8px;right:-8px;width:22px;height:22px;font-size:13px;border-radius:6px}
 .contact-box .remove-btn{top:-8px;left:-8px;width:22px;height:22px;font-size:14px;border-radius:6px}
 body.viewer-mode .edit-toolbar,body.viewer-mode .edit-panel,body.viewer-mode .edit-hint,body.viewer-mode .draft-indicator,body.viewer-mode .image-modal,body.viewer-mode .resize-btn,body.viewer-mode .remove-btn,body.viewer-mode .link-btn,body.viewer-mode .section-add-btn,body.viewer-mode .align-toolbar{display:none!important}
+@media (max-width:520px){.bibliography-topics-grid{grid-template-columns:1fr}.bibliography-topic{min-height:54px;padding:.8rem .9rem}}
 @media (max-width:800px){.home-grid{grid-template-columns:1fr;text-align:center}.home-photo{order:-1}.home-photo img{max-width:260px}.footer-inner{flex-direction:column;align-items:center;text-align:center}.footer-copy{text-align:center}.footer-contact{align-items:center;text-align:center;flex:1 1 auto}.contact-list{align-items:center}.timeline{width:min(85vw,320px)}body.tl-open{padding-left:0}body.tl-collapsed{padding-left:44px}body.tl-open .timeline{box-shadow:8px 0 30px rgba(0,0,0,.5)}}
 @media (max-width:700px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.5rem 4%}.nav-links.open{display:flex}.nav-links li{padding:.75rem 0}.menu-btn{display:block}}
 @media (min-width:421px) and (max-width:800px){.home-grid{grid-template-columns:minmax(0,2.2fr) minmax(115px,.95fr);gap:1rem;text-align:left;min-height:0}.home-photo{order:0}.home-photo img{max-width:180px}.home-text{padding:1.25rem}.home-text p{font-size:.82rem}.home-text h1{font-size:clamp(1.55rem,4.8vw,2rem)}}
@@ -374,6 +382,7 @@ body.edit-mode .synopsis-btn{cursor:text}
 </li>
 <li><a href="#inicio" data-key="nav-inicio">Início</a></li>
 <li><a href="#filmes" data-key="nav-filmes">Filmes</a></li>
+<li><a href="#bibliografia-topicos" data-key="nav-bibliografia-topicos">Bibliografia</a></li>
 <li class="nav-videos-li"><a href="#videos" data-key="nav-videos">Vídeos</a></li>
 <li><a href="#bibliografia" data-key="nav-bibliografia">Material Bibliográfico</a></li>
 <li><a href="#sobre" data-key="nav-sobre">Sobre</a></li>
@@ -556,6 +565,70 @@ body.edit-mode .synopsis-btn{cursor:text}
 </div>
 <div class="add-row"><button type="button" class="section-add-btn" id="addFilmBtn">+ Adicionar filme</button></div>
 </div>
+</section>
+<section id="bibliografia-topicos">
+  <div class="container">
+    <h2 class="section-title" data-key="bibliography-topics-title">Bibliografia</h2>
+    <p class="section-subtitle" data-key="bibliography-topics-subtitle">Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.</p>
+    <div class="bibliography-topics-grid" aria-label="Categorias da bibliografia">
+      <a class="bibliography-topic" data-link-key="bibliografia-textos-gerais" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Textos gerais">
+        <span class="bibliography-topic-label">Textos gerais</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-panahi-ira" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Panahi e o Irã">
+        <span class="bibliography-topic-label">Panahi e o Irã</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-o-balao-branco" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: O Balão Branco">
+        <span class="bibliography-topic-label">O Balão Branco</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-o-espelho" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: O Espelho">
+        <span class="bibliography-topic-label">O Espelho</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-o-circulo" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: O Círculo">
+        <span class="bibliography-topic-label">O Círculo</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-ouro-carmim" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Ouro Carmim">
+        <span class="bibliography-topic-label">Ouro Carmim</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-fora-do-jogo" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Fora do Jogo">
+        <span class="bibliography-topic-label">Fora do Jogo</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-isto-nao-e-um-filme" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Isto Não É Um Filme">
+        <span class="bibliography-topic-label">Isto Não É Um Filme</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-cortinas-fechadas" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Cortinas Fechadas">
+        <span class="bibliography-topic-label">Cortinas Fechadas</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-taxi-teera" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Táxi Teerã">
+        <span class="bibliography-topic-label">Táxi Teerã</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-3-faces" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: 3 Faces">
+        <span class="bibliography-topic-label">3 Faces</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-sem-ursos" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Sem Ursos">
+        <span class="bibliography-topic-label">Sem Ursos</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-foi-apenas-um-acidente" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Foi Apenas Um Acidente">
+        <span class="bibliography-topic-label">Foi Apenas Um Acidente</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bibliography-topic" data-link-key="bibliografia-entrevistas" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Entrevistas">
+        <span class="bibliography-topic-label">Entrevistas</span>
+        <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
 </section>
 <section id="videos" class="is-empty">
 <div class="container">
