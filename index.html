@@ -411,6 +411,17 @@ html.is-light .search-toggle .search-icon-img{filter:brightness(0)}
 .edit-hint.closed{display:none!important}
 .hint-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:6px;background:rgba(0,0,0,.15);color:#0f172a;cursor:pointer;font-weight:700}
 .nav-lang-li{padding:0!important}
+.lang-btn,.lang-menu button{display:flex;align-items:center;gap:4px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:4px 6px;font:700 12px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.lang-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:90;display:flex;flex-direction:column;gap:3px}
+.lang-menu[hidden]{display:none}
+.nav-lang-li svg{width:18px;height:13px;border-radius:2px}
+.bibliography-topic-label{flex:1}
+.search-wrap .search-box,.search-wrap.to-left .search-box{top:0;left:auto;right:calc(100% + 8px);transform:none;align-items:flex-start}
+.search-wrap.open .search-box{width:var(--sw,260px)}
+.search-wrap .search-results,.search-wrap.to-left .search-results{top:var(--rt,50px);left:auto;right:calc(100% + 8px)}
+.search-box textarea{flex:1;min-width:0;resize:none;overflow:hidden;padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font:14px/1.35 system-ui,sans-serif;outline:none;overflow-wrap:anywhere}
+.search-box textarea:focus{border-color:var(--primary)}
+.search-box textarea::placeholder{color:var(--muted)}
 .lang-select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font:600 14px system-ui,sans-serif;cursor:pointer}
 #langEditor{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.65);display:none;justify-content:center;padding:16px;font-family:system-ui,sans-serif;text-align:left}
 #langEditor.open{display:flex}
@@ -434,7 +445,7 @@ section{padding:2.75rem 0}
 .home-text,#finalidade .purpose-box,.about-box,.biblio-item{padding:1.15rem}
 [data-resize-key]{max-width:100%!important;transform:none!important}
 .nav-links{max-height:75vh;overflow-y:auto}
-.search-wrap .search-box,.search-wrap.to-left .search-box{top:calc(100% + 6px);left:0;right:auto;transform:none}
+.nav-search-li{justify-content:flex-end}.lang-menu{right:auto;left:0}
 .edit-hint{font-size:.75rem;width:92vw}
 .edit-toolbar{right:10px;bottom:10px}
 .edit-panel{min-width:0;width:min(320px,calc(100vw - 16px))}
@@ -521,7 +532,7 @@ section{padding:2.75rem 0}
   <div class="search-wrap" id="searchWrap">
     <button id="searchToggle" class="search-toggle" type="button" aria-label="Pesquisar" title="Pesquisar"><img class="search-icon-img" data-key="search-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8fafc' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E" alt="Ícone de pesquisa" /></button>
     <div class="search-box" id="searchBox">
-      <input id="searchInput" type="search" placeholder="Pesquisar" aria-label="Pesquisar no site" autocomplete="off" />
+      <textarea id="searchInput" rows="1" placeholder="Pesquisar" aria-label="Pesquisar no site" autocomplete="off"></textarea>
       <button id="searchClose" class="search-close" type="button" aria-label="Fechar pesquisa" title="Fechar">✕</button>
     </div>
     <div class="search-results" id="searchResults">
@@ -725,59 +736,59 @@ section{padding:2.75rem 0}
     <p class="section-subtitle" data-key="bibliography-topics-subtitle">Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.</p>
     <div class="bibliography-topics-grid" aria-label="Categorias da bibliografia">
       <a class="bibliography-topic" data-link-key="bibliografia-textos-gerais" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Textos gerais">
-        <span class="bibliography-topic-label">Textos gerais</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-textos-gerais-label">Textos gerais</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-panahi-ira" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Panahi e o Irã">
-        <span class="bibliography-topic-label">Panahi e o Irã</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-panahi-ira-label">Panahi e o Irã</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-o-balao-branco" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: O Balão Branco">
-        <span class="bibliography-topic-label">O Balão Branco</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-o-balao-branco-label">O Balão Branco</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-o-espelho" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: O Espelho">
-        <span class="bibliography-topic-label">O Espelho</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-o-espelho-label">O Espelho</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-o-circulo" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: O Círculo">
-        <span class="bibliography-topic-label">O Círculo</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-o-circulo-label">O Círculo</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-ouro-carmim" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Ouro Carmim">
-        <span class="bibliography-topic-label">Ouro Carmim</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-ouro-carmim-label">Ouro Carmim</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-fora-do-jogo" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Fora do Jogo">
-        <span class="bibliography-topic-label">Fora do Jogo</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-fora-do-jogo-label">Fora do Jogo</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-isto-nao-e-um-filme" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Isto Não É Um Filme">
-        <span class="bibliography-topic-label">Isto Não É Um Filme</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-isto-nao-e-um-filme-label">Isto Não É Um Filme</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-cortinas-fechadas" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Cortinas Fechadas">
-        <span class="bibliography-topic-label">Cortinas Fechadas</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-cortinas-fechadas-label">Cortinas Fechadas</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-taxi-teera" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Táxi Teerã">
-        <span class="bibliography-topic-label">Táxi Teerã</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-taxi-teera-label">Táxi Teerã</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-3-faces" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: 3 Faces">
-        <span class="bibliography-topic-label">3 Faces</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-3-faces-label">3 Faces</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-sem-ursos" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Sem Ursos">
-        <span class="bibliography-topic-label">Sem Ursos</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-sem-ursos-label">Sem Ursos</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-foi-apenas-um-acidente" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Foi Apenas Um Acidente">
-        <span class="bibliography-topic-label">Foi Apenas Um Acidente</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-foi-apenas-um-acidente-label">Foi Apenas Um Acidente</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="bibliography-topic" data-link-key="bibliografia-entrevistas" href="#" target="_blank" rel="noopener" aria-label="Abrir bibliografia: Entrevistas">
-        <span class="bibliography-topic-label">Entrevistas</span>
+        <span class="bibliography-topic-label" data-key="bibliografia-entrevistas-label">Entrevistas</span>
         <span class="bibliography-topic-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
@@ -2356,7 +2367,7 @@ const hint=document.querySelector('.edit-hint'),x=document.createElement('button
 // Idiomas
 const KEY='__i18n_en__',STORE='panahi-site-edits-v1',PREF='panahi-lang';
 const BASE={'Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close'};
-const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.link-btn,.remove-btn,.resize-btn,#siteLoader';
+const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.nav-lang-li,.link-btn,.remove-btn,.resize-btn,#siteLoader';
 const editing=()=>body.classList.contains('edit-mode');
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}};
 function dict(){const d=Object.assign({},BASE,(window.__published||{})[KEY]);if(!body.classList.contains('viewer-mode'))Object.assign(d,load()[KEY]);return d}
@@ -2368,10 +2379,27 @@ function apply(){const en=lang==='en'&&!editing(),d=dict();
 nodes().forEach(n=>{const pt=original(n),t=en&&d[clean(pt)];
 if(t){const v=pt.match(/^\s*/)[0]+t+pt.match(/\s*$/)[0];n.__pt=pt;n.__en=v;if(n.nodeValue!==v)n.nodeValue=v}else if(n.nodeValue!==pt)n.nodeValue=pt});
 root.lang=en?'en':'pt-BR';const i=$('searchInput');if(i)i.placeholder=en?'Search':'Pesquisar'}
-const li=document.createElement('li');li.className='nav-lang-li';li.innerHTML='<select class="lang-select" aria-label="Idioma / Language"><option value="pt">PT · Português</option><option value="en">EN · English</option></select>';
-$('navLinks').appendChild(li);const sel=li.firstChild;sel.value=lang;
-function setLang(v){lang=sel.value=v;try{localStorage.setItem(PREF,v)}catch(e){}apply()}
-sel.onchange=()=>{if(editing()&&sel.value==='en'){sel.value=lang;openEditor()}else setLang(sel.value)};
+const BR='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#009b3a" d="M0 0h20v14H0z"/><path fill="#fedf00" d="M10 1.5 18.5 7 10 12.500 1.500 7z"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg>';
+const US='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#fff" d="M0 0h20v14H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h20M0 5h20M0 9h20M0 13h20"/><path fill="#3c3b6e" d="M0 0h9v8H0z"/></svg>';
+const opt={pt:'PT - '+BR,en:'EN - '+US};
+const li=document.createElement('li');li.className='nav-lang-li';li.innerHTML='<button type="button" class="lang-btn" aria-label="Idioma / Language" aria-expanded="false"></button><div class="lang-menu" hidden><button type="button" data-l="pt" aria-label="Português">'+opt.pt+'</button><button type="button" data-l="en" aria-label="English">'+opt.en+'</button></div>';
+$('navLinks').appendChild(li);const cur=li.firstChild,menu=li.lastChild;cur.innerHTML=opt[lang]||opt.pt;
+const show=o=>{menu.hidden=!o;cur.setAttribute('aria-expanded',o)};
+cur.onclick=()=>show(menu.hidden);
+document.addEventListener('click',e=>{if(!li.contains(e.target))show(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+function setLang(v){lang=v;cur.innerHTML=opt[v];try{localStorage.setItem(PREF,v)}catch(e){}apply()}
+menu.onclick=e=>{const o=e.target.closest('[data-l]');if(!o)return;show(false);if(editing()&&o.dataset.l==='en')openEditor();else setLang(o.dataset.l)};
+// Bibliografia: clicar no texto da caixa abre a barra de alinhamento
+window.addEventListener('click',e=>{const t=editing()&&!e.target.closest('.link-btn')&&e.target.closest('.bibliography-topic');if(!t)return;e.preventDefault();e.stopPropagation();const l=t.querySelector('.bibliography-topic-label');l.contentEditable='true';l.focus();showAlign(l)},true);
+function showAlign(l){l.dispatchEvent(new FocusEvent('focusin',{bubbles:true}))}
+// Pesquisa à esquerda da lupa, com quebra de linha
+const sw=$('searchWrap'),si=$('searchInput'),tg=$('searchToggle'),sb=$('searchBox');
+function fit(){si.style.height='auto';si.style.height=si.scrollHeight+2+'px';sw.style.setProperty('--rt',sb.offsetHeight+8+'px')}
+function place(){sw.style.marginLeft='';const left=tg.getBoundingClientRect().left;if(left<190)sw.style.marginLeft=190-left+'px';sw.style.setProperty('--sw',Math.min(260,Math.max(left,190)-16)+'px');setTimeout(fit,320)}
+tg.addEventListener('click',place);addEventListener('resize',()=>{if(sw.classList.contains('open'))place()});
+si.addEventListener('input',()=>{if(/\n/.test(si.value))si.value=si.value.replace(/\n+/g,' ');fit()});
+$('searchClose').addEventListener('click',()=>{sw.style.marginLeft='';si.style.height=''});
 let queued=false;new MutationObserver(()=>{if(queued||lang!=='en'||editing())return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}).observe(body,{subtree:true,childList:true,characterData:true});
 let was=editing();new MutationObserver(()=>{if(editing()===was)return;was=editing();if(was)hint.classList.remove('closed');apply()}).observe(body,{attributes:true,attributeFilter:['class']});
 let tries=0;const wait=setInterval(()=>{if(window.__published||++tries>100){clearInterval(wait);apply()}},100);

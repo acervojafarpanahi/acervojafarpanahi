@@ -497,9 +497,9 @@
   "bibliography-topics-subtitle": "Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.",
   "nav-finalidade": "Finalidade",
   "finalidade-title": "Finalidade deste site",
-  "finalidade-p1": "<div style=\"font-size: 13.12px; font-style: normal; text-align: left;\">Este acervo surge da ideia de que não valia a pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.&nbsp;</div><div style=\"font-size: 13.12px; font-style: normal; text-align: left;\"><br></div><div style=\"font-size: 13.12px; font-style: normal; text-align: left;\">O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.</div>",
+  "finalidade-p1": "<div style=\"font-size: 13.12px; font-style: normal; text-align: left;\">Este acervo surge da ideia de que não valia a pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.&nbsp;</div>",
   "__align__finalidade-p1": "justify",
-  "finalidade-p2": "<br>",
+  "finalidade-p2": "<span style=\"color: rgb(242, 242, 240); font-size: 13.12px; text-align: left;\">O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.</span>",
   "__align__finalidade-p2": "justify",
   "about-name": "Victor Hugo Cruz Freire",
   "about-role": "Pesquisador e curador do acervo",
@@ -530,5 +530,25 @@
   "__align__films-subtitle": "center",
   "__align__about-more-title": "center",
   "__align__sobre-title": "center",
-  "__fontsize__finalidade-p2": "10px"
+  "__fontsize__finalidade-p2": "10px",
+  "__i18n_en__": {
+    "Linha do tempo filmográfica ● Textos sobre Panahi ● Notícias": "Filmographic timeline ● Texts about Panahi ● News",
+    "Linha do tempo filmográfica": "Filmographic timeline",
+    "Textos sobre Panahi": "Texts about Panahi",
+    "Notícias": "News",
+    "ACERVO DIGITAL": "DIGITAL COLLECTION",
+    "Jafar Panahi": "Jafar Panahi",
+    "Jafar Panahi é um cineasta iraniano, nascido em 1960, cuja produção se iniciou há mais de 30 anos.": "Jafar Panahi is an Iranian filmmaker, born in 1960, whose production began more than 30 years ago.",
+    "Em meio a inúmeras adversidades, mantém-se realizando filmes que se voltam aos aspectos da sociedade iraniana.": "In the midst of numerous adversities, he continues to make films that focus on aspects of Iranian society.",
+    "Este acervo reúne dados de sua filmografia, compilações sobre sua vida e sobre a sua obra, uma linha do tempo de acontecimentos relevantes, entre outros.": "This collection gathers data from his filmography, compilations about his life and work, a timeline of relevant events, among others.",
+    "Ele é mantido por apenas uma pessoa, sem intenções lucrativas e com o único objetivo de informar sobre o cineasta.": "It is maintained by only one person, with no lucrative intentions and the sole purpose of informing about the filmmaker.",
+    "Jafar Panahi, 2025. Créditos: Kacy Bao.": "Jafar Panahi, 2025. Credits: Kacy Bao.",
+    "Fonte:": "Source:",
+    "https://commons.wikimedia.org/wiki/File:Jafar_Panahi_at_2025_Cannes_Film_Festival_Photocall.jpg": "https://commons.wikimedia.org/wiki/File:Jafar_Panahi_at_2025_Cannes_Film_Festival_Photocall.jpg",
+    "Filmes em que Panahi desempenhou o papel de diretor. Estão incluídos curtas e longas-metragens.": "Films in which Panahi played the role of director. They include short and feature films.",
+    "O botão \"Acesso\" indica onde os filmes podem ser assistidos por meio de plataformas oficiais.": "The \"Access\" button indicates where movies can be watched through official platforms.",
+    "Os pôsteres exibidos têm finalidade estritamente catalográfica e informativa, permanecendo os direitos reservados às respectivas produtoras e distribuidoras.": "The posters displayed are strictly catalogued and informative, with the rights reserved to their respective producers and distributors.",
+    "Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.": "Consult texts and references organized by theme and film. Select a category to access the corresponding materials."
+  },
+  "__nav_gap__": "12"
 }
