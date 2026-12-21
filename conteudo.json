@@ -497,17 +497,16 @@
   "bibliography-topics-subtitle": "Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.",
   "nav-finalidade": "Finalidade",
   "finalidade-title": "Finalidade deste site",
-  "finalidade-p1": "<div style=\"font-size: 13.12px; font-style: normal; text-align: left;\">Este acervo surge da ideia de que não valia a pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.&nbsp;</div>",
+  "finalidade-p1": "<div style=\"font-size: 13.12px; font-style: normal; text-align: left;\">Este acervo surge da ideia de que não valia a pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.&nbsp;<br><br>O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.<br></div>",
   "__align__finalidade-p1": "justify",
-  "finalidade-p2": "<span style=\"color: rgb(242, 242, 240); font-size: 13.12px; text-align: left;\">O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.</span>",
+  "finalidade-p2": "<span style=\"font-size: 13.12px; text-align: left;\">&nbsp;O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.</span>",
   "__align__finalidade-p2": "justify",
   "about-name": "Victor Hugo Cruz Freire",
   "about-role": "Pesquisador e curador do acervo",
   "__align__sobre-p3": "center",
   "__size__footer-text": {
-    "width": "698px",
-    "height": "23px",
-    "offsetY": 0
+    "width": "490px",
+    "height": "130px"
   },
   "__site_font__": "georgia",
   "about-more-title": "Sobre o acervo",
@@ -550,5 +549,26 @@
     "Os pôsteres exibidos têm finalidade estritamente catalográfica e informativa, permanecendo os direitos reservados às respectivas produtoras e distribuidoras.": "The posters displayed are strictly catalogued and informative, with the rights reserved to their respective producers and distributors.",
     "Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.": "Consult texts and references organized by theme and film. Select a category to access the corresponding materials."
   },
-  "__nav_gap__": "12"
+  "__nav_gap__": "12",
+  "__align__bibliografia-o-circulo-label": "center",
+  "bibliografia-o-circulo-label": "O Círculo",
+  "__align__bibliografia-foi-apenas-um-acidente-label": "center",
+  "bibliografia-foi-apenas-um-acidente-label": "Foi Apenas Um Acidente",
+  "bibliografia-entrevistas-label": "Entrevistas",
+  "__nav_offsets__": {
+    "sobre": 110,
+    "finalidade": 110,
+    "bibliografia": 110,
+    "videos": 110,
+    "bibliografia-topicos": 110,
+    "filmes": 110,
+    "inicio": 110,
+    "lang": -490,
+    "search": 20
+  },
+  "__removed_finalidade__": [
+    "finalidade-p2"
+  ],
+  "bibliografia-textos-gerais-label": "Textos gerais",
+  "__fontsize__bibliografia-foi-apenas-um-acidente-label": "18px"
 }
