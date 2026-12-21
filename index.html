@@ -2552,7 +2552,7 @@ const original=n=>n.__en!==undefined&&n.nodeValue===n.__en?n.__pt:n.nodeValue;
 function apply(){const en=lang==='en'&&!editing(),d=dict();
 nodes().forEach(n=>{const pt=original(n),t=en&&d[clean(pt)];
 if(t){const v=pt.match(/^\s*/)[0]+t+pt.match(/\s*$/)[0];n.__pt=pt;n.__en=v;if(n.nodeValue!==v)n.nodeValue=v}else if(n.nodeValue!==pt)n.nodeValue=pt});
-root.lang=en?'en':'pt-BR';const i=$('searchInput');if(i)i.placeholder=en?'Search':'Pesquisar'}
+root.lang=en?'en':'pt-BR';const i=$('searchInput');if(i)i.placeholder=en?'Search':'Pesquisar';requestAnimationFrame(lockNav)}
 const BR='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#009b3a" d="M0 0h20v14H0z"/><path fill="#fedf00" d="M10 1.5 18.5 7 10 12.500 1.500 7z"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg>';
 const US='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#fff" d="M0 0h20v14H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h20M0 5h20M0 9h20M0 13h20"/><path fill="#3c3b6e" d="M0 0h9v8H0z"/></svg>';
 const opt={pt:'PT - '+BR,en:'EN - '+US};
@@ -2564,6 +2564,32 @@ document.addEventListener('click',e=>{if(!li.contains(e.target))show(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
 function setLang(v){lang=v;cur.innerHTML=opt[v];try{localStorage.setItem(PREF,v)}catch(e){}apply()}
 menu.onclick=e=>{const o=e.target.closest('[data-l]');if(!o)return;show(false);if(editing()&&o.dataset.l==='en')openEditor();else setLang(o.dataset.l)};
+// Largura fixa nos itens do menu: cada um reserva o espaço do maior texto entre PT e EN,
+// então trocar o idioma não desloca os itens vizinhos. A medida usa canvas para não mexer no DOM.
+const measureCtx=document.createElement('canvas').getContext('2d');
+function lockNav(){
+  const d=dict();
+  document.querySelectorAll('#navLinks > li[data-nav-id] > a').forEach(a=>{
+    a.style.minWidth='';a.style.textAlign='center';
+    if(a.offsetParent===null)return;
+    const tn=Array.from(a.childNodes).find(n=>n.nodeType===3&&/\p{L}/u.test(n.nodeValue));
+    if(!tn)return;
+    const pt=clean(original(tn)),en=d[pt]||pt,cs=getComputedStyle(a);
+    measureCtx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    const w=Math.ceil(Math.max(measureCtx.measureText(pt).width,measureCtx.measureText(en).width));
+    a.style.minWidth=w+'px';
+  });
+}
+function lockLangBtn(){
+  if(cur.offsetParent===null)return;
+  const keep=cur.innerHTML;cur.style.minWidth='';cur.style.justifyContent='center';
+  cur.innerHTML=opt.pt;const a=cur.offsetWidth;cur.innerHTML=opt.en;const b=cur.offsetWidth;cur.innerHTML=keep;
+  cur.style.minWidth=Math.max(a,b)+'px';
+}
+function lockAll(){lockNav();lockLangBtn()}
+let lockTimer;addEventListener('resize',()=>{clearTimeout(lockTimer);lockTimer=setTimeout(lockAll,150)});
+addEventListener('load',lockAll);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lockAll);
 // Bibliografia: clicar no texto da caixa abre a barra de alinhamento
 window.addEventListener('click',e=>{const t=editing()&&!e.target.closest('.link-btn')&&e.target.closest('.bibliography-topic');if(!t)return;e.preventDefault();e.stopPropagation();const l=t.querySelector('.bibliography-topic-label');l.contentEditable='true';l.focus();showAlign(l)},true);
 function showAlign(l){l.dispatchEvent(new FocusEvent('focusin',{bubbles:true}))}
