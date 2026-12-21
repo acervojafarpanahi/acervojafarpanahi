@@ -43,7 +43,7 @@ section:nth-of-type(even){background:rgba(148,163,184,.08)}
 .home-text h1{font-size:clamp(1.8rem,3.5vw,2.45rem);margin-bottom:.75rem;color:var(--primary)}
 .home-text h1::after{content:"";display:block;width:var(--h1-line-w);max-width:100%;height:var(--h1-line-h);background:var(--h1-line);margin-top:.55rem;opacity:.8}
 .home-text p{color:var(--muted);margin-bottom:.8rem;font-size:.9rem}
-.home-text .home-eyebrow{color:#d6bd78;font-family:system-ui,sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.14em;margin:0 0 .35rem}
+.home-text .home-eyebrow{color:var(--eyebrow,#d6bd78);font-family:system-ui,sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.14em;margin:0 0 .35rem}
 .home-photo{display:flex;justify-content:center;align-items:flex-start;min-width:0;align-self:start}
 .home-photo img{width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;border-radius:5px;border:1px solid var(--border);box-shadow:0 12px 28px rgba(0,0,0,.25)}
 .home-photo,.home-photo figure,.home-photo figcaption{box-sizing:border-box;min-width:0;max-width:100%;}
@@ -188,7 +188,7 @@ body.edit-mode .search-toggle .search-icon-img{outline:2px dashed var(--edit);ou
 .side-tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
 .side-tab{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 7px;border-radius:6px;cursor:pointer;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:600;line-height:1.2;max-width:100%;text-align:left;transition:background .15s,color .15s}
 .side-tab:hover{background:var(--bg);color:var(--text)}
-.side-tab.active{background:var(--primary);color:#0f172a;border-color:var(--primary)}
+.side-tab.active{background:var(--primary);color:var(--film-link-text);border-color:var(--primary)}
 .side-tab span{display:inline-block;min-width:10px}
 .timeline-toggle{flex-shrink:0;width:28px;height:28px;padding:0;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
 .timeline-toggle:hover{background:var(--bg)}
@@ -221,7 +221,7 @@ body.edit-mode .side-item{padding-right:26px}
 .timeline-scroll .add-row{margin-top:12px}
 .timeline-scroll .section-add-btn{padding:.55rem 1rem;font-size:.82rem}
 .timeline-edge{display:none;position:fixed;top:50%;left:300px;transform:translateY(-50%);width:22px;height:64px;padding:0;align-items:center;justify-content:center;background:var(--card);color:var(--text);border:1px solid var(--border);border-left:none;border-radius:0 10px 10px 0;cursor:pointer;z-index:91;box-shadow:4px 0 12px rgba(0,0,0,.25);transition:background .2s,color .2s}
-.timeline-edge:hover{background:var(--primary);color:#0f172a;border-color:var(--primary)}
+.timeline-edge:hover{background:var(--primary);color:var(--film-link-text);border-color:var(--primary)}
 .timeline-edge svg{width:14px;height:14px;display:block}
 body.tl-open .timeline-edge{display:flex}
 body.tl-collapsed .timeline{width:44px;cursor:pointer}
@@ -261,6 +261,27 @@ body.viewer-mode .edit-toolbar,body.viewer-mode .edit-panel,body.viewer-mode .ed
 .about-more summary:hover{opacity:1;color:var(--primary)}
 .about-more p{margin-top:.7rem;line-height:1.55}
 body.edit-mode .about-more summary{pointer-events:auto;cursor:text}
+/* animação de "Sobre o acervo" */
+.about-more summary::after{content:"";display:inline-block;width:.38em;height:.38em;margin-left:.55em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.15em) rotate(45deg);transition:transform .35s ease}
+.about-more.is-open summary::after{transform:translateY(.05em) rotate(-135deg)}
+.about-more-body{overflow:hidden}
+/* temas prontos */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.edit-panel .theme-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px;text-align:center;border-radius:9px}
+.theme-prev{display:flex;align-items:center;justify-content:space-between;gap:4px;height:38px;padding:0 7px;border:1px solid;border-radius:6px}
+.theme-prev i{display:block;width:16px;height:20px;border-radius:3px}
+.theme-prev b{font-family:Georgia,serif;font-size:15px;font-weight:700}
+.theme-name{font-size:11px;line-height:1.2;color:var(--text)}
+.edit-panel .theme-card.active{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
+.edit-panel .theme-card.active .theme-name::before{content:"✓ "}
+/* voltar ao topo */
+.to-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;z-index:95;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s,background .2s,color .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--primary);color:var(--film-link-text);border-color:var(--primary)}
+.to-top svg{width:18px;height:18px;display:block}
+body:not(.viewer-mode) .to-top{bottom:76px}
+body.viewer-mode .to-top{display:flex}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.to-top{transition:none}}
 @media (max-width:520px){.about-mini{flex-direction:column;text-align:center}.about-body{text-align:center}}
 /* ===== NOVOS RECURSOS ===== */
 .side-title-row{display:none;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px dashed var(--edit);font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);flex-shrink:0}
@@ -283,7 +304,7 @@ body.tl-collapsed .side-title-row{display:none!important}
 .videos-carousel-controls{display:flex;justify-content:flex-end;align-items:center;gap:.55rem;margin:0 0 .75rem}
 .videos-carousel-controls[hidden]{display:none!important}
 .videos-carousel-controls button{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--box);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
-.videos-carousel-controls button:hover:not(:disabled){background:var(--primary);border-color:var(--primary);color:#0f172a}
+.videos-carousel-controls button:hover:not(:disabled){background:var(--primary);border-color:var(--primary);color:var(--film-link-text)}
 .videos-carousel-controls button:disabled{opacity:.35;cursor:not-allowed}
 .videos-grid{display:flex;gap:1.5rem;overflow-x:auto;overflow-y:hidden;padding:4px 4px 14px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .videos-grid::-webkit-scrollbar{display:none}
@@ -742,9 +763,11 @@ body.edit-mode .synopsis-btn{cursor:text}
 </div>
 </div>
 <details class="about-more"><summary data-key="about-more-title">Sobre o acervo</summary>
+<div class="about-more-body">
 <p data-key="sobre-p1">Este arquivo digital é dedicado à obra de Jafar Panahi, cineasta iraniano nascido em 1960. O objetivo é reunir, de forma acessível, informações sobre seus filmes, materiais de estudo e referências para pesquisadores e cinéfilos.</p>
 <p data-key="sobre-p2">Panahi é conhecido por um cinema que alia realismo social, humor e uma crítica constante às estruturas de poder. Mesmo impedido de filmar por longos períodos, continuou produzindo obras que circularam internacionalmente.</p>
 <p data-key="sobre-p3">O site foi construído em HTML, CSS e JavaScript puros, sem dependência de plataformas pagas, e pode ser editado diretamente pelo modo de edição integrado.</p>
+</div>
 </details>
 </div>
 </section>
@@ -763,6 +786,7 @@ body.edit-mode .synopsis-btn{cursor:text}
 </div>
 </footer>
 <img id="faviconProxy" data-key="favicon" alt="" style="display:none">
+<button type="button" id="toTop" class="to-top" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
 <div class="edit-toolbar"><button id="toggleEdit">✏️ Editar</button></div>
 <div class="edit-panel" id="editPanel">
 <div class="edit-panel-dragbar" id="editPanelDragbar"><span>⠿ Segure aqui e arraste para mover o painel</span><button type="button" id="editPanelPositionReset" title="Voltar à posição inicial" aria-label="Voltar à posição inicial">↺</button></div>
@@ -772,7 +796,8 @@ body.edit-mode .synopsis-btn{cursor:text}
 <button id="resetBtn" class="danger">🗑️ Descartar rascunho local</button>
 <button id="faviconBtn">🖼️ Alterar favicon</button>
 <div class="color-block"><span class="cb-title">🎨 Cor do texto selecionado</span><div class="swatches" id="textSwatches"><button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc" title="#f8fafc"></button><button type="button" class="swatch" data-color="#cbd5e1" style="background:#cbd5e1" title="#cbd5e1"></button><button type="button" class="swatch" data-color="#94a3b8" style="background:#94a3b8" title="#94a3b8"></button><button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="#38bdf8"></button><button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e" title="#22c55e"></button><button type="button" class="swatch" data-color="#facc15" style="background:#facc15" title="#facc15"></button><button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b" title="#f59e0b"></button><button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" title="#ef4444"></button><button type="button" class="swatch" data-color="#ec4899" style="background:#ec4899" title="#ec4899"></button><button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7" title="#a855f7"></button><button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a" title="#0f172a"></button><button type="button" class="swatch" data-color="#000000" style="background:#000000" title="#000000"></button></div><div class="inline-row"><input type="color" id="textColorPicker" value="#38bdf8" /><button type="button" id="textColorApply">Aplicar</button><button type="button" id="textColorClear">Cor padrão</button></div><small>Selecione o texto e clique numa cor (ou escolha uma e clique em Aplicar).</small></div>
-<details class="panel-group" open><summary>🖌️ Cores do site</summary>
+<div class="color-block"><span class="cb-title">🎨 Tema de cores</span><small>Clique para trocar a paleta inteira do site. Só as cores mudam; textos, fontes e layout continuam iguais.</small><div class="theme-grid" id="themeGrid"><button type="button" class="theme-card" data-theme="default" title="Azul noturno"><span class="theme-prev" style="background:#0f172a;border-color:#334155"><i style="background:#1e293b"></i><i style="background:#38bdf8"></i><b style="color:#f8fafc">Aa</b></span><span class="theme-name">Azul noturno</span></button><button type="button" class="theme-card" data-theme="marfim" title="Marfim acadêmico"><span class="theme-prev" style="background:#faf8f3;border-color:#d3cbb9"><i style="background:#f0ebdf"></i><i style="background:#8c2f39"></i><b style="color:#1f1d1a">Aa</b></span><span class="theme-name">Marfim acadêmico</span></button><button type="button" class="theme-card" data-theme="papel" title="Papel e tinta"><span class="theme-prev" style="background:#f5f5f2;border-color:#d4d4d0"><i style="background:#ffffff"></i><i style="background:#1d3a6e"></i><b style="color:#14213d">Aa</b></span><span class="theme-name">Papel e tinta</span></button><button type="button" class="theme-card" data-theme="dourado" title="Noite dourada"><span class="theme-prev" style="background:#14110f;border-color:#3a312a"><i style="background:#211c18"></i><i style="background:#d6a85c"></i><b style="color:#f3ece2">Aa</b></span><span class="theme-name">Noite dourada</span></button><button type="button" class="theme-card" data-theme="musgo" title="Verde-musgo"><span class="theme-prev" style="background:#0f1a17;border-color:#2b3f36"><i style="background:#17251f"></i><i style="background:#7cc4a4"></i><b style="color:#eef4f0">Aa</b></span><span class="theme-name">Verde-musgo</span></button><button type="button" class="theme-card" data-theme="grafite" title="Grafite"><span class="theme-prev" style="background:#17181a;border-color:#3a3d42"><i style="background:#232528"></i><i style="background:#8fb3d9"></i><b style="color:#f2f2f0">Aa</b></span><span class="theme-name">Grafite</span></button></div></div>
+<details class="panel-group" open><summary>🖌️ Cores do site (ajustes individuais)</summary>
 <div class="color-row"><input type="color" id="bgColorPicker" value="#0f172a" /><span>Cor de fundo do site</span></div>
 <div class="color-row"><input type="color" id="dividerPicker" value="#38bdf8" /><span>Divisões entre as seções</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
 <div class="color-row"><input type="color" id="boxPicker" value="#1e293b" /><span>Caixas de texto do site</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
@@ -897,6 +922,8 @@ const TABS_KEY="__side_tabs_orient__";
 const FONT_KEY="__site_font__";
 const SBW_KEY="__sb_width__";
 const NAV_ORDER_KEY="__nav_order__";
+const THEME_KEY="__theme__";
+const THEMES={"default": {"id": "default", "name": "Azul noturno", "bg": "#0f172a", "card": "#1e293b", "border": "#334155", "text": "#f8fafc", "muted": "#cbd5e1", "primary": "#38bdf8", "primaryDark": "#0ea5e9", "sideBox": "#0f172a", "linkText": "#0f172a", "eyebrow": "#d6bd78"}, "marfim": {"id": "marfim", "name": "Marfim acadêmico", "bg": "#faf8f3", "card": "#f0ebdf", "border": "#d3cbb9", "text": "#1f1d1a", "muted": "#4a463f", "primary": "#8c2f39", "primaryDark": "#6f232c", "sideBox": "#faf8f3", "linkText": "#faf8f3", "eyebrow": "#8c2f39"}, "papel": {"id": "papel", "name": "Papel e tinta", "bg": "#f5f5f2", "card": "#ffffff", "border": "#d4d4d0", "text": "#14213d", "muted": "#46506b", "primary": "#1d3a6e", "primaryDark": "#14284f", "sideBox": "#f5f5f2", "linkText": "#ffffff", "eyebrow": "#1d3a6e"}, "dourado": {"id": "dourado", "name": "Noite dourada", "bg": "#14110f", "card": "#211c18", "border": "#3a312a", "text": "#f3ece2", "muted": "#cdbfae", "primary": "#d6a85c", "primaryDark": "#c0903f", "sideBox": "#14110f", "linkText": "#14110f", "eyebrow": "#d6a85c"}, "musgo": {"id": "musgo", "name": "Verde-musgo", "bg": "#0f1a17", "card": "#17251f", "border": "#2b3f36", "text": "#eef4f0", "muted": "#bfd0c6", "primary": "#7cc4a4", "primaryDark": "#5fae8b", "sideBox": "#0f1a17", "linkText": "#0f1a17", "eyebrow": "#7cc4a4"}, "grafite": {"id": "grafite", "name": "Grafite", "bg": "#17181a", "card": "#232528", "border": "#3a3d42", "text": "#f2f2f0", "muted": "#c4c6c9", "primary": "#8fb3d9", "primaryDark": "#6f97c4", "sideBox": "#17181a", "linkText": "#17181a", "eyebrow": "#8fb3d9"}};
 const NAVGAP_KEY="__nav_gap__";
 const NAVSCALE_KEY="__nav_scale__";
 const NAV_DEFAULT=Array.from(document.querySelectorAll("#navLinks > li[data-nav-id]")).map(li=>li.dataset.navId);
@@ -962,6 +989,16 @@ function applyColorSettings(p,l){COLOR_SETTINGS.forEach(s=>{const v=(isEditor&&l
 function applyPosterWidth(v){const n=parseInt(v,10);if(n>=100&&n<=500)document.documentElement.style.setProperty("--poster-w",n+"px");else document.documentElement.style.removeProperty("--poster-w")}
 function applyTabsOrient(v){const a=document.getElementById("timeline");if(a)a.classList.toggle("tabs-vertical",v!=="horizontal")}
 function ensureFont(id){const f=FONTS[id];if(!f||!f.gf||document.getElementById("gf-"+id))return;const l=document.createElement("link");l.id="gf-"+id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f.gf+"&display=swap";document.head.appendChild(l)}
+const PALETTE_VARS=["--bg","--bg-translucent","--card","--border","--text","--muted","--primary","--primary-dark","--side-box","--film-link-text","--eyebrow"];
+function applyPalette(id){
+  const r=document.documentElement.style;const t=THEMES[id];
+  if(!t||id==="default"){PALETTE_VARS.forEach(v=>r.removeProperty(v));return}
+  applyTheme(t.bg);
+  r.setProperty("--card",t.card);r.setProperty("--border",t.border);r.setProperty("--text",t.text);r.setProperty("--muted",t.muted);
+  r.setProperty("--primary",t.primary);r.setProperty("--primary-dark",t.primaryDark);r.setProperty("--side-box",t.sideBox);
+  r.setProperty("--film-link-text",t.linkText);r.setProperty("--eyebrow",t.eyebrow);
+}
+function markTheme(id){document.querySelectorAll("#themeGrid .theme-card").forEach(b=>{const on=b.dataset.theme===(THEMES[id]?id:"default");b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false")})}
 function applyNavOrder(v){
   const ul=document.getElementById("navLinks");if(!ul)return;
   const order=Array.isArray(v)?v:NAV_DEFAULT;
@@ -1508,7 +1545,7 @@ function updateCaptionLinkPresentation(){
 
 function applySiteData(pub,loc){
   window.__published=pub||{};
-  const bg=(isEditor&&loc[BG_KEY])||pub[BG_KEY];if(bg)applyTheme(bg);
+  const th=(isEditor&&loc[THEME_KEY]!==undefined)?loc[THEME_KEY]:pub[THEME_KEY];applyPalette(th);const bg=(isEditor&&loc[BG_KEY])||pub[BG_KEY];if(bg&&!(THEMES[th]&&th!=="default"&&bg===THEMES[th].bg))applyTheme(bg);
   const al=(isEditor&&loc[ALIGN_KEY])||pub[ALIGN_KEY];if(al)applyAlign(al);
   applyAddedItems(pub,loc);applyRemovedItems(pub,loc);
   applyAll(pub,loc);updateCaptionLinkPresentation();applyColorSettings(pub,loc);applyLayoutSettings(pub,loc);applyFavicon(pub,loc);applyLinkEdits(pub,loc);applyAlignEdits(pub,loc);applyFontSizes(pub,loc);
@@ -1520,7 +1557,7 @@ function finishSiteSetup(pub,loc){
   if(isEditor){
     const bgI=document.getElementById("bgColorPicker");const bg=(loc[BG_KEY]!==undefined?loc[BG_KEY]:pub[BG_KEY]);if(bgI&&bg)bgI.value=bg;
     const alS=document.getElementById("textAlignSelect");const al=(loc[ALIGN_KEY]!==undefined?loc[ALIGN_KEY]:pub[ALIGN_KEY]);if(alS&&al)alS.value=al;
-    {const g=k=>loc[k]!==undefined?loc[k]:pub[k];const pw=parseInt(g(POSTER_KEY),10)||210;const r=document.getElementById("posterWidthRange");if(r){r.value=pw;document.getElementById("posterWidthVal").textContent=pw}const so=document.getElementById("tabsOrientSelect");if(so)so.value=g(TABS_KEY)==="horizontal"?"horizontal":"vertical";const hw=g(H1W_KEY),hh=g(H1H_KEY);const hwv=(hw===undefined||isNaN(parseInt(hw,10)))?72:parseInt(hw,10);const hhv=(hh===undefined||isNaN(parseInt(hh,10)))?1:parseInt(hh,10);const hwr=document.getElementById("h1LineWRange"),hhr=document.getElementById("h1LineHRange");if(hwr){hwr.value=hwv;document.getElementById("h1LineWVal").textContent=hwv}if(hhr){hhr.value=hhv;document.getElementById("h1LineHVal").textContent=hhv}const fsel=document.getElementById("siteFontSelect");if(fsel){const fv=g(FONT_KEY);fsel.value=FONTS[fv]?fv:"times"}const fsr=document.getElementById("fontScaleRange");if(fsr){const sv=parseInt(g(FSCALE_KEY),10)||100;fsr.value=sv;document.getElementById("fontScaleVal").textContent=sv+"%"}const sbr=document.getElementById("sbWidthRange");if(sbr){const bv=parseInt(g(SBW_KEY),10)||6;sbr.value=bv;document.getElementById("sbWidthVal").textContent=bv}const ngr=document.getElementById("navGapRange");if(ngr){const gv=parseInt(g(NAVGAP_KEY),10)||19;ngr.value=gv;document.getElementById("navGapVal").textContent=gv}const nsr=document.getElementById("navScaleRange");if(nsr){const nv=parseInt(g(NAVSCALE_KEY),10)||100;nsr.value=nv;document.getElementById("navScaleVal").textContent=nv+"%"}}
+    {const g=k=>loc[k]!==undefined?loc[k]:pub[k];const pw=parseInt(g(POSTER_KEY),10)||210;const r=document.getElementById("posterWidthRange");if(r){r.value=pw;document.getElementById("posterWidthVal").textContent=pw}const so=document.getElementById("tabsOrientSelect");if(so)so.value=g(TABS_KEY)==="horizontal"?"horizontal":"vertical";const hw=g(H1W_KEY),hh=g(H1H_KEY);const hwv=(hw===undefined||isNaN(parseInt(hw,10)))?72:parseInt(hw,10);const hhv=(hh===undefined||isNaN(parseInt(hh,10)))?1:parseInt(hh,10);const hwr=document.getElementById("h1LineWRange"),hhr=document.getElementById("h1LineHRange");if(hwr){hwr.value=hwv;document.getElementById("h1LineWVal").textContent=hwv}if(hhr){hhr.value=hhv;document.getElementById("h1LineHVal").textContent=hhv}const fsel=document.getElementById("siteFontSelect");if(fsel){const fv=g(FONT_KEY);fsel.value=FONTS[fv]?fv:"times"}const fsr=document.getElementById("fontScaleRange");if(fsr){const sv=parseInt(g(FSCALE_KEY),10)||100;fsr.value=sv;document.getElementById("fontScaleVal").textContent=sv+"%"}const sbr=document.getElementById("sbWidthRange");if(sbr){const bv=parseInt(g(SBW_KEY),10)||6;sbr.value=bv;document.getElementById("sbWidthVal").textContent=bv}const ngr=document.getElementById("navGapRange");if(ngr){const gv=parseInt(g(NAVGAP_KEY),10)||19;ngr.value=gv;document.getElementById("navGapVal").textContent=gv}const nsr=document.getElementById("navScaleRange");if(nsr){const nv=parseInt(g(NAVSCALE_KEY),10)||100;nsr.value=nv;document.getElementById("navScaleVal").textContent=nv+"%"}{const tv=(loc[THEME_KEY]!==undefined)?loc[THEME_KEY]:pub[THEME_KEY];markTheme(tv)}}
     COLOR_SETTINGS.forEach(cs=>{const inp=document.getElementById(cs.id);if(!inp)return;const v=(loc[cs.key]!==undefined)?loc[cs.key]:pub[cs.key];inp.value=validHex(v)&&v.length===7?v:cs.def});
   }
 }
@@ -1627,7 +1664,7 @@ window.addEventListener("resize",()=>{
   }
 });
 function setEditMode(on){
-  editMode=on;document.body.classList.toggle("edit-mode",on);setEditableIn(document,on);if(on)document.querySelectorAll("details.about-more").forEach(d=>{d.open=true});
+  editMode=on;document.body.classList.toggle("edit-mode",on);setEditableIn(document,on);if(on)document.querySelectorAll("details.about-more").forEach(d=>{d.open=true;d.classList.add("is-open")});
   toggleBtn.textContent=on?"✓ Concluir edição":"✏️ Editar";editPanel.classList.toggle("open",on);
   updateCaptionLinkPresentation();
   if(on&&editPanel.style.left){requestAnimationFrame(()=>{const r=editPanel.getBoundingClientRect();applyEditPanelPosition(r.left,r.top,true)})}
@@ -1806,6 +1843,20 @@ function onH1Line(){document.getElementById("h1LineWVal").textContent=h1wR.value
 [h1wR,h1hR].forEach(r=>{r.addEventListener("input",onH1Line);r.addEventListener("change",onH1Line)});
 document.getElementById("h1LineWReset").addEventListener("click",()=>{h1wR.value=72;onH1Line()});
 document.getElementById("h1LineHReset").addEventListener("click",()=>{h1hR.value=1;onH1Line()});
+function chooseTheme(id){
+  const t=THEMES[id];if(!t)return;
+  const ed=loadEdits();const pub=window.__published||{};
+  const custom=COLOR_SETTINGS.some(cs=>ed[cs.key]!==undefined&&ed[cs.key]!=="");
+  if(custom&&!confirm("Aplicar um tema substitui as cores personalizadas que você ajustou individualmente. Continuar?"))return;
+  COLOR_SETTINGS.forEach(cs=>{if(pub[cs.key]!==undefined)ed[cs.key]="";else delete ed[cs.key];applyColorSetting(cs,"");const inp=document.getElementById(cs.id);if(inp)inp.value=cs.def});
+  if(id==="default"&&pub[THEME_KEY]===undefined)delete ed[THEME_KEY];else ed[THEME_KEY]=id;
+  if(id==="default"&&pub[BG_KEY]===undefined)delete ed[BG_KEY];else ed[BG_KEY]=t.bg;
+  saveEdits(ed);
+  applyPalette(id);if(id==="default")applyTheme(t.bg);
+  const bgI=document.getElementById("bgColorPicker");if(bgI)bgI.value=t.bg;
+  markTheme(id);updateIndicator(pub,ed);
+}
+document.getElementById("themeGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-theme]");if(b)chooseTheme(b.dataset.theme)});
 function navOrderNow(){return Array.from(document.querySelectorAll("#navLinks > li[data-nav-id]")).map(li=>li.dataset.navId)}
 function moveNavItem(li,dir){
   const ul=li.parentElement;let sib=dir<0?li.previousElementSibling:li.nextElementSibling;
@@ -2004,7 +2055,33 @@ document.getElementById("timeline").addEventListener("click",e=>{
   if(e.target.closest&&e.target.closest("#timelineToggle"))return;
   setTimelineCollapsed(false);
 });
-document.querySelectorAll("details.about-more > summary").forEach(sm=>sm.addEventListener("click",e=>{if(editMode)e.preventDefault()}));
+document.querySelectorAll("details.about-more").forEach(det=>{
+  const sm=det.querySelector("summary"),body=det.querySelector(".about-more-body");
+  if(!sm||!body)return;
+  const reduce=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let anim=null;
+  const done=()=>{anim=null;body.style.overflow=""};
+  sm.addEventListener("click",e=>{
+    e.preventDefault();if(editMode)return;
+    if(anim){anim.cancel();done()}
+    if(!det.open){
+      det.open=true;det.classList.add("is-open");if(reduce())return;
+      body.style.overflow="hidden";
+      anim=body.animate([{height:"0px",opacity:0,transform:"translateY(-8px)"},{height:body.scrollHeight+"px",opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});
+      anim.onfinish=done;anim.oncancel=done;
+    }else{
+      det.classList.remove("is-open");if(reduce()){det.open=false;return}
+      body.style.overflow="hidden";
+      anim=body.animate([{height:body.offsetHeight+"px",opacity:1,transform:"translateY(0)"},{height:"0px",opacity:0,transform:"translateY(-8px)"}],{duration:300,easing:"cubic-bezier(.4,0,.6,1)"});
+      anim.onfinish=()=>{det.open=false;done()};anim.oncancel=done;
+    }
+  });
+});
+// Voltar ao topo
+{const tt=document.getElementById("toTop");
+ const upd=()=>tt.classList.toggle("show",window.scrollY>600);
+ window.addEventListener("scroll",upd,{passive:true});upd();
+ tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));}
 window.__openSizeModal=openSizeModal;
 initTimelineCollapse();
 init();
