@@ -607,6 +607,18 @@ input,textarea,select,.search-box textarea{font-size:16px}
 .bibliography-topic:hover{transform:none}
 }
 </style>
+<style id="ajustes-barra-lateral">
+/* Só telas de toque (celular e tablet): impede a faixa preta à direita */
+@media (pointer:coarse) and (max-width:1366px){
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+main,section,footer{overflow-x:clip;max-width:100%}
+.home-grid>*{min-width:0;max-width:100%}
+.home-photo figure{min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+/* legenda da foto: nunca mais larga que a própria foto/coluna, mesmo com medidas salvas no JSON */
+.home-photo .caption{width:100%!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;position:static!important;text-align:left!important;white-space:normal!important}
+.home-photo .caption *:not(a){width:auto!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-indent:0!important;position:static!important;text-align:left!important;white-space:normal!important}
+}
+</style>
 </head>
 <body class="tl-collapsed">
 <div id="siteLoader" role="status" aria-label="Carregando o site"><div class="loader-ring"></div></div>
