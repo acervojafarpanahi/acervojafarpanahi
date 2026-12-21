@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Acervo Jafar Panahi</title>
 <link id="faviconLink" rel="icon" href="">
 <style>#siteLoader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--loader-bg,#0f172a);transition:opacity .4s ease,visibility .4s}
@@ -338,6 +338,7 @@ body.tl-collapsed .side-title-row{display:none!important}
 .panel-group summary{cursor:pointer;font-size:13px;font-weight:700;padding:6px 4px;color:var(--text)}
 .panel-group .color-row{margin-top:6px}
 .color-row span{flex:1}
+.color-row input[type=text]{flex:1.4;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font:13px system-ui,sans-serif}
 .edit-panel .mini-reset{flex:0 0 auto;padding:4px 8px;text-align:center}
 .color-block{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:8px}
 .cb-title{font-size:13px;font-weight:700;color:var(--text)}
@@ -488,6 +489,124 @@ section{padding:2.75rem 0}
 .nav-links>li[data-nav-id]>a[data-sizer]{white-space:nowrap;text-align:center}
 .nav-links>li[data-nav-id]>a[data-sizer]::before{content:attr(data-sizer);display:block;height:0;overflow:hidden;visibility:hidden;white-space:nowrap;pointer-events:none}
 </style>
+<style id="ajustes-mobile">
+/* ===== Mobile: celular e tablet, retrato e paisagem (a versão para computador não muda) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* respeita o "notch" e as bordas arredondadas em paisagem */
+.container{width:min(1150px,calc(100% - 2*max(4%,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))))}
+
+/* ---------- Menu em "hambúrguer": celulares e tablets (toque) em qualquer orientação ---------- */
+@media (max-width:700px),(max-width:1100px) and (pointer:coarse){
+html{scroll-padding-top:84px}
+.nav{flex-wrap:wrap;gap:.5rem}
+.menu-btn{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;line-height:1}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.4rem max(4%,env(safe-area-inset-left,0px)) .6rem;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 16px 30px rgba(0,0,0,.3)}
+.nav-links.open{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}
+.nav-links li{padding:.45rem 0;min-height:46px;display:flex;align-items:center}
+.nav-links>li[data-nav-id]:not(.nav-search-li):not(.nav-theme-li):not(.nav-lang-li){flex:1 1 100%}
+.nav-links>li.nav-search-li{margin-left:auto}
+.nav-links>li.nav-search-li,.nav-links>li.nav-theme-li,.nav-links>li.nav-lang-li{flex:0 0 auto}
+.nav-links>li.nav-theme-li{margin-left:.5rem}
+.nav-links>li[data-nav-id]{transform:none}
+.nav-links>li[data-nav-id]>a,.nav-links>li[data-nav-id]>a[data-sizer]{flex:1;text-align:left;padding:.5rem 0}
+.nav-links>li.nav-search-li,.nav-links>li.nav-theme-li,.nav-links>li.nav-lang-li{padding:.3rem 0!important}
+.nav-search-li{justify-content:flex-end}
+.lang-menu{right:auto;left:0}
+.nav-links a::after{display:none}
+}
+/* paisagem em celular/tablet: o menu vira colunas para caber na altura da tela */
+@media (orientation:landscape) and (pointer:coarse) and (max-width:1100px){
+.nav-links.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));column-gap:1.2rem;align-content:start}
+.nav-links li{min-height:42px}
+}
+
+/* ---------- Barra lateral: no celular/tablet ela sobrepõe o conteúdo em vez de empurrá-lo ---------- */
+@media (max-width:900px),(max-width:1100px) and (pointer:coarse),(max-height:500px) and (pointer:coarse){
+.timeline{height:100vh;height:100dvh}
+.timeline-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.tl-open{padding-left:0}
+body.tl-collapsed{padding-left:0}
+body.tl-open .timeline{top:0;transform:none;height:100vh;height:100dvh;max-height:none;border-radius:0;width:min(86vw,340px);padding-left:env(safe-area-inset-left,0px);box-shadow:8px 0 30px rgba(0,0,0,.5)}
+.timeline-edge{left:min(86vw,340px)}
+/* fechada: vira uma pequena aba na lateral, sem ocupar a largura da página */
+body.tl-collapsed .timeline{left:env(safe-area-inset-left,0px);top:50%;height:auto;max-height:min(72vh,380px);width:36px;transform:translateY(-50%);border:1px solid var(--border);border-left:none;border-radius:0 12px 12px 0;box-shadow:4px 0 14px rgba(0,0,0,.3);cursor:pointer}
+body.tl-collapsed .timeline-head{padding:6px 0 0}
+body.tl-collapsed .timeline-vlabel{max-height:190px;font-size:.7rem;letter-spacing:1px;margin:8px 0 12px}
+body.nav-open.tl-collapsed .timeline{opacity:0;pointer-events:none}
+/* fundo escurecido: um toque fora fecha a barra (o clique já era tratado pelo script) */
+body.tl-open:not(.edit-mode)::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:85}
+}
+
+/* ---------- Conteúdo: tablets e celulares ---------- */
+@media (max-width:1024px){
+.films-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:1.2rem 1rem;justify-content:stretch}
+.film-meta{font-size:.82rem}
+.bibliography-topics-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.synopsis-modal-content,.image-modal-content{max-height:88vh;max-height:88dvh}
+}
+@media (min-width:601px) and (max-width:1024px){
+.home-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem;text-align:var(--text-align)}
+.home-photo{order:0}
+.home-photo img{max-width:100%}
+.home-text{padding:1.6rem}
+.home-text p{font-size:1rem}
+.home-text h1{font-size:clamp(1.9rem,4.4vw,2.4rem)}
+}
+@media (max-width:600px){
+.home-grid{grid-template-columns:1fr;gap:1.1rem;text-align:var(--text-align)}
+.home-photo{order:-1}
+.home-photo figure{max-width:300px;margin:0 auto!important}
+.home-photo img{max-width:100%}
+.home-text{padding:1.2rem}
+.home-text p{font-size:1rem}
+.home-text .home-eyebrow{font-size:.7rem}
+}
+@media (max-width:520px){
+.bibliography-topics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.bibliography-topic{padding:.75rem .8rem;min-height:56px;font-size:.95rem}
+.footer-contact,.contact-list{width:100%}
+.contact-box{min-width:0;width:100%;text-align:center}
+}
+
+/* ---------- Paisagem em celular (pouca altura): cabeçalho compacto, seções mais enxutas ---------- */
+@media (max-height:500px) and (pointer:coarse){
+html{scroll-padding-top:62px}
+header .nav{padding:.35rem 0}
+.logo{font-size:1.15rem}.logo-img{width:30px;height:30px}
+.nav-links{max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px)}
+.side-tab{padding:6px 9px;font-size:12px}
+.timeline.tabs-vertical .side-tab{padding:8px 5px}
+section{padding:2rem 0}
+#inicio{padding-top:1.4rem}
+.section-title{font-size:1.6rem}
+.section-subtitle{margin-bottom:1.4rem}
+.synopsis-modal-content,.image-modal-content{max-height:94vh;max-height:94dvh;padding:1.1rem}
+.synopsis-modal,.image-modal{align-items:flex-start;padding:.5rem}
+}
+
+/* ---------- Toque: alvos maiores, sem "hover" preso, sem zoom automático do iOS ---------- */
+@media (pointer:coarse){
+.search-toggle{width:44px;height:44px}
+.search-close,.search-results button{width:36px;height:36px}
+input,textarea,select,.search-box textarea{font-size:16px}
+.timeline-toggle{width:38px;height:38px}
+.side-tab{padding:8px 11px;font-size:13px}
+.side-item-link{padding:10px 12px}
+.synopsis-btn,.film-links a{padding:.6rem .7rem;font-size:.85rem}
+.pdf-link,.video-open{padding:.7rem 1.1rem}
+.videos-carousel-controls button{width:46px;height:46px}
+.videos-dots button{position:relative}
+.videos-dots button::before{content:"";position:absolute;inset:-12px}
+.lang-btn,.lang-menu button{padding:8px 10px;font-size:13px}
+.theme-opt{padding:12px}
+.to-top{width:48px;height:48px;right:max(20px,env(safe-area-inset-right,0px))}
+.edit-toolbar{right:max(10px,env(safe-area-inset-right,0px))}
+}
+@media (hover:none){
+.film-card:hover{transform:none;border-color:var(--border)}
+.bibliography-topic:hover{transform:none}
+}
+</style>
 </head>
 <body class="tl-collapsed">
 <div id="siteLoader" role="status" aria-label="Carregando o site"><div class="loader-ring"></div></div>
@@ -613,7 +732,7 @@ section{padding:2.75rem 0}
 <p class="section-subtitle" data-key="films-subtitle">Filmografia selecionada. Clique nos links para ver a página no Letterboxd ou acessar o filme.</p>
 <div class="films-grid">
 <article class="film-card" data-film-id="film1">
-<img class="film-poster" data-key="film1-poster" data-resize-key="film1-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+White+Balloon" alt="Pôster de The White Balloon" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film1-poster" data-resize-key="film1-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+White+Balloon" alt="Pôster de The White Balloon" />
 <div class="film-info">
 <h3 data-key="film1-title">O Balão Branco (The White Balloon)</h3>
 <div class="film-meta" data-key="film1-meta">1995 · Direção: Jafar Panahi</div>
@@ -628,7 +747,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film2">
-<img class="film-poster" data-key="film2-poster" data-resize-key="film2-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+Mirror" alt="Pôster de The Mirror" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film2-poster" data-resize-key="film2-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+Mirror" alt="Pôster de The Mirror" />
 <div class="film-info">
 <h3 data-key="film2-title">O Espelho (The Mirror)</h3>
 <div class="film-meta" data-key="film2-meta">1996 · Direção: Jafar Panahi</div>
@@ -643,7 +762,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film3">
-<img class="film-poster" data-key="film3-poster" data-resize-key="film3-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+Circle" alt="Pôster de The Circle" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film3-poster" data-resize-key="film3-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+Circle" alt="Pôster de The Circle" />
 <div class="film-info">
 <h3 data-key="film3-title">O Círculo (The Circle)</h3>
 <div class="film-meta" data-key="film3-meta">2000 · Direção: Jafar Panahi</div>
@@ -658,7 +777,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film4">
-<img class="film-poster" data-key="film4-poster" data-resize-key="film4-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Crimson+Gold" alt="Pôster de Crimson Gold" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film4-poster" data-resize-key="film4-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Crimson+Gold" alt="Pôster de Crimson Gold" />
 <div class="film-info">
 <h3 data-key="film4-title">Ouro Carmim (Crimson Gold)</h3>
 <div class="film-meta" data-key="film4-meta">2003 · Direção: Jafar Panahi</div>
@@ -673,7 +792,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film5">
-<img class="film-poster" data-key="film5-poster" data-resize-key="film5-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Offside" alt="Pôster de Offside" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film5-poster" data-resize-key="film5-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Offside" alt="Pôster de Offside" />
 <div class="film-info">
 <h3 data-key="film5-title">Fora de Jogo (Offside)</h3>
 <div class="film-meta" data-key="film5-meta">2006 · Direção: Jafar Panahi</div>
@@ -688,7 +807,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film6">
-<img class="film-poster" data-key="film6-poster" data-resize-key="film6-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=This+Is+Not+a+Film" alt="Pôster de This Is Not a Film" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film6-poster" data-resize-key="film6-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=This+Is+Not+a+Film" alt="Pôster de This Is Not a Film" />
 <div class="film-info">
 <h3 data-key="film6-title">Isto Não É um Filme (This Is Not a Film)</h3>
 <div class="film-meta" data-key="film6-meta">2011 · Direção: Jafar Panahi e Mojtaba Mirtahmasb</div>
@@ -703,7 +822,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film7">
-<img class="film-poster" data-key="film7-poster" data-resize-key="film7-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Closed+Curtain" alt="Pôster de Closed Curtain" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film7-poster" data-resize-key="film7-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Closed+Curtain" alt="Pôster de Closed Curtain" />
 <div class="film-info">
 <h3 data-key="film7-title">Cortinas Fechadas (Closed Curtain)</h3>
 <div class="film-meta" data-key="film7-meta">2013 · Direção: Jafar Panahi e Kambuzia Partovi</div>
@@ -718,7 +837,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film8">
-<img class="film-poster" data-key="film8-poster" data-resize-key="film8-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Taxi" alt="Pôster de Taxi" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film8-poster" data-resize-key="film8-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Taxi" alt="Pôster de Taxi" />
 <div class="film-info">
 <h3 data-key="film8-title">Táxi (Taxi)</h3>
 <div class="film-meta" data-key="film8-meta">2015 · Direção: Jafar Panahi</div>
@@ -733,7 +852,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film9">
-<img class="film-poster" data-key="film9-poster" data-resize-key="film9-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=3+Faces" alt="Pôster de 3 Faces" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film9-poster" data-resize-key="film9-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=3+Faces" alt="Pôster de 3 Faces" />
 <div class="film-info">
 <h3 data-key="film9-title">Três Faces (3 Faces)</h3>
 <div class="film-meta" data-key="film9-meta">2018 · Direção: Jafar Panahi</div>
@@ -748,7 +867,7 @@ section{padding:2.75rem 0}
 </div>
 </article>
 <article class="film-card" data-film-id="film10">
-<img class="film-poster" data-key="film10-poster" data-resize-key="film10-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=No+Bears" alt="Pôster de No Bears" />
+<img class="film-poster" loading="lazy" decoding="async" data-key="film10-poster" data-resize-key="film10-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=No+Bears" alt="Pôster de No Bears" />
 <div class="film-info">
 <h3 data-key="film10-title">Sem Ursos (No Bears)</h3>
 <div class="film-meta" data-key="film10-meta">2022 · Direção: Jafar Panahi</div>
@@ -925,7 +1044,7 @@ section{padding:2.75rem 0}
 <div class="color-block"><span class="cb-title">🎨 Cor do texto selecionado</span><div class="swatches" id="textSwatches"><button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc" title="#f8fafc"></button><button type="button" class="swatch" data-color="#cbd5e1" style="background:#cbd5e1" title="#cbd5e1"></button><button type="button" class="swatch" data-color="#94a3b8" style="background:#94a3b8" title="#94a3b8"></button><button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="#38bdf8"></button><button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e" title="#22c55e"></button><button type="button" class="swatch" data-color="#facc15" style="background:#facc15" title="#facc15"></button><button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b" title="#f59e0b"></button><button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" title="#ef4444"></button><button type="button" class="swatch" data-color="#ec4899" style="background:#ec4899" title="#ec4899"></button><button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7" title="#a855f7"></button><button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a" title="#0f172a"></button><button type="button" class="swatch" data-color="#000000" style="background:#000000" title="#000000"></button></div><div class="inline-row"><input type="color" id="textColorPicker" value="#38bdf8" /><button type="button" id="textColorApply">Aplicar</button><button type="button" id="textColorClear">Cor padrão</button></div><small>Selecione o texto e clique numa cor (ou escolha uma e clique em Aplicar).</small></div>
 <div class="color-block"><span class="cb-title">🎨 Tema de cores</span><small>Clique para trocar a paleta do site. Os visitantes também podem alternar entre estes temas pelo ícone ◐ no menu.</small><div class="theme-grid" id="themeGrid"></div></div>
 <details class="panel-group" id="themeEditor"><summary id="themeEditorTitle">✏️ Ajustar este tema</summary>
-<div class="color-row"><input type="color" id="tp-bg" value="#000000" /><span>Fundo</span></div><div class="color-row"><input type="color" id="tp-card" value="#000000" /><span>Caixas e cartões</span></div><div class="color-row"><input type="color" id="tp-border" value="#000000" /><span>Bordas</span></div><div class="color-row"><input type="color" id="tp-text" value="#000000" /><span>Texto</span></div><div class="color-row"><input type="color" id="tp-muted" value="#000000" /><span>Texto secundário</span></div><div class="color-row"><input type="color" id="tp-primary" value="#000000" /><span>Cor de destaque</span></div><div class="color-row"><input type="color" id="tp-primaryDark" value="#000000" /><span>Destaque escuro (ao passar o mouse)</span></div>
+<div class="color-row"><span>Nome do tema</span><input type="text" id="tp-name" maxlength="30" placeholder="Nome do tema" /><button type="button" class="mini-reset" id="tp-name-reset" title="Voltar ao nome original">↺</button></div><div class="color-row"><input type="color" id="tp-bg" value="#000000" /><span>Fundo</span></div><div class="color-row"><input type="color" id="tp-card" value="#000000" /><span>Caixas e cartões</span></div><div class="color-row"><input type="color" id="tp-border" value="#000000" /><span>Bordas</span></div><div class="color-row"><input type="color" id="tp-text" value="#000000" /><span>Texto</span></div><div class="color-row"><input type="color" id="tp-muted" value="#000000" /><span>Texto secundário</span></div><div class="color-row"><input type="color" id="tp-primary" value="#000000" /><span>Cor de destaque</span></div><div class="color-row"><input type="color" id="tp-primaryDark" value="#000000" /><span>Destaque escuro (ao passar o mouse)</span></div>
 <button type="button" id="themeRestore">↺ Restaurar cores originais deste tema</button>
 </details>
 <details class="panel-group" open><summary>🖌️ Cores do site (ajustes individuais)</summary>
@@ -1064,6 +1183,8 @@ const REMOVED_FINALIDADE_KEY="__removed_finalidade__";
 const THEME_KEY="__theme__";
 const THEMES_BASE={"default": {"name": "Azul noturno", "bg": "#0f172a", "card": "#1e293b", "border": "#334155", "text": "#f8fafc", "muted": "#cbd5e1", "primary": "#38bdf8", "primaryDark": "#0ea5e9"}, "marfim": {"name": "Marfim acadêmico", "bg": "#faf8f3", "card": "#f0ebdf", "border": "#d3cbb9", "text": "#1f1d1a", "muted": "#4a463f", "primary": "#8c2f39", "primaryDark": "#6f232c"}, "papel": {"name": "Papel e tinta", "bg": "#f5f5f2", "card": "#ffffff", "border": "#d4d4d0", "text": "#14213d", "muted": "#46506b", "primary": "#1d3a6e", "primaryDark": "#14284f"}, "grafite": {"name": "Grafite", "bg": "#17181a", "card": "#232528", "border": "#3a3d42", "text": "#f2f2f0", "muted": "#c4c6c9", "primary": "#8fb3d9", "primaryDark": "#6f97c4"}};
 const THEME_PRESETS_KEY="__theme_presets__";
+const THEME_NAMES_KEY="__theme_names__";
+const escHTML=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const VISITOR_THEME_KEY="panahi-visitor-theme";
 const TP_FIELDS=["bg","card","border","text","muted","primary","primaryDark"];
 const NAVGAP_KEY="__nav_gap__";
@@ -1137,6 +1258,7 @@ function getTheme(id){
   const base=THEMES_BASE[id];if(!base)return null;
   const o=(window.__themePresets||{})[id];
   const t=Object.assign({},base,(o&&typeof o==="object")?o:{});
+  {const nm=(window.__themeNames||{})[id];if(typeof nm==="string"&&nm.trim())t.name=nm.trim()}
   t.sideBox=t.bg;t.eyebrow=t.primary;t.linkText=lumOf(t.primary)>0.55?"#0f172a":"#ffffff";
   return t;
 }
@@ -1151,7 +1273,7 @@ function applyPalette(id){
   r.setProperty("--primary",t.primary);r.setProperty("--primary-dark",t.primaryDark);r.setProperty("--side-box",t.sideBox);
   r.setProperty("--film-link-text",t.linkText);r.setProperty("--eyebrow",t.eyebrow);
 }
-function themePrevHTML(t){return '<span class="theme-prev" style="background:'+t.bg+';border-color:'+t.border+'"><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i><b style="color:'+t.text+'">Aa</b></span><span class="theme-name">'+t.name+'</span>'}
+function themePrevHTML(t){return '<span class="theme-prev" style="background:'+t.bg+';border-color:'+t.border+'"><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i><b style="color:'+t.text+'">Aa</b></span><span class="theme-name">'+escHTML(t.name)+'</span>'}
 function renderThemeGrid(){
   const g=document.getElementById("themeGrid");if(!g)return;
   g.innerHTML="";
@@ -1163,6 +1285,7 @@ function fillThemeEditor(id){
   const t=getTheme(id);if(!t)return;
   TP_FIELDS.forEach(f=>{const el=document.getElementById("tp-"+f);if(el)el.value=t[f]});
   const ti=document.getElementById("themeEditorTitle");if(ti)ti.textContent="✏️ Ajustar o tema “"+t.name+"”";
+  const ni=document.getElementById("tp-name");if(ni&&document.activeElement!==ni)ni.value=t.name;
   const rb=document.getElementById("themeRestore");if(rb)rb.disabled=!hasPreset(id);
 }
 function markTheme(id){window.__activeTheme=THEMES_BASE[id]?id:"default";markThemeCards();fillThemeEditor(window.__activeTheme)}
@@ -1174,7 +1297,7 @@ function renderThemePop(){
   const vt=getVisitorTheme();const pubTh=(window.__published||{})[THEME_KEY];
   const cur=vt||(THEMES_BASE[pubTh]?pubTh:"default");
   pop.innerHTML="";
-  Object.keys(THEMES_BASE).forEach(id=>{const t=getTheme(id);const b=document.createElement("button");b.type="button";b.className="theme-opt"+(id===cur?" active":"");b.dataset.theme=id;b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",id===cur?"true":"false");b.innerHTML='<span class="theme-dots"><i style="background:'+t.bg+'"></i><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i></span><span class="theme-opt-name">'+t.name+'</span>';pop.appendChild(b)});
+  Object.keys(THEMES_BASE).forEach(id=>{const t=getTheme(id);const b=document.createElement("button");b.type="button";b.className="theme-opt"+(id===cur?" active":"");b.dataset.theme=id;b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",id===cur?"true":"false");b.innerHTML='<span class="theme-dots"><i style="background:'+t.bg+'"></i><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i></span><span class="theme-opt-name">'+escHTML(t.name)+'</span>';pop.appendChild(b)});
   if(vt){const r=document.createElement("button");r.type="button";r.className="theme-opt theme-reset";r.dataset.theme="";r.textContent="↺ Usar o tema do site";pop.appendChild(r)}
 }
 function setVisitorTheme(id){
@@ -1228,7 +1351,7 @@ function applySizes(p,l){document.querySelectorAll("[data-resize-key]").forEach(
 function applyLinkEdits(p,l){document.querySelectorAll("[data-link-key]").forEach(a=>{const k=LINK_PREFIX+a.dataset.linkKey;const v=(isEditor&&l[k]!==undefined)?l[k]:p&&p[k];if(v!==undefined)a.href=v})}
 function applyAlignEdits(p,l){document.querySelectorAll("[data-key]:not(img)").forEach(el=>{const k=ALIGN_PREFIX+el.dataset.key;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);if(v)el.style.textAlign=v})}
 function applyFontSizes(p,l){document.querySelectorAll("[data-key]:not(img)").forEach(el=>{const k=FONT_PREFIX+el.dataset.key;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);if(v)el.style.fontSize=v})}
-function buildNewFilmHTML(id){return'<article class="film-card" data-film-id="'+id+'"><img class="film-poster" data-key="'+id+'-poster" data-resize-key="'+id+'-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Novo+filme" alt="Pôster do novo filme" /><div class="film-info"><h3 data-key="'+id+'-title">Novo filme</h3><div class="film-meta" data-key="'+id+'-meta">Ano · Direção</div><p class="film-synopsis" data-key="'+id+'-synopsis">Sinopse do filme. Edite aqui.</p><div class="film-actions"><button type="button" class="synopsis-btn" data-synopsis-for="'+id+'" data-key="synopsis-button-title">Sinopse</button><div class="film-links"><a data-key="film-letterboxd-label" data-link-key="'+id+'-letterboxd" href="#" target="_blank" rel="noopener">Letterboxd</a><a data-key="film-access-label" data-link-key="'+id+'-access" href="#" target="_blank" rel="noopener">Acesso</a></div></div></div></article>'}
+function buildNewFilmHTML(id){return'<article class="film-card" data-film-id="'+id+'"><img class="film-poster" loading="lazy" decoding="async" data-key="'+id+'-poster" data-resize-key="'+id+'-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Novo+filme" alt="Pôster do novo filme" /><div class="film-info"><h3 data-key="'+id+'-title">Novo filme</h3><div class="film-meta" data-key="'+id+'-meta">Ano · Direção</div><p class="film-synopsis" data-key="'+id+'-synopsis">Sinopse do filme. Edite aqui.</p><div class="film-actions"><button type="button" class="synopsis-btn" data-synopsis-for="'+id+'" data-key="synopsis-button-title">Sinopse</button><div class="film-links"><a data-key="film-letterboxd-label" data-link-key="'+id+'-letterboxd" href="#" target="_blank" rel="noopener">Letterboxd</a><a data-key="film-access-label" data-link-key="'+id+'-access" href="#" target="_blank" rel="noopener">Acesso</a></div></div></div></article>'}
 function buildNewBiblioHTML(id){return'<div class="biblio-item" data-biblio-id="'+id+'" data-resize-key="'+id+'"><h3 data-key="'+id+'-title">Novo texto</h3><p data-key="'+id+'-desc">Descrição do texto. Edite aqui.</p><a class="pdf-link" data-key="'+id+'-link-text" data-link-key="'+id+'-link" href="#" target="_blank" rel="noopener">Abrir PDF ↗</a></div>'}
 function buildNewTimelineHTML(id){return'<li class="timeline-item" data-timeline-id="'+id+'"><div class="timeline-date" data-key="'+id+'-date">Data</div><p class="timeline-text" data-key="'+id+'-text">Descrição do acontecimento.</p></li>'}
 function buildNewSideHTML(type,id){return'<div class="side-item" data-side-type="'+type+'" data-side-id="'+id+'"><h4 class="side-item-title" data-key="'+id+'-title">'+(type==="textos"?"Novo texto":"Nova notícia")+'</h4><p class="side-item-text" data-key="'+id+'-text">Descrição. Edite aqui.</p><a class="side-item-link" data-key="'+id+'-link-text" data-link-key="'+id+'-link" href="#" target="_blank" rel="noopener">Abrir link externo ↗</a></div>'}
@@ -1860,6 +1983,7 @@ function updateCaptionLinkPresentation(){
 function applySiteData(pub,loc){
   window.__published=pub||{};
   {const lp=loc[THEME_PRESETS_KEY];window.__themePresets=(isEditor&&lp!==undefined)?((lp&&typeof lp==="object")?lp:{}):((pub[THEME_PRESETS_KEY]&&typeof pub[THEME_PRESETS_KEY]==="object")?pub[THEME_PRESETS_KEY]:{})}
+  {const ln=loc[THEME_NAMES_KEY];const nv=(isEditor&&ln!==undefined)?ln:pub[THEME_NAMES_KEY];window.__themeNames=(nv&&typeof nv==="object")?nv:{}}
   const vt=isEditor?null:getVisitorTheme();
   const th=vt||((isEditor&&loc[THEME_KEY]!==undefined)?loc[THEME_KEY]:pub[THEME_KEY]);applyPalette(th);
   const bg=vt?null:((isEditor&&loc[BG_KEY])||pub[BG_KEY]);if(bg&&!(paletteActive(th)&&bg===getTheme(th).bg))applyTheme(bg);
@@ -2258,6 +2382,20 @@ function restorePreset(){
 }
 TP_FIELDS.forEach(f=>{const el=document.getElementById("tp-"+f);if(el)el.addEventListener("input",()=>editPreset(f,el.value))});
 document.getElementById("themeRestore").addEventListener("click",restorePreset);
+function setThemeName(name){
+  const id=window.__activeTheme||"default";
+  const cur=Object.assign({},window.__themeNames||{});
+  const v=String(name).trim();
+  if(v&&v!==THEMES_BASE[id].name)cur[id]=v;else delete cur[id];
+  window.__themeNames=cur;
+  commitSetting(THEME_NAMES_KEY,Object.keys(cur).length?cur:"","");
+  renderThemeGrid();renderThemePop();
+  const ti=document.getElementById("themeEditorTitle");if(ti)ti.textContent="✏️ Ajustar o tema “"+getTheme(id).name+"”";
+}
+{const ni=document.getElementById("tp-name");
+ ni.addEventListener("input",()=>setThemeName(ni.value));
+ ni.addEventListener("blur",()=>{if(!ni.value.trim())ni.value=getTheme(window.__activeTheme||"default").name});
+ document.getElementById("tp-name-reset").addEventListener("click",()=>{setThemeName("");ni.value=getTheme(window.__activeTheme||"default").name});}
 // seletor de tema do visitante
 {const sw=document.getElementById("themeSwitch"),btn=document.getElementById("themeSwitchBtn"),pop=document.getElementById("themePop");
  if(sw&&btn&&pop){
@@ -2615,6 +2753,21 @@ r.append(a,t);$('leList').appendChild(r)});count();filter();ed.classList.add('op
 $('leFind').oninput=filter;$('leMissing').onchange=filter;$('leClose').onclick=()=>ed.classList.remove('open');
 $('lePreview').onclick=()=>{ed.classList.remove('open');if(editing())$('toggleEdit').click();setLang('en')};
 const b=document.createElement('button');b.type='button';b.textContent='🌐 Editar versão em inglês';b.onclick=openEditor;panel.insertBefore(b,$('exportBtn'));
+})();
+</script>
+<script id="ajustes-mobile-js">
+(function(){
+const btn=document.getElementById("menuBtn"),nav=document.getElementById("navLinks");
+if(!btn||!nav)return;
+const sync=()=>{const o=nav.classList.contains("open");btn.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("nav-open",o)};
+btn.setAttribute("aria-controls","navLinks");sync();
+btn.addEventListener("click",sync);
+const close=()=>{nav.classList.remove("open");sync()};
+// toque fora do menu, Esc ou girar o aparelho fecham o menu aberto
+document.addEventListener("click",e=>{if(!nav.classList.contains("open"))return;if(nav.contains(e.target)||btn.contains(e.target))return;close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open"))close()});
+window.addEventListener("orientationchange",close);
+nav.addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(sync,0)});
 })();
 </script>
 </body>
