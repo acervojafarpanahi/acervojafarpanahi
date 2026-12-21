@@ -1297,9 +1297,10 @@ function renderThemePop(){
   const vt=getVisitorTheme();const pubTh=(window.__published||{})[THEME_KEY];
   const cur=vt||(THEMES_BASE[pubTh]?pubTh:"default");
   pop.innerHTML="";
-  Object.keys(THEMES_BASE).forEach(id=>{const t=getTheme(id);const b=document.createElement("button");b.type="button";b.className="theme-opt"+(id===cur?" active":"");b.dataset.theme=id;b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",id===cur?"true":"false");b.innerHTML='<span class="theme-dots"><i style="background:'+t.bg+'"></i><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i></span><span class="theme-opt-name">'+escHTML(t.name)+'</span>';pop.appendChild(b)});
-  if(vt){const r=document.createElement("button");r.type="button";r.className="theme-opt theme-reset";r.dataset.theme="";r.textContent="↺ Usar o tema do site";pop.appendChild(r)}
+  Object.keys(THEMES_BASE).forEach(id=>{const t=getTheme(id);const b=document.createElement("button");b.type="button";b.className="theme-opt"+(id===cur?" active":"");b.dataset.theme=id;b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",id===cur?"true":"false");b.innerHTML='<span class="theme-dots"><i style="background:'+t.bg+'"></i><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i></span><span class="theme-opt-name" data-pt="'+escHTML(t.name)+'">'+escHTML(t.name)+'</span>';pop.appendChild(b)});
+  if(vt){const r=document.createElement("button");r.type="button";r.className="theme-opt theme-reset";r.dataset.theme="";r.textContent="↺ Usar o tema do site";r.dataset.pt="↺ Usar o tema do site";pop.appendChild(r)}
 }
+window.__themeNamesList=()=>Object.keys(THEMES_BASE).map(id=>getTheme(id).name);
 function setVisitorTheme(id){
   try{if(id)localStorage.setItem(VISITOR_THEME_KEY,id);else localStorage.removeItem(VISITOR_THEME_KEY)}catch(e){}
   const pub=window.__published||{};
@@ -2680,7 +2681,7 @@ $('editPanelPositionReset').addEventListener('click',()=>{panel.style.width=pane
 const hint=document.querySelector('.edit-hint'),x=document.createElement('button');x.type='button';x.className='hint-close';x.textContent='✕';x.setAttribute('aria-label','Fechar aviso');x.onclick=()=>hint.classList.add('closed');hint.appendChild(x);
 // Idiomas
 const KEY='__i18n_en__',STORE='panahi-site-edits-v1',PREF='panahi-lang';
-const BASE={'Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close'};
+const BASE={'Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
 const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.nav-lang-li,.video-clone,.link-btn,.remove-btn,.resize-btn,#siteLoader';
 const editing=()=>body.classList.contains('edit-mode');
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}};
@@ -2692,7 +2693,10 @@ const original=n=>n.__en!==undefined&&n.nodeValue===n.__en?n.__pt:n.nodeValue;
 function apply(){const en=lang==='en'&&!editing(),d=dict();
 nodes().forEach(n=>{const pt=original(n),t=en&&d[clean(pt)];
 if(t){const v=pt.match(/^\s*/)[0]+t+pt.match(/\s*$/)[0];n.__pt=pt;n.__en=v;if(n.nodeValue!==v)n.nodeValue=v}else if(n.nodeValue!==pt)n.nodeValue=pt});
-root.lang=en?'en':'pt-BR';const i=$('searchInput');if(i)i.placeholder=en?'Search':'Pesquisar';requestAnimationFrame(lockNav)}
+root.lang=en?'en':'pt-BR';const i=$('searchInput');if(i)i.placeholder=en?'Search':'Pesquisar';
+// seletor de temas (fica fora da varredura de texto): troca só quando o texto muda, para não gerar laço no observador
+document.querySelectorAll('#themePop [data-pt]').forEach(el=>{const pt=el.dataset.pt,v=en?(d[clean(pt)]||pt):pt;if(el.textContent!==v)el.textContent=v});
+requestAnimationFrame(lockNav)}
 const BR='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#009b3a" d="M0 0h20v14H0z"/><path fill="#fedf00" d="M10 1.5 18.5 7 10 12.500 1.500 7z"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg>';
 const US='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#fff" d="M0 0h20v14H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h20M0 5h20M0 9h20M0 13h20"/><path fill="#3c3b6e" d="M0 0h9v8H0z"/></svg>';
 const opt={pt:'PT - '+BR,en:'EN - '+US};
@@ -2746,7 +2750,8 @@ const NAMES={inicio:'Início',filmes:'Filmes','bibliografia-topicos':'Bibliograf
 let items=[];
 function count(){const d=dict();$('leCount').textContent=items.filter(i=>d[i[0]]).length+' de '+items.length+' traduzidos'}
 function filter(){const q=$('leFind').value.toLowerCase(),d=dict();[...$('leList').children].forEach((r,i)=>r.style.display=(!q||items[i][0].toLowerCase().includes(q))&&!($('leMissing').checked&&d[items[i][0]])?'':'none')}
-function openEditor(){const m=new Map(),d=dict();nodes().forEach(n=>{const t=clean(original(n));if(!m.has(t)){const s=n.parentElement.closest('[id="timeline"],section[id]');m.set(t,s?NAMES[s.id]||s.id:'Menu e rodapé')}});items=[...m];
+function openEditor(){const m=new Map(),d=dict();nodes().forEach(n=>{const t=clean(original(n));if(!m.has(t)){const s=n.parentElement.closest('[id="timeline"],section[id]');m.set(t,s?NAMES[s.id]||s.id:'Menu e rodapé')}});(window.__themeNamesList?window.__themeNamesList():[]).concat(['↺ Usar o tema do site']).forEach(n=>{const t=clean(n);if(!m.has(t))m.set(t,'Temas de cores')});
+items=[...m];
 $('leList').textContent='';items.forEach(([pt,where])=>{const r=document.createElement('div');r.className='le-row';const a=document.createElement('div'),s=document.createElement('small'),t=document.createElement('textarea');s.textContent=where;a.append(s,pt);t.placeholder='Escreva em inglês';t.value=d[pt]||'';
 t.oninput=()=>{const all=load(),o=Object.assign({},(window.__published||{})[KEY],all[KEY]);o[pt]=t.value.trim();all[KEY]=o;try{localStorage.setItem(STORE,JSON.stringify(all))}catch(e){alert('Não foi possível salvar: armazenamento cheio. Exporte o conteúdo.')}count()};
 r.append(a,t);$('leList').appendChild(r)});count();filter();ed.classList.add('open')}
