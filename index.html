@@ -485,6 +485,8 @@ section{padding:2.75rem 0}
 .video-info .video-desc{font-size:.9rem}
 }
 @media (max-width:700px){.synopsis-btn,.film-links a{font-size:.75rem;padding:.4rem .5rem}}
+.nav-links>li[data-nav-id]>a[data-sizer]{white-space:nowrap;text-align:center}
+.nav-links>li[data-nav-id]>a[data-sizer]::before{content:attr(data-sizer);display:block;height:0;overflow:hidden;visibility:hidden;white-space:nowrap;pointer-events:none}
 </style>
 </head>
 <body class="tl-collapsed">
@@ -2564,20 +2566,16 @@ document.addEventListener('click',e=>{if(!li.contains(e.target))show(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
 function setLang(v){lang=v;cur.innerHTML=opt[v];try{localStorage.setItem(PREF,v)}catch(e){}apply()}
 menu.onclick=e=>{const o=e.target.closest('[data-l]');if(!o)return;show(false);if(editing()&&o.dataset.l==='en')openEditor();else setLang(o.dataset.l)};
-// Largura fixa nos itens do menu: cada um reserva o espaço do maior texto entre PT e EN,
-// então trocar o idioma não desloca os itens vizinhos. A medida usa canvas para não mexer no DOM.
-const measureCtx=document.createElement('canvas').getContext('2d');
+// Largura fixa nos itens do menu: cada item carrega, escondido, o texto do OUTRO idioma (atributo data-sizer,
+// desenhado por CSS em ::before). Assim a largura é sempre a do maior texto, medida pelo próprio navegador
+// com a fonte real, e trocar o idioma não desloca nada. Atributos não disparam o observador de texto.
 function lockNav(){
-  const d=dict();
+  const en=lang==='en'&&!editing(),d=dict();
   document.querySelectorAll('#navLinks > li[data-nav-id] > a').forEach(a=>{
-    a.style.minWidth='';a.style.textAlign='center';
-    if(a.offsetParent===null)return;
     const tn=Array.from(a.childNodes).find(n=>n.nodeType===3&&/\p{L}/u.test(n.nodeValue));
     if(!tn)return;
-    const pt=clean(original(tn)),en=d[pt]||pt,cs=getComputedStyle(a);
-    measureCtx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-    const w=Math.ceil(Math.max(measureCtx.measureText(pt).width,measureCtx.measureText(en).width));
-    a.style.minWidth=w+'px';
+    const pt=clean(original(tn));
+    a.setAttribute('data-sizer',en?pt:(d[pt]||pt));
   });
 }
 function lockLangBtn(){
@@ -2590,6 +2588,7 @@ function lockAll(){lockNav();lockLangBtn()}
 let lockTimer;addEventListener('resize',()=>{clearTimeout(lockTimer);lockTimer=setTimeout(lockAll,150)});
 addEventListener('load',lockAll);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lockAll);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',lockAll);
 // Bibliografia: clicar no texto da caixa abre a barra de alinhamento
 window.addEventListener('click',e=>{const t=editing()&&!e.target.closest('.link-btn')&&e.target.closest('.bibliography-topic');if(!t)return;e.preventDefault();e.stopPropagation();const l=t.querySelector('.bibliography-topic-label');l.contentEditable='true';l.focus();showAlign(l)},true);
 function showAlign(l){l.dispatchEvent(new FocusEvent('focusin',{bubbles:true}))}
