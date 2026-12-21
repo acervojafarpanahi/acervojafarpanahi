@@ -139,14 +139,17 @@
   },
   "films-subtitle": "<span style=\"color: rgb(169, 180, 190);\">Filmes em que Panahi desempenhou o papel de diretor. Estão incluídos curtas e longas-metragens.&nbsp;<br></span><div style=\"\"><span style=\"color: rgb(169, 180, 190);\">A maior parte das obras não está disponível gratuitamente na internet.</span></div><div style=\"color: rgb(208, 22, 22);\"></div><div></div>",
   "films-title": "<span style=\"color: rgb(232, 236, 244);\">Filmes</span>",
-  "sobre-title": "<div><span style=\"color: rgb(232, 236, 244);\">Declaração de finalidade</span></div>",
-  "biblio-subtitle": "<span style=\"color: rgb(169, 180, 190);\">Levantamentos de documentos importantes e que podem auxiliar na compreensão de suas obras e de sua trajetória.<br>Está incluída ainda uma compilação de entrevistas disponibilizadas no YouTube.</span><br>",
+  "sobre-title": "<div><span style=\"color: rgb(232, 236, 244);\">Declaração de Finalidade</span></div>",
+  "biblio-subtitle": "<span style=\"color: rgb(169, 180, 190);\">Levantamentos de documentos importantes e que podem auxiliar na compreensão de suas obras e de sua trajetória.</span><br>",
   "__added_biblio__": [
     {
       "id": "biblio_mxw21kwp_w1h5"
+    },
+    {
+      "id": "biblio_mxwkntqx_04xu"
     }
   ],
-  "biblio1-title": "<span style=\"color: rgb(232, 236, 244);\">Texto 1: Defesa de Jafar Panahi traduzida para o português</span>",
+  "biblio1-title": "Texto 1: Defesa de Jafar Panahi traduzida para o português",
   "biblio1-desc": "<span style=\"color: rgb(169, 180, 190);\">Tradução realizada por Victor Hugo Cruz Freire, a partir da versão em inglês apresentada no livro <i style=\"\">Jafar Panahi: Interviews</i>, editado por Drew Todd (2019).</span>",
   "__link__biblio1-link": "https://drive.google.com/file/d/1-gg3Nv49oiZdYAETV6zkTOwxlNUJbAn9/view?usp=sharing",
   "film_mxw0zz97_ipnl-synopsis": "SINOPSE",
@@ -163,9 +166,9 @@
     "biblio2",
     "biblio3"
   ],
-  "biblio-title": "<span style=\"color: rgb(232, 236, 244);\">Material extra</span>",
-  "nav-bibliografia": "Material extra",
-  "search-icon": "🔍",
+  "biblio-title": "<span style=\"color: rgb(232, 236, 244);\">Material Extra</span>",
+  "nav-bibliografia": "Material Extra",
+  "search-icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8fafc' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E",
   "footer-text": "<span style=\"color: rgb(212, 215, 223);\">©&nbsp;Acervo Jafar Panahi — Projeto independente sem fins lucrativos. Todos os direitos reservados.</span>",
   "contact2-text": "@seu-usuario",
   "contact-heading": "<span style=\"color: rgb(232, 236, 244);\">Contato</span>",
@@ -176,12 +179,12 @@
   "sobre-p1": "<div><span style=\"color: rgb(169, 180, 190);\">Este acervo surge da ideia de que não valia à pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.&nbsp;</span></div><div><span style=\"color: rgb(169, 180, 190);\"><br></span></div><div><span style=\"color: rgb(169, 180, 190);\">O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa. Parte considerável do material disponibilizado veio das minhas próprias pesquisas.&nbsp;</span></div>",
   "sobre-p2": "<div><span style=\"color: rgb(169, 180, 190);\">Trata-se de uma iniciativa independente e, sempre que tiver os dados, indicarei as fontes e as autorias dos materiais utilizados. Caso haja algum erro, favor informar.</span></div><div><span style=\"color: rgb(169, 180, 190);\"><br></span></div><div><span style=\"color: rgb(169, 180, 190);\">Tentarei manter o projeto em constante atualização.&nbsp;</span></div>",
   "sobre-p3": "<span style=\"color: rgb(169, 180, 190);\">Para maiores informações, não hesitem em enviar um e-mail!</span>",
-  "timeline-title": "Linha do tempo",
+  "timeline-title": "Linha do tempo filmográfica",
   "tab-textos-title": "Textos sobre Panahi",
   "tab-noticias-title": "Notícias",
-  "tl1-text": "<span style=\"color: rgb(212, 215, 223);\">Jafar Panahi nasce em Mianeh, no noroeste do Irã.</span>",
-  "tl2-text": "Começa a trabalhar como assistente de direção de Abbas Kiarostami.",
-  "tl3-text": "Estreia na direção com \"O Balão Branco\", vencedor da Caméra d'Or em Cannes.",
+  "tl1-text": "<span style=\"color: rgb(212, 215, 223);\">Nascimento de Panahi em Mianeh.</span>",
+  "tl2-text": "Protestos da Revolução Islâmica.",
+  "tl3-text": "Estabelecimento da República Islâmica no Irã.",
   "home-eyebrow": "<span style=\"color: rgb(245, 158, 11);\">ACERVO DIGITAL</span>",
   "__align__home-eyebrow": "left",
   "videos-title": "<span style=\"color: rgb(232, 236, 244);\">Vídeos</span>",
@@ -253,9 +256,9 @@
   "__tl_dot_color__": "#f59e0b",
   "__tl_date_color__": "#38bdf8",
   "__tl_text_color__": "#cbd5e1",
-  "tl3-date": "1995",
-  "tl7-date": "2022",
-  "tl6-date": "2015",
+  "tl3-date": "1979",
+  "tl7-date": "1992",
+  "tl6-date": "1991",
   "__link__bibliografia-textos-gerais": "https://docs.google.com/document/d/1GT3UfWDIyAYB3N87b6hmwmtBJ-HLu2AdaC1cNV_g8Cg/edit?usp=sharing",
   "__link__bibliografia-isto-nao-e-um-filme": "https://docs.google.com/document/d/1_HaqArowSvSPXCtzslLPZqT7jH1DUOfCD6ecOYIF2gQ/edit?usp=sharing",
   "__link__bibliografia-taxi-teera": "https://docs.google.com/document/d/11-PEhfZK7wCr-2IZ3WUjKBhK---RN8-L0wyqEFNy_CY/edit?usp=sharing",
@@ -288,5 +291,201 @@
   "video_mxwiy9hh_on89-desc": "Entrevista.",
   "__video__video_mxwiytzu_qsl7": "https://www.youtube.com/watch?v=cZhz1N21R9w",
   "video_mxwiytzu_qsl7-title": "\"It Was Just an Accident\"-interview med Jafar Panahi (Moovy TV #199)",
-  "video_mxwiytzu_qsl7-desc": "Entrevista."
+  "video_mxwiytzu_qsl7-desc": "Entrevista.",
+  "tl2-date": "1978-1979",
+  "tl4-date": "1988",
+  "tl4-text": "Realiza <i>Um Segundo Olhar</i>.",
+  "tl5-date": "1988",
+  "tl5-text": "Realiza <i>Cabeças Feridas</i>.",
+  "tl6-text": "Realiza <i>Kish</i>.",
+  "tl7-text": "Realiza <i>O Amigo</i>.",
+  "__added_timeline__": [
+    {
+      "id": "tl_mxwjnq9a_f30t"
+    },
+    {
+      "id": "tl_mxwjo5gb_a6k3"
+    },
+    {
+      "id": "tl_mxwjojbi_7tp9"
+    },
+    {
+      "id": "tl_mxwjotvv_2dp2"
+    },
+    {
+      "id": "tl_mxwjp7cl_tisu"
+    },
+    {
+      "id": "tl_mxwjq3v2_0q9j"
+    },
+    {
+      "id": "tl_mxwjr9p2_rsyg"
+    },
+    {
+      "id": "tl_mxwjrpaz_ltcv"
+    },
+    {
+      "id": "tl_mxwjrt00_z9zf"
+    },
+    {
+      "id": "tl_mxwju0aw_zj0i"
+    },
+    {
+      "id": "tl_mxwju1cz_scuz"
+    },
+    {
+      "id": "tl_mxwjv8dh_rrz8"
+    },
+    {
+      "id": "tl_mxwjv996_cgr9"
+    },
+    {
+      "id": "tl_mxwjwuz3_2y32"
+    },
+    {
+      "id": "tl_mxwjyfl1_rhfb"
+    },
+    {
+      "id": "tl_mxwjygv0_lese"
+    },
+    {
+      "id": "tl_mxwjyhxm_o1ne"
+    },
+    {
+      "id": "tl_mxwjyj65_lywd"
+    },
+    {
+      "id": "tl_mxwjzs80_nufm"
+    },
+    {
+      "id": "tl_mxwjzte2_6410"
+    },
+    {
+      "id": "tl_mxwk0rd7_ehvs"
+    }
+  ],
+  "tl_mxwjnq9a_f30t-date": "1992",
+  "tl_mxwjnq9a_f30t-text": "Realiza <i>O Exame Final</i>.",
+  "tl_mxwjo5gb_a6k3-date": "1995",
+  "tl_mxwjo5gb_a6k3-text": "Realiza <i>O Balão Branco</i>.",
+  "tl_mxwjojbi_7tp9-date": "1997",
+  "tl_mxwjojbi_7tp9-text": "Realiza <i>O Espelho</i>.",
+  "tl_mxwjotvv_2dp2-date": "1997",
+  "tl_mxwjotvv_2dp2-text": "Realiza <i>Ardekoul</i>.",
+  "tl_mxwjp7cl_tisu-text": "Realiza <i>O Círculo</i>.",
+  "tl_mxwjp7cl_tisu-date": "2000",
+  "tl_mxwjpla4_em29-date": "2001",
+  "tl_mxwjpla4_em29-text": "Detido no Aeroporto Internacional John F. Kennedy, em Nova Iorque.<div>Ficou algemado por 10 horas. Panahi atribui o acontecimento ao preconceito.</div>",
+  "tl_mxwjq3v2_0q9j-date": "2003",
+  "tl_mxwjq3v2_0q9j-text": "Realiza <i>Ouro Carmim</i>.",
+  "tl_mxwjqv3q_hq2v-date": "2003",
+  "tl_mxwjqv3q_hq2v-text": "Preso e interrogado pelo Ministério da Informação do Irã.",
+  "tl_mxwjr9p2_rsyg-date": "2006",
+  "tl_mxwjr9p2_rsyg-text": "Realiza <i>Fora do Jogo</i>.",
+  "tl_mxwjrpaz_ltcv-date": "2007",
+  "tl_mxwjrpaz_ltcv-text": "Realiza <i>Desatando o Nó</i>.",
+  "tl_mxwjrr45_vng5-date": "2009",
+  "tl_mxwjrr45_vng5-text": "Detido no cemitério de Teerã durante um protesto.",
+  "tl_mxwjrs31_1gba-date": "2009",
+  "tl_mxwjrs31_1gba-text": "Apoiou o Movimento Verde, que contestava os resultados da eleição presidencial de 2009.",
+  "tl_mxwjrt00_z9zf-date": "2010",
+  "tl_mxwjrt00_z9zf-text": "Realiza <i>O Acordeão</i>.",
+  "tl_mxwjru1o_e2zz-date": "2010",
+  "tl_mxwjru1o_e2zz-text": "Preso na prisão de Evin.",
+  "tl_mxwjtr4m_wars-date": "2010",
+  "tl_mxwjtr4m_wars-text": "O Ministério da Cultura e Orientação Islâmica informa que Panahi foi preso por planejar fazer um documentário sobre as eleições de 2009.",
+  "tl_mxwjty68_zwfh-date": "2010",
+  "tl_mxwjty68_zwfh-text": "Liberado da prisão após pagar 200 mil dólares, a partir disso, passou a aguardar o julgamento.",
+  "tl_mxwjtzbt_k189-date": "2010",
+  "tl_mxwjtzbt_k189-text": "Sentenciado a 20 anos proibido de fazer filmes, escrever roteiros, dar entrevistas ou sair do Irã.",
+  "tl_mxwju0aw_zj0i-date": "2011",
+  "tl_mxwju0aw_zj0i-text": "Produção de <i>Isto Não É Um Filme</i>.",
+  "tl_mxwju1cz_scuz-date": "2011",
+  "tl_mxwju1cz_scuz-text": "Lançamento de <i>Isto Não É Um Filme</i>.",
+  "tl_mxwjv7c1_z1yy-date": "2011",
+  "tl_mxwjv7c1_z1yy-text": "O tribunal manteve a sentença de Panahi.",
+  "tl_mxwjv8dh_rrz8-date": "2012",
+  "tl_mxwjv8dh_rrz8-text": "Produção de <i>Cortinas Fechadas.</i>",
+  "tl_mxwjv996_cgr9-date": "2013",
+  "tl_mxwjv996_cgr9-text": "Lançamento de <i>Cortinas Fechadas</i>.",
+  "tl_mxwjwtgr_xqcc-date": "2013",
+  "tl_mxwjwtgr_xqcc-text": "Represália do governo contra exibições de <i>Cortinas Fechadas </i>em festivais.",
+  "tl_mxwjwuz3_2y32-date": "2014",
+  "tl_mxwjwuz3_2y32-text": "Produção de <i>Táxi Teerã</i>.",
+  "tl_mxwjyfl1_rhfb-date": "2015",
+  "tl_mxwjyfl1_rhfb-text": "Lançamento de <i>Táxi Teerã</i>.",
+  "tl_mxwjygv0_lese-date": "2016",
+  "tl_mxwjygv0_lese-text": "Realiza <i>Où en êtes-vous Jafar Panahi?</i>.",
+  "tl_mxwjyhxm_o1ne-date": "2018",
+  "tl_mxwjyhxm_o1ne-text": "Realiza <i>3 Faces</i>.",
+  "tl_mxwjyj65_lywd-date": "2020",
+  "tl_mxwjyj65_lywd-text": "Realiza <i>Hidden</i>.",
+  "tl_mxwjzs80_nufm-date": "2021",
+  "tl_mxwjzs80_nufm-text": "Realiza <i>Life</i>.",
+  "tl_mxwjzte2_6410-date": "2022",
+  "tl_mxwjzte2_6410-text": "Realiza <i>Sem Ursos</i>.",
+  "tl_mxwjzuc9_jnyu-date": "2022",
+  "tl_mxwjzuc9_jnyu-text": "Panahi foi preso após ir ao escritório do promotor para ter notícias acerca da situação de Mohammad Rasoulof e Mostafa Aleahmad.",
+  "tl_mxwk0pof_uf30-date": "2023",
+  "tl_mxwk0pof_uf30-text": "Panahi iniciou uma greve de fome. Foi liberado da prisão dois dias depois.",
+  "tl_mxwk0qmi_etfs-date": "2023",
+  "tl_mxwk0qmi_etfs-text": "A proibição de viajar foi suspensa.",
+  "tl_mxwk0rd7_ehvs-date": "2025",
+  "tl_mxwk0rd7_ehvs-text": "Realiza <i>Foi Apenas Um Acidente</i>.",
+  "tl_mxwk2s0x_7etj-date": "2025",
+  "tl_mxwk2s0x_7etj-text": "Panahi foi condenado à prisão por 1 ano e proibido de sair do país, por acusações de fazer propagandas contra a nação.",
+  "tl_mxwk37f4_gd87-date": "2025-2026",
+  "tl_mxwk37f4_gd87-text": "Durante a passagem de ano, houve inúmeros protestos no Irã contra o governo, e a re",
+  "side-title": "Linha do tempo filmográfica",
+  "__removed_timeline__": [
+    "tl1",
+    "tl2",
+    "tl3",
+    "tl_mxwjpla4_em29",
+    "tl_mxwjqv3q_hq2v",
+    "tl_mxwjrr45_vng5",
+    "tl_mxwjrs31_1gba",
+    "tl_mxwjru1o_e2zz",
+    "tl_mxwjtr4m_wars",
+    "tl_mxwjty68_zwfh",
+    "tl_mxwjtzbt_k189",
+    "tl_mxwjv7c1_z1yy",
+    "tl_mxwjwtgr_xqcc",
+    "tl_mxwjzuc9_jnyu",
+    "tl_mxwk0pof_uf30",
+    "tl_mxwk0qmi_etfs",
+    "tl_mxwk2s0x_7etj",
+    "tl_mxwk37f4_gd87",
+    "tl_mxwk39qf_jsph"
+  ],
+  "not1-link-text": "Ler notícia ↗",
+  "__link__not1-link": "https://www.cnnbrasil.com.br/pop/cinema/cineasta-jafar-panahi-e-condenado-a-cinco-anos-de-prisao-no-ira/",
+  "not1-title": "Cineasta Jafar Panahi é condenado a cinco anos de prisão no Irã",
+  "not1-text": "Notícia da CNN Pop Brasil.",
+  "__removed_noticias__": [
+    "not2"
+  ],
+  "txt1-title": "Isto não é um filme (2011), de Jafar Panahi e Mojtaba Mirtahmasb",
+  "txt1-text": "Crítica por&nbsp;Marcelo R. S. Ribeiro.",
+  "txt1-link-text": "Ler ensaio ↗",
+  "__link__txt1-link": "https://incinerrante.com/textos/isto-nao-e-um-filme/",
+  "__removed_textos__": [
+    "txt2"
+  ],
+  "nav-sobre": "Declaração de Finalidade",
+  "biblio_mxwkntqx_04xu-title": "Texto 2: Defesa de Jafar Panahi em inglês",
+  "biblio_mxwkntqx_04xu-desc": "<span style=\"color: rgb(148, 163, 184);\">Versão apresentada no livro <i>Jafar Panahi: Interviews</i>, editado por Drew Todd (2019).&nbsp;<br>Agradecimento à Drew Todd por ter, generosamente, permitido a publicação dessa versão.</span>",
+  "biblio_mxwkntqx_04xu-link-text": "Abrir PDF ↗",
+  "__link__biblio_mxwkntqx_04xu-link": "https://drive.google.com/file/d/1Uv-R-OWzHPQMnmuXKLZ_BRXJEqS4Q5Lj/view?usp=sharing",
+  "__fontsize__nav-sobre": "16px",
+  "__fontsize__nav-bibliografia": "16px",
+  "__fontsize__nav-videos": "16px",
+  "nav-videos": "Vídeos",
+  "__fontsize__nav-bibliografia-topicos": "16px",
+  "nav-bibliografia-topicos": "Bibliografia",
+  "__fontsize__nav-filmes": "16px",
+  "nav-filmes": "Filmes",
+  "__fontsize__nav-inicio": "16px",
+  "nav-inicio": "Início",
+  "__fontsize__logo": "20.4px"
 }
