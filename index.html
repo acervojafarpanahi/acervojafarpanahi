@@ -220,6 +220,8 @@ body.edit-mode .contact-box{padding-left:1.5rem;padding-right:1.5rem}
 .contact-box .remove-btn{top:-8px;left:-8px;width:22px;height:22px;font-size:14px;border-radius:6px}
 body.viewer-mode .edit-toolbar,body.viewer-mode .edit-panel,body.viewer-mode .edit-hint,body.viewer-mode .draft-indicator,body.viewer-mode .image-modal,body.viewer-mode .resize-btn,body.viewer-mode .remove-btn,body.viewer-mode .link-btn,body.viewer-mode .section-add-btn,body.viewer-mode .align-toolbar{display:none!important}
 @media (max-width:520px){.bibliography-topics-grid{grid-template-columns:1fr}.bibliography-topic{min-height:54px;padding:.8rem .9rem}}
+@media (max-width:900px){.video-item{flex-basis:calc((100% - 1.5rem)/2)}}
+@media (max-width:600px){.videos-grid{gap:1rem}.video-item{flex-basis:88%}.videos-carousel-controls button{width:36px;height:36px}}
 @media (max-width:800px){.home-grid{grid-template-columns:1fr;text-align:center}.home-photo{order:-1}.home-photo img{max-width:260px}.footer-inner{flex-direction:column;align-items:center;text-align:center}.footer-copy{text-align:center}.footer-contact{align-items:center;text-align:center;flex:1 1 auto}.contact-list{align-items:center}.timeline{width:min(85vw,320px)}body.tl-open{padding-left:0}body.tl-collapsed{padding-left:44px}body.tl-open .timeline{box-shadow:8px 0 30px rgba(0,0,0,.5)}}
 @media (max-width:700px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.5rem 4%}.nav-links.open{display:flex}.nav-links li{padding:.75rem 0}.menu-btn{display:block}}
 @media (min-width:421px) and (max-width:800px){.home-grid{grid-template-columns:minmax(0,2.2fr) minmax(115px,.95fr);gap:1rem;text-align:left;min-height:0}.home-photo{order:0}.home-photo img{max-width:180px}.home-text{padding:1.25rem}.home-text p{font-size:.82rem}.home-text h1{font-size:clamp(1.55rem,4.8vw,2rem)}}
@@ -241,8 +243,17 @@ body.tl-collapsed .side-title-row{display:none!important}
 .edit-panel .swatches button.swatch{width:24px;height:24px;padding:0;border-radius:6px;border:1px solid var(--border);cursor:pointer}
 .inline-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .inline-row input[type=color]{width:32px;height:32px;border:none;background:none;padding:0;cursor:pointer}
-.videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
-.video-item{position:relative;background:var(--box);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.videos-carousel-controls{display:flex;justify-content:flex-end;align-items:center;gap:.55rem;margin:0 0 .75rem}
+.videos-carousel-controls[hidden]{display:none!important}
+.videos-carousel-controls button{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--box);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
+.videos-carousel-controls button:hover:not(:disabled){background:var(--primary);border-color:var(--primary);color:#0f172a}
+.videos-carousel-controls button:disabled{opacity:.35;cursor:not-allowed}
+.videos-grid{display:flex;gap:1.5rem;overflow-x:auto;overflow-y:hidden;padding:4px 4px 14px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.videos-grid::-webkit-scrollbar{height:7px}
+.videos-grid::-webkit-scrollbar-track{background:transparent}
+.videos-grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.videos-grid:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:10px}
+.video-item{position:relative;background:var(--box);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex:0 0 calc((100% - 3rem)/3);min-width:0;flex-direction:column;scroll-snap-align:start}
 .video-frame{position:relative;aspect-ratio:16/9;background:#0b1220}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:1rem;font-size:.95rem;font-family:system-ui,sans-serif}
@@ -634,7 +645,11 @@ body.edit-mode .synopsis-btn{cursor:text}
 <div class="container">
 <h2 class="section-title" data-key="videos-title">Vídeos</h2>
 <p class="section-subtitle" data-key="videos-subtitle">Entrevistas, trechos e documentários sobre Jafar Panahi, direto do YouTube.</p>
-<div class="videos-grid" id="videosList"></div>
+<div class="videos-carousel-controls" id="videosCarouselControls" aria-label="Controles do carrossel de vídeos" hidden>
+  <button type="button" id="videosPrev" aria-label="Vídeos anteriores" title="Vídeos anteriores">‹</button>
+  <button type="button" id="videosNext" aria-label="Próximos vídeos" title="Próximos vídeos">›</button>
+</div>
+<div class="videos-grid" id="videosList" tabindex="0" role="region" aria-label="Carrossel de vídeos"></div>
 <p class="videos-empty">Nenhum vídeo ainda. Use “+ Adicionar vídeo” e cole o link do YouTube.</p>
 <div class="add-row"><button type="button" class="section-add-btn" id="addVideoBtn">+ Adicionar vídeo</button></div>
 </div>
@@ -901,7 +916,36 @@ function setVideoURL(item,url){
   if(open){open.href=watch;open.style.display=""}
   if(btn)btn.textContent="🎬 Alterar link do YouTube";
 }
-function updateVideosState(){const list=document.getElementById("videosList");const n=list?list.querySelectorAll(".video-item").length:0;const sec=document.getElementById("videos");if(sec)sec.classList.toggle("is-empty",n===0);document.body.classList.toggle("no-videos",n===0)}
+function updateVideosCarousel(){
+  const track=document.getElementById("videosList");
+  const controls=document.getElementById("videosCarouselControls");
+  const prev=document.getElementById("videosPrev");
+  const next=document.getElementById("videosNext");
+  if(!track||!controls||!prev||!next)return;
+  const hasOverflow=track.scrollWidth>track.clientWidth+3;
+  controls.hidden=!hasOverflow;
+  prev.disabled=!hasOverflow||track.scrollLeft<=2;
+  next.disabled=!hasOverflow||track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+}
+function scrollVideosCarousel(direction){
+  const track=document.getElementById("videosList");
+  if(!track)return;
+  const card=track.querySelector(".video-item");
+  const gap=parseFloat(getComputedStyle(track).gap)||0;
+  const amount=card?card.getBoundingClientRect().width+gap:track.clientWidth*.85;
+  track.scrollBy({left:direction*amount,behavior:"smooth"});
+}
+function updateVideosState(){const list=document.getElementById("videosList");const n=list?list.querySelectorAll(".video-item").length:0;const sec=document.getElementById("videos");if(sec)sec.classList.toggle("is-empty",n===0);document.body.classList.toggle("no-videos",n===0);requestAnimationFrame(updateVideosCarousel)}
+const videosTrack=document.getElementById("videosList");
+const videosPrev=document.getElementById("videosPrev");
+const videosNext=document.getElementById("videosNext");
+if(videosPrev)videosPrev.addEventListener("click",()=>scrollVideosCarousel(-1));
+if(videosNext)videosNext.addEventListener("click",()=>scrollVideosCarousel(1));
+if(videosTrack){
+  videosTrack.addEventListener("scroll",()=>requestAnimationFrame(updateVideosCarousel),{passive:true});
+  videosTrack.addEventListener("keydown",e=>{if(e.target!==videosTrack)return;if(e.key==="ArrowRight"){e.preventDefault();scrollVideosCarousel(1)}else if(e.key==="ArrowLeft"){e.preventDefault();scrollVideosCarousel(-1)}});
+}
+window.addEventListener("resize",()=>requestAnimationFrame(updateVideosCarousel));
 function applyVideos(p,l){document.querySelectorAll(".video-item").forEach(item=>{const k=VIDEO_PREFIX+item.dataset.videoId;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);setVideoURL(item,v||"")});updateVideosState()}
 function buildNewContactHTML(id){return'<div class="contact-box" data-contact-id="'+id+'" data-resize-key="'+id+'"><p data-key="'+id+'-text">Nova caixa de contato</p></div>'}
 function applyAddedItems(p,l){
@@ -1679,7 +1723,7 @@ document.getElementById("addVideoBtn").addEventListener("click",()=>{
   const list=document.getElementById("videosList");list.insertAdjacentHTML("beforeend",buildNewVideoHTML(id));
   const item=list.querySelector('.video-item[data-video-id="'+id+'"]');if(editMode&&item)setEditableIn(item,true);
   setupRemoveButtons();updateVideosState();updateIndicator(window.__published||{},ed);
-  if(item){item.scrollIntoView({behavior:"smooth",block:"center"});openVideoModal(item)}
+  if(item){requestAnimationFrame(()=>{list.scrollTo({left:list.scrollWidth,behavior:"smooth"});updateVideosCarousel()});item.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"});openVideoModal(item)}
 });
 let currentVideoEl=null;
 const videoModal=document.getElementById("videoModal");
