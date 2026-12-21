@@ -9,7 +9,7 @@
   "home-title": "Jafar Panahi<span style=\"color: rgb(64, 196, 255);\"></span>",
   "__text_align__": "center",
   "home-p1": "<span style=\"font-size: 14.4px;\">Jafar Panahi é um cineasta iraniano, nascido em 1960, cuja produção se iniciou há mais de 30 anos.</span>",
-  "__site_bg__": "#17181a",
+  "__site_bg__": "#000000",
   "logo": "Acervo - Jafar Panahi",
   "__added_films__": [
     {
@@ -188,7 +188,7 @@
   "home-eyebrow": "ACERVO DIGITAL",
   "__align__home-eyebrow": "left",
   "videos-title": "Vídeos",
-  "__box_color__": "",
+  "__box_color__": "#19212e",
   "synopsis-button-title": "Sinopse",
   "__size__home-photo-caption": {
     "width": "300px",
@@ -220,6 +220,9 @@
     },
     {
       "id": "video_mxwiytzu_qsl7"
+    },
+    {
+      "id": "video_mxxm71tt_ideg"
     }
   ],
   "__video__video_mxwdvzw7_2t2f": "https://www.youtube.com/watch?v=SqH9WnGf-ns",
@@ -547,7 +550,51 @@
     "Filmes em que Panahi desempenhou o papel de diretor. Estão incluídos curtas e longas-metragens.": "Films in which Panahi played the role of director. They include short and feature films.",
     "O botão \"Acesso\" indica onde os filmes podem ser assistidos por meio de plataformas oficiais.": "The \"Access\" button indicates where movies can be watched through official platforms.",
     "Os pôsteres exibidos têm finalidade estritamente catalográfica e informativa, permanecendo os direitos reservados às respectivas produtoras e distribuidoras.": "The posters displayed are strictly catalogued and informative, with the rights reserved to their respective producers and distributors.",
-    "Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.": "Consult texts and references organized by theme and film. Select a category to access the corresponding materials."
+    "Consulte textos e referências organizados por tema e filme. Selecione uma categoria para acessar os materiais correspondentes.": "Consult texts and references organized by theme and film. Select a category to access the corresponding materials.",
+    "acervojafarpanahi@gmail.com": "acervojafarpanahi@gmail.com",
+    "Para maiores informações, não hesitem em enviar um e-mail!": "For more information, do not hesitate to send an email!",
+    "Tentarei manter o projeto em constante atualização.": "I will try to keep the project up-to-date.",
+    "Trata-se de uma iniciativa independente em que são indicadas as fontes e as autorias dos materiais utilizados. Caso haja algum erro, por favor, entre em contato para informar.": "This is an independent initiative in which the sources and authorship of the materials used are indicated. If there is any error, please get in touch to inform.",
+    "Sobre o acervo": "About the collection",
+    "Victor Hugo Cruz Freire": "Victor Hugo Cruz Freire",
+    "Pesquisador e curador do acervo": "Researcher and curator of the collection",
+    "SOBRE": "ABOUT",
+    "O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.": "The website was developed exclusively for academic, educational and research purposes.",
+    "Este acervo surge da ideia de que não valia a pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.": "This collection arises from the idea that it was not worth keeping what I have only with me. For some years I have been researching about Panahi, and I believe that an important part of the research is being able to turn information into something public.",
+    "Finalidade deste site": "Purpose of this website",
+    "Agradecimento a Drew Todd por ter generosamente permitido a publicação dessa versão.": "Thanks to Drew Todd for generously allowing this version to be published.",
+    "Versão apresentada no livro": "Version presented in the book",
+    "Texto 2: Defesa de Jafar Panahi em inglês": "Text 2: Jafar Panahi’s defense in English",
+    "Se trata de uma tradução sem fins lucrativos destinada exclusivamente à pesquisa acadêmica.": "This is a non-profit translation intended exclusively for academic research.",
+    ", editado por Drew Todd (2019).": ", edited by Drew Todd (2019).",
+    "Jafar Panahi: Interviews": "Jafar Panahi: Interviews",
+    "Tradução realizada por Victor Hugo Cruz Freire, a partir da versão em inglês apresentada no livro": "Translation by Victor Hugo Cruz Freire, from the English version presented in the book",
+    "Texto 1: Defesa de Jafar Panahi traduzida para o português": "Text 1: Defense of Jafar Panahi translated into Portuguese",
+    "Levantamentos de documentos importantes e que podem auxiliar na compreensão de suas obras e de sua trajetória.": "Surveys of important documents that can help in understanding their works and their trajectory.",
+    "+ Adicionar vídeo": "+ Add video",
+    "Nenhum vídeo ainda. Use “+ Adicionar vídeo” e cole o link do YouTube.": "No video yet. Use \"+ Add video\" and paste the YouTube link.",
+    "Jafar Panahi habla de It Was Just an Accident | Entrevista": "Jafar Panahi habla de It Was Just an Accident | Entrevista",
+    "\"It Was Just an Accident\"-interview med Jafar Panahi (Moovy TV #199)": "\"It Was Just an Accident\"-interview med Jafar Panahi (Moovy TV #199)",
+    "Entrevista.": "Interview.",
+    "Jafar Panahi interviewed by Johnathan Romney | BFI London Film Festival 2025 Screen Talk": "Jafar Panahi interviewed by Johnathan Romney | BFI London Film Festival 2025 Screen Talk",
+    "Vídeo sobre a trajetória do Panahi.": "Video about the trajectory of Panahi.",
+    "He Went To Prison For Directing, Then Kept Making Movies": "He Went To Prison For Directing, Then Kept Making Movies",
+    "Conversa com Martin Scorcese.": "Conversation with Martin Scorcese.",
+    "Jafar Panahi and Martin Scorsese on It Was Just an Accident and Rebellious Filmmaking": "Jafar Panahi and Martin Scorsese on It Was Just an Accident and Rebellious Filmmaking",
+    "Vídeo realizado pela Mubi.": "Video made by Mubi.",
+    "Video essay: \"Jafar Panahi: A Day in the Life of a Nation\" | MUBI": "Video essay: \"Jafar Panahi: A Day in the Life of a Nation\" | MUBI",
+    "Jafar Panahi na mostra de SP.": "Jafar Panahi at the SP mostra.",
+    "Conversa com Jafar Panahi": "Conversation with Jafar Panahi",
+    "🎬 Alterar link do YouTube": "🎬 Change YouTube link",
+    "Abrir no YouTube ↗": "Open on YouTube ↗",
+    "Jafar Panahi no Criterion.": "Jafar Panahi at Criterion.",
+    "Jafar Panahi's Closet Picks": "Jafar Panahi's Closet Picks",
+    "Vídeos sobre ou com Panahi disponibilizados na internet. Todos os créditos pertencem aos canais que disponibilizaram os vídeos.": "Videos about or with Panahi made available on the internet. All credits belong to the channels that made the videos available.",
+    "Entrevistas": "Interviews",
+    "Panahi e o Irã": "Panahi and Iran",
+    "Textos gerais": "General Articles",
+    "+ Adicionar filme": "+ Add movie",
+    "Projeto independente, sem fins lucrativos. Conteúdo autoral sob licença CC BY-NC 4.0; imagens e materiais de terceiros pertencem aos respectivos detentores.": "Independent, non-profit project. Copyrighted content under CC BY-NC 4.0; images and materials from third parties belong to their respective owners."
   },
   "__nav_gap__": "12",
   "__align__bibliografia-o-circulo-label": "center",
@@ -564,11 +611,14 @@
     "filmes": 110,
     "inicio": 110,
     "lang": -490,
-    "search": 20
+    "search": 30
   },
   "__removed_finalidade__": [
     "finalidade-p2"
   ],
   "bibliografia-textos-gerais-label": "Textos gerais",
-  "__fontsize__bibliografia-foi-apenas-um-acidente-label": "18px"
+  "__fontsize__bibliografia-foi-apenas-um-acidente-label": "18px",
+  "__video__video_mxxm71tt_ideg": "https://www.youtube.com/watch?v=3krEup3Fb5s&pp=ygUWSmFmYXIgUGFuYWhpIGludGVydmlldw%3D%3D",
+  "video_mxxm71tt_ideg-desc": "Entrevista.",
+  "video_mxxm71tt_ideg-title": "Jafar Panahi habla de It Was Just an Accident | Entrevista"
 }
