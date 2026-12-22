@@ -1136,9 +1136,14 @@ main,section,footer{overflow-x:clip;max-width:100%}
 <div class="image-modal-body">
 <label class="image-modal-field"><span>URL do link</span><input type="text" id="linkUrlInput" placeholder="https://..." /></label>
 <p class="image-modal-hint">💡 Cole aqui o endereço de destino.</p>
+<div id="unavailableFields" hidden>
+<label style="display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer"><input type="checkbox" id="unavailableCheck" style="width:auto;margin:0" /><span>Não disponível em nenhuma plataforma (abrir um aviso)</span></label>
+<label id="unavailableTextField" style="display:block" hidden><span>Texto do aviso (o mesmo para todos os filmes)</span><textarea id="unavailableText" rows="4" style="display:block;width:100%;margin-top:4px;padding:8px;font:inherit;box-sizing:border-box;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px"></textarea></label>
+</div>
 </div>
 <div class="image-modal-actions"><button id="linkModalCancel" type="button">Cancelar</button><button id="linkModalSave" type="button">Salvar</button></div>
 </div></div>
+<div id="accessUnavailableText" data-key="access-unavailable-text" hidden>Este filme não está disponível em nenhuma plataforma no momento.</div>
 <div id="synopsisModal" class="synopsis-modal" role="dialog" aria-modal="true" aria-labelledby="synopsisModalTitle">
   <div class="synopsis-modal-content">
     <h3 id="synopsisModalTitle">Sinopse</h3>
@@ -2303,11 +2308,27 @@ const linkModal=document.getElementById("linkModal");
 const linkModalTitle=document.getElementById("linkModalTitle");
 const linkUrlInput=document.getElementById("linkUrlInput");
 function getLinkLabel(link){const clone=link.cloneNode(true);clone.querySelectorAll(".link-btn,.resize-btn,.remove-btn").forEach(b=>b.remove());return clone.textContent.trim()}
-function openLinkEditor(link){currentLinkEl=link;linkModalTitle.textContent="Alterar link: "+getLinkLabel(link);linkUrlInput.value=link.href==="#"? "" : link.href;linkModal.classList.add("open");setTimeout(()=>linkUrlInput.focus(),50)}
+const UNAVAILABLE_URL="#indisponivel"; // gravado no lugar da URL, na mesma chave __link__ de sempre
+const unavailableCheck=document.getElementById("unavailableCheck");
+const unavailableText=document.getElementById("unavailableText");
+const unavailableSource=document.getElementById("accessUnavailableText");
+function syncUnavailableFields(){const on=unavailableCheck.checked;document.getElementById("unavailableTextField").hidden=!on;linkUrlInput.disabled=on}
+unavailableCheck.addEventListener("change",syncUnavailableFields);
+function openLinkEditor(link){
+  currentLinkEl=link;linkModalTitle.textContent="Alterar link: "+getLinkLabel(link);
+  const isAccess=link.dataset.linkKey.endsWith("-access"),off=link.getAttribute("href")===UNAVAILABLE_URL;
+  linkUrlInput.value=(off||link.getAttribute("href")==="#")?"":link.href;
+  document.getElementById("unavailableFields").hidden=!isAccess;
+  unavailableCheck.checked=isAccess&&off;
+  const tmp=document.createElement("div");tmp.innerHTML=unavailableSource.innerHTML.replace(/<br\s*\/?>/gi,"\n");unavailableText.value=tmp.textContent.trim();
+  syncUnavailableFields();linkModal.classList.add("open");setTimeout(()=>{if(!linkUrlInput.disabled)linkUrlInput.focus()},50);
+}
 function closeLinkModal(){linkModal.classList.remove("open");currentLinkEl=null}
 document.getElementById("linkModalCancel").addEventListener("click",closeLinkModal);
 document.getElementById("linkModalSave").addEventListener("click",()=>{
-  if(!currentLinkEl)return;const url=linkUrlInput.value.trim();if(!url){alert("Cole uma URL.");return}const key=LINK_PREFIX+currentLinkEl.dataset.linkKey;const ed=loadEdits();ed[key]=url;saveEdits(ed);currentLinkEl.href=url;updateIndicator(window.__published||{},ed);closeLinkModal();
+  if(!currentLinkEl)return;const off=unavailableCheck.checked;const url=off?UNAVAILABLE_URL:linkUrlInput.value.trim();if(!url){alert("Cole uma URL.");return}
+  if(off){const msg=unavailableText.value.trim();if(!msg){alert("Escreva o texto do aviso.");return}const html=escHTML(msg).replace(/\n/g,"<br>");if(html!==unavailableSource.innerHTML){unavailableSource.innerHTML=html;persistEditable(unavailableSource)}}
+  const key=LINK_PREFIX+currentLinkEl.dataset.linkKey;const ed=loadEdits();ed[key]=url;saveEdits(ed);currentLinkEl.href=url;updateIndicator(window.__published||{},ed);closeLinkModal();
 });
 linkModal.addEventListener("click",e=>{if(e.target===linkModal)closeLinkModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(imageModal.classList.contains("open"))closeImageModal();if(sizeModal.classList.contains("open"))document.getElementById("sizeModalCancel").click();if(linkModal.classList.contains("open"))closeLinkModal();if(videoModal.classList.contains("open"))closeVideoModal();if(synopsisModal.classList.contains("open"))closeSynopsisModal()}});
@@ -2640,6 +2661,18 @@ document.addEventListener("click",e=>{
   synopsisModal.classList.add("open");
   if(isEditor&&editMode)setTimeout(()=>synopsisModalText.focus(),50);
 });
+// Aviso de filme indisponível (reaproveita a janela da sinopse)
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[data-link-key$="-access"]');
+  if(!a||editMode||a.getAttribute("href")!==UNAVAILABLE_URL)return;
+  e.preventDefault();
+  currentSynopsisSource=null;
+  const label=a.cloneNode(true);label.querySelectorAll(".link-btn").forEach(x=>x.remove());
+  synopsisModalTitle.textContent=label.textContent.trim()||"Acesso";
+  synopsisModalText.innerHTML=unavailableSource.innerHTML;
+  setSynopsisModalEditState();
+  synopsisModal.classList.add("open");
+});
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest(".video-edit-btn");if(!b)return;
   e.preventDefault();e.stopPropagation();const item=b.closest(".video-item");if(item)openVideoModal(item);
@@ -2729,7 +2762,7 @@ $('editPanelPositionReset').addEventListener('click',()=>{panel.style.width=pane
 const hint=document.querySelector('.edit-hint'),x=document.createElement('button');x.type='button';x.className='hint-close';x.textContent='✕';x.setAttribute('aria-label','Fechar aviso');x.onclick=()=>hint.classList.add('closed');hint.appendChild(x);
 // Idiomas
 const KEY='__i18n_en__',STORE='panahi-site-edits-v1',PREF='panahi-lang';
-const BASE={'Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
+const BASE={'Este filme não está disponível em nenhuma plataforma no momento.':'This film is not currently available on any platform.','Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
 const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.nav-lang-li,.video-clone,.link-btn,.remove-btn,.resize-btn,#siteLoader';
 const editing=()=>body.classList.contains('edit-mode');
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}};
