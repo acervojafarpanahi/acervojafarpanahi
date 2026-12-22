@@ -21,7 +21,16 @@
 .loader-ring{width:38px;height:38px;border-radius:50%;border:2px solid rgba(128,128,128,.28);border-top-color:var(--loader-fg,#38bdf8);animation:loaderSpin .9s linear infinite}
 @keyframes loaderSpin{to{transform:rotate(360deg)}}
 @keyframes loaderPulse{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.loader-ring{animation:loaderPulse 1.4s ease-in-out infinite}}</style>
+@media (prefers-reduced-motion:reduce){.loader-ring{animation:loaderPulse 1.4s ease-in-out infinite}}.cite-box{max-width:560px;margin:1.6rem auto 0;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:left}
+.cite-box h3{color:var(--primary);font-size:1.1rem;margin-bottom:.6rem}
+.cite-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.7rem}
+.cite-tabs button,.cite-copy{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.cite-tabs button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+#citeText{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.8rem;font-size:.95rem;line-height:1.6;overflow-wrap:anywhere;margin-bottom:.7rem}
+.cite-fields{display:none;margin-top:.9rem;gap:.5rem;font:13px system-ui,sans-serif;color:var(--muted)}
+body.edit-mode .cite-fields{display:grid}
+.cite-fields [data-key]{display:block;min-height:1.8em;padding:2px 6px;color:var(--text)}
+</style>
 <script>(function(){var c={bg:"#faf8f3",fg:"#8c2f39"};try{if(!/[?&]edit/.test(location.search)&&localStorage.getItem("panahi-visitor-theme")){var s=JSON.parse(localStorage.getItem("panahi-loader-colors"));if(s&&s.bg)c=s}}catch(e){}var r=document.documentElement.style;r.setProperty("--loader-bg",c.bg);r.setProperty("--loader-fg",c.fg||"#8c2f39")})();</script>
 <noscript><style>#siteLoader{display:none}</style></noscript>
 <style>
@@ -1110,6 +1119,25 @@ body:not(.edit-mode) .film-duration.sem-duracao{display:none}
 <p data-key="sobre-p3">O site foi construído em HTML, CSS e JavaScript puros, sem dependência de plataformas pagas, e pode ser editado diretamente pelo modo de edição integrado.</p>
 </div>
 </details>
+<div class="cite-box" id="citeBox">
+<h3 data-key="cite-heading">Como citar:</h3>
+<div class="cite-tabs" role="group" aria-label="Formato da citação">
+<button type="button" data-cite="abnt" aria-pressed="true">ABNT</button>
+<button type="button" data-cite="apa" aria-pressed="false">APA</button>
+<button type="button" data-cite="chicago" aria-pressed="false">Chicago</button>
+</div>
+<div id="citeText" aria-live="polite"></div>
+<button type="button" class="cite-copy" id="citeCopy">Copiar citação</button>
+<div class="cite-fields">
+<div>Nome do autor<span data-key="cite-nome">Victor Hugo Cruz</span></div>
+<div>Sobrenome do autor<span data-key="cite-sobrenome">Freire</span></div>
+<div>Título do site<span data-key="cite-titulo">Jafar Panahi</span></div>
+<div>Subtítulo<span data-key="cite-subtitulo">arquivo digital</span></div>
+<div>Ano de publicação<span data-key="cite-ano">2026</span></div>
+<div>Local (ABNT)<span data-key="cite-local">S. l.</span></div>
+<div>Endereço do site (vazio = automático)<span data-key="cite-url"></span></div>
+</div>
+</div>
 </div>
 </section>
 </main>
@@ -2910,8 +2938,8 @@ $('editPanelPositionReset').addEventListener('click',()=>{panel.style.width=pane
 const hint=document.querySelector('.edit-hint'),x=document.createElement('button');x.type='button';x.className='hint-close';x.textContent='✕';x.setAttribute('aria-label','Fechar aviso');x.onclick=()=>hint.classList.add('closed');hint.appendChild(x);
 // Idiomas
 const KEY='__i18n_en__',STORE='panahi-site-edits-v1',PREF='panahi-lang';
-const BASE={'Ordenar por:':'Sort by:','Duração:':'Duration:','Este filme não está disponível em nenhuma plataforma no momento.':'This film is not currently available on any platform.','Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
-const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.nav-lang-li,.video-clone,.link-btn,.remove-btn,.resize-btn,#siteLoader';
+const BASE={'Como citar:':'How to cite:','Copiar citação':'Copy citation','Citação copiada':'Citation copied','Selecione o texto para copiar':'Select the text to copy','Ordenar por:':'Sort by:','Duração:':'Duration:','Este filme não está disponível em nenhuma plataforma no momento.':'This film is not currently available on any platform.','Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
+const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.nav-lang-li,.video-clone,.link-btn,.remove-btn,.resize-btn,#siteLoader,#citeText,.cite-fields';
 const editing=()=>body.classList.contains('edit-mode');
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}};
 function dict(){const d=Object.assign({},BASE,(window.__published||{})[KEY]);if(!body.classList.contains('viewer-mode'))Object.assign(d,load()[KEY]);return d}
@@ -3036,6 +3064,61 @@ grid.addEventListener('focusout',()=>setTimeout(later,0));
 new MutationObserver(later).observe(grid,{childList:true,subtree:true,characterData:true});
 new MutationObserver(options).observe(label,{childList:true,subtree:true,characterData:true});
 options();later();
+})();
+</script>
+<script>
+/* Como citar: a data de acesso é a do dia da visita */
+(function(){
+const box=document.getElementById('citeBox'),out=document.getElementById('citeText'),copy=document.getElementById('citeCopy');
+let format='abnt';
+const field=k=>box.querySelector('[data-key="cite-'+k+'"]').textContent.trim();
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const dot=t=>/[.?!]$/.test(t)?t:t+'.';
+function render(){
+  const en=document.documentElement.lang==='en',now=new Date();
+  const day=now.getDate(),m=now.getMonth(),year=now.getFullYear();
+  const abntMonth=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'][m];
+  const long=new Intl.DateTimeFormat(en?'en-US':'pt-BR',{day:'numeric',month:'long',year:'numeric'}).format(now);
+  const auto=/^https?:/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):'[endereço do site]';
+  const url=esc(field('url')||auto),name=esc(field('nome')),last=esc(field('sobrenome'));
+  const title=esc(field('titulo')),sub=esc(field('subtitulo')),pub=esc(field('ano'))||'s. d.',place=esc(field('local'))||'S. l.';
+  const cap=sub.charAt(0).toUpperCase()+sub.slice(1),full=title+(sub?': '+cap:'');
+  let html;
+  if(format==='abnt'){
+    const author=last?last.toUpperCase()+(name?', '+name:''):'';
+    html=(author?dot(author)+' ':'')+'<b>'+title+'</b>'+(sub?': '+sub:'')+'. [<i>'+place.replace(/\.$/,'')+'.</i>], '+pub+'. Disponível em: '+url+'. Acesso em: '+day+' '+abntMonth+' '+year+'.';
+  }else if(format==='apa'){
+    const initials=name.split(/\s+/).filter(Boolean).map(p=>p[0].toUpperCase()+'.').join(' ');
+    const author=last?last+(initials?', '+initials:'.'):'';
+    html=(author?author+' ('+pub+'). <i>'+full+'</i>.':'<i>'+full+'</i>. ('+pub+').')+(en?' Retrieved '+long+', from '+url:' Recuperado em '+long+', de '+url);
+  }else{
+    const author=last?last+(name?', '+name:''):'';
+    html=(author?dot(author)+' ':'')+'<i>'+full+'</i>. '+pub+'. '+(en?'Accessed ':'Acesso em ')+long+'. '+url+'.';
+  }
+  if(out.innerHTML!==html)out.innerHTML=html;
+}
+box.querySelectorAll('[data-cite]').forEach(b=>b.onclick=()=>{
+  format=b.dataset.cite;
+  box.querySelectorAll('[data-cite]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render();
+});
+function say(t){copy.textContent=t;setTimeout(()=>{copy.textContent=document.documentElement.lang==='en'?'Copy citation':'Copiar citação'},2000)}
+copy.onclick=async()=>{
+  render();
+  const en=document.documentElement.lang==='en';
+  const ok=en?'Citation copied':'Citação copiada';
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([out.innerHTML],{type:'text/html'}),'text/plain':new Blob([out.textContent],{type:'text/plain'})})]);
+    say(ok);
+  }catch(e){
+    try{await navigator.clipboard.writeText(out.textContent);say(ok)}
+    catch(err){getSelection().selectAllChildren(out);say(en?'Select the text to copy':'Selecione o texto para copiar')}
+  }
+};
+new MutationObserver(render).observe(box.querySelector('.cite-fields'),{subtree:true,childList:true,characterData:true});
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('visibilitychange',render);
+render();
 })();
 </script>
 </body>
