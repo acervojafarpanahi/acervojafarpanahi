@@ -1057,6 +1057,7 @@ main,section,footer{overflow-x:clip;max-width:100%}
 <div class="color-block"><span class="cb-title">🎨 Tema de cores</span><small>Clique para trocar a paleta do site. Os visitantes também podem alternar entre estes temas pelo ícone ◐ no menu.</small><div class="theme-grid" id="themeGrid"></div></div>
 <details class="panel-group" id="themeEditor"><summary id="themeEditorTitle">✏️ Ajustar este tema</summary>
 <div class="color-row"><span>Nome do tema</span><input type="text" id="tp-name" maxlength="30" placeholder="Nome do tema" /><button type="button" class="mini-reset" id="tp-name-reset" title="Voltar ao nome original">↺</button></div><div class="color-row"><input type="color" id="tp-bg" value="#000000" /><span>Fundo</span></div><div class="color-row"><input type="color" id="tp-card" value="#000000" /><span>Caixas e cartões</span></div><div class="color-row"><input type="color" id="tp-border" value="#000000" /><span>Bordas</span></div><div class="color-row"><input type="color" id="tp-text" value="#000000" /><span>Texto</span></div><div class="color-row"><input type="color" id="tp-muted" value="#000000" /><span>Texto secundário</span></div><div class="color-row"><input type="color" id="tp-primary" value="#000000" /><span>Cor de destaque</span></div><div class="color-row"><input type="color" id="tp-primaryDark" value="#000000" /><span>Destaque escuro (ao passar o mouse)</span></div>
+<div class="color-row"><span>Texto acima do título</span><input type="text" id="tp-eyebrow-text" maxlength="60" placeholder="ACERVO DIGITAL" /></div><div class="color-row"><input type="color" id="tp-eyebrow" value="#d6bd78" /><span>Cor desse texto neste tema</span><button type="button" class="mini-reset" id="tp-eyebrow-reset" title="Voltar à cor padrão do tema">↺</button></div>
 <button type="button" id="themeRestore">↺ Restaurar cores originais deste tema</button>
 </details>
 <details class="panel-group" open><summary>🖌️ Cores do site (ajustes individuais)</summary>
@@ -1271,14 +1272,14 @@ function getTheme(id){
   const o=(window.__themePresets||{})[id];
   const t=Object.assign({},base,(o&&typeof o==="object")?o:{});
   {const nm=(window.__themeNames||{})[id];if(typeof nm==="string"&&nm.trim())t.name=nm.trim()}
-  t.sideBox=t.bg;t.eyebrow=t.primary;t.linkText=lumOf(t.primary)>0.55?"#0f172a":"#ffffff";
+  t.sideBox=t.bg;t.eyebrow=(o&&validHex(o.eyebrow))?o.eyebrow:t.primary;t.linkText=lumOf(t.primary)>0.55?"#0f172a":"#ffffff";
   return t;
 }
 function hasPreset(id){const o=(window.__themePresets||{})[id];return !!(o&&typeof o==="object"&&Object.keys(o).length)}
-function paletteActive(id){return !!THEMES_BASE[id]&&(id!=="default"||hasPreset("default"))}
+function paletteActive(id){return !!THEMES_BASE[id]&&(id!=="default"||Object.keys((window.__themePresets||{}).default||{}).some(k=>k!=="eyebrow"))}
 function applyPalette(id){
   const r=document.documentElement.style;
-  if(!paletteActive(id)){PALETTE_VARS.forEach(v=>r.removeProperty(v));return}
+  if(!paletteActive(id)){PALETTE_VARS.forEach(v=>r.removeProperty(v));const c=((window.__themePresets||{})[id]||{}).eyebrow;if(validHex(c))r.setProperty("--eyebrow",c);return}
   const t=getTheme(id);
   applyTheme(t.bg);
   r.setProperty("--card",t.card);r.setProperty("--border",t.border);r.setProperty("--text",t.text);r.setProperty("--muted",t.muted);
@@ -1299,6 +1300,13 @@ function fillThemeEditor(id){
   const ti=document.getElementById("themeEditorTitle");if(ti)ti.textContent="✏️ Ajustar o tema “"+t.name+"”";
   const ni=document.getElementById("tp-name");if(ni&&document.activeElement!==ni)ni.value=t.name;
   const rb=document.getElementById("themeRestore");if(rb)rb.disabled=!hasPreset(id);
+  fillEyebrowFields(id);
+}
+function fillEyebrowFields(id){
+  const c=document.getElementById("tp-eyebrow"),x=document.getElementById("tp-eyebrow-text"),el=document.querySelector('[data-key="home-eyebrow"]');
+  const own=((window.__themePresets||{})[id]||{}).eyebrow;
+  if(c)c.value=validHex(own)?own:(paletteActive(id)?getTheme(id).primary:"#d6bd78");
+  if(x&&el&&document.activeElement!==x)x.value=el.textContent.trim();
 }
 function markTheme(id){window.__activeTheme=THEMES_BASE[id]?id:"default";markThemeCards();fillThemeEditor(window.__activeTheme)}
 // ---- tema escolhido pelo visitante ----
@@ -2395,6 +2403,21 @@ function restorePreset(){
 }
 TP_FIELDS.forEach(f=>{const el=document.getElementById("tp-"+f);if(el)el.addEventListener("input",()=>editPreset(f,el.value))});
 document.getElementById("themeRestore").addEventListener("click",restorePreset);
+document.getElementById("tp-eyebrow").addEventListener("input",e=>editPreset("eyebrow",e.target.value));
+document.getElementById("tp-eyebrow-reset").addEventListener("click",()=>{
+  const id=window.__activeTheme||"default";
+  const cur=JSON.parse(JSON.stringify(window.__themePresets||{}));
+  if(!cur[id])return;
+  delete cur[id].eyebrow;if(!Object.keys(cur[id]).length)delete cur[id];
+  window.__themePresets=cur;commitSetting(THEME_PRESETS_KEY,cur,"__none__");
+  applyPalette(id);renderThemeGrid();fillThemeEditor(id);
+});
+document.getElementById("tp-eyebrow-text").addEventListener("input",e=>{
+  const el=document.querySelector('[data-key="home-eyebrow"]');if(!el)return;
+  el.textContent=e.target.value;
+  const ed=loadEdits();ed["home-eyebrow"]=el.innerHTML;saveEdits(ed);updateIndicator(window.__published||{},ed);
+});
+document.getElementById("themeEditor").addEventListener("toggle",()=>fillEyebrowFields(window.__activeTheme||"default"));
 function setThemeName(name){
   const id=window.__activeTheme||"default";
   const cur=Object.assign({},window.__themeNames||{});
