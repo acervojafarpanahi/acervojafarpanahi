@@ -11,7 +11,7 @@
 @keyframes loaderSpin{to{transform:rotate(360deg)}}
 @keyframes loaderPulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.loader-ring{animation:loaderPulse 1.4s ease-in-out infinite}}</style>
-<script>try{var __c=JSON.parse(localStorage.getItem("panahi-loader-colors")||"null");if(__c&&__c.bg){document.documentElement.style.setProperty("--loader-bg",__c.bg);document.documentElement.style.setProperty("--loader-fg",__c.fg||"#38bdf8")}}catch(e){}</script>
+<script>(function(){var c={bg:"#faf8f3",fg:"#8c2f39"};try{if(!/[?&]edit/.test(location.search)&&localStorage.getItem("panahi-visitor-theme")){var s=JSON.parse(localStorage.getItem("panahi-loader-colors"));if(s&&s.bg)c=s}}catch(e){}var r=document.documentElement.style;r.setProperty("--loader-bg",c.bg);r.setProperty("--loader-fg",c.fg||"#8c2f39")})();</script>
 <noscript><style>#siteLoader{display:none}</style></noscript>
 <style>
 :root{--bg:#0f172a;--bg-translucent:rgba(15,23,42,.95);--card:#1e293b;--text:#f8fafc;--muted:#cbd5e1;--primary:#38bdf8;--primary-dark:#0ea5e9;--border:#334155;--edit:#f59e0b;--font:"Times New Roman",Times,serif;--text-align:left;--divider:var(--primary);--divider-glow:rgba(56,189,248,.45);--box:var(--card);--side-box:var(--bg);--tl-line:var(--border);--tl-dot:var(--primary);--tl-date:var(--primary);--tl-text:var(--muted);--poster-w:210px;--film-lb:var(--primary);--film-ac:var(--primary);--film-link-text:#0f172a;--side-link:var(--primary);--side-link-text:#0f172a;--h1-line:var(--primary);--h1-line-w:72px;--h1-line-h:1px;--sb-thumb:#475569;--sb-track:transparent;--sb-w:6px;--nav-gap:1.2rem;--nav-scale:1}
@@ -1054,9 +1054,9 @@ main,section,footer{overflow-x:clip;max-width:100%}
 <button id="resetBtn" class="danger">🗑️ Descartar rascunho local</button>
 <button id="faviconBtn">🖼️ Alterar favicon</button>
 <div class="color-block"><span class="cb-title">🎨 Cor do texto selecionado</span><div class="swatches" id="textSwatches"><button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc" title="#f8fafc"></button><button type="button" class="swatch" data-color="#cbd5e1" style="background:#cbd5e1" title="#cbd5e1"></button><button type="button" class="swatch" data-color="#94a3b8" style="background:#94a3b8" title="#94a3b8"></button><button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="#38bdf8"></button><button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e" title="#22c55e"></button><button type="button" class="swatch" data-color="#facc15" style="background:#facc15" title="#facc15"></button><button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b" title="#f59e0b"></button><button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" title="#ef4444"></button><button type="button" class="swatch" data-color="#ec4899" style="background:#ec4899" title="#ec4899"></button><button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7" title="#a855f7"></button><button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a" title="#0f172a"></button><button type="button" class="swatch" data-color="#000000" style="background:#000000" title="#000000"></button></div><div class="inline-row"><input type="color" id="textColorPicker" value="#38bdf8" /><button type="button" id="textColorApply">Aplicar</button><button type="button" id="textColorClear">Cor padrão</button></div><small>Selecione o texto e clique numa cor (ou escolha uma e clique em Aplicar).</small></div>
-<div class="color-block"><span class="cb-title">🎨 Tema de cores</span><small>Clique para trocar a paleta do site. Os visitantes também podem alternar entre estes temas pelo ícone ◐ no menu.</small><div class="theme-grid" id="themeGrid"></div></div>
+<div class="color-block"><span class="cb-title">🎨 Tema de cores</span><small>Clique para visualizar e ajustar uma paleta. O padrão do site é o Marfim; os visitantes também podem alternar entre estes temas pelo ícone ◐ no menu.</small><div class="theme-grid" id="themeGrid"></div></div>
 <details class="panel-group" id="themeEditor"><summary id="themeEditorTitle">✏️ Ajustar este tema</summary>
-<div class="color-row"><span>Nome do tema</span><input type="text" id="tp-name" maxlength="30" placeholder="Nome do tema" /><button type="button" class="mini-reset" id="tp-name-reset" title="Voltar ao nome original">↺</button></div><div class="color-row"><input type="color" id="tp-bg" value="#000000" /><span>Fundo</span></div><div class="color-row"><input type="color" id="tp-card" value="#000000" /><span>Caixas e cartões</span></div><div class="color-row"><input type="color" id="tp-border" value="#000000" /><span>Bordas</span></div><div class="color-row"><input type="color" id="tp-text" value="#000000" /><span>Texto</span></div><div class="color-row"><input type="color" id="tp-muted" value="#000000" /><span>Texto secundário</span></div><div class="color-row"><input type="color" id="tp-primary" value="#000000" /><span>Cor de destaque</span></div><div class="color-row"><input type="color" id="tp-primaryDark" value="#000000" /><span>Destaque escuro (ao passar o mouse)</span></div>
+<div class="color-row"><span>Nome (português)</span><input type="text" id="tp-name" maxlength="30" placeholder="Nome do tema" /><button type="button" class="mini-reset" id="tp-name-reset" title="Voltar ao nome original">↺</button></div><div class="color-row"><span>Nome (inglês)</span><input type="text" id="tp-name-en" maxlength="30" placeholder="Name in English" /></div><div class="color-row"><input type="color" id="tp-bg" value="#000000" /><span>Fundo</span></div><div class="color-row"><input type="color" id="tp-card" value="#000000" /><span>Caixas e cartões</span></div><div class="color-row"><input type="color" id="tp-border" value="#000000" /><span>Bordas</span></div><div class="color-row"><input type="color" id="tp-text" value="#000000" /><span>Texto</span></div><div class="color-row"><input type="color" id="tp-muted" value="#000000" /><span>Texto secundário</span></div><div class="color-row"><input type="color" id="tp-primary" value="#000000" /><span>Cor de destaque</span></div><div class="color-row"><input type="color" id="tp-primaryDark" value="#000000" /><span>Destaque escuro (ao passar o mouse)</span></div>
 <div class="color-row"><span>Texto acima do título</span><input type="text" id="tp-eyebrow-text" maxlength="60" placeholder="ACERVO DIGITAL" /></div><div class="color-row"><input type="color" id="tp-eyebrow" value="#d6bd78" /><span>Cor desse texto neste tema</span><button type="button" class="mini-reset" id="tp-eyebrow-reset" title="Voltar à cor padrão do tema">↺</button></div>
 <button type="button" id="themeRestore">↺ Restaurar cores originais deste tema</button>
 </details>
@@ -1197,6 +1197,8 @@ const THEME_KEY="__theme__";
 const THEMES_BASE={"default": {"name": "Azul noturno", "bg": "#0f172a", "card": "#1e293b", "border": "#334155", "text": "#f8fafc", "muted": "#cbd5e1", "primary": "#38bdf8", "primaryDark": "#0ea5e9"}, "marfim": {"name": "Marfim acadêmico", "bg": "#faf8f3", "card": "#f0ebdf", "border": "#d3cbb9", "text": "#1f1d1a", "muted": "#4a463f", "primary": "#8c2f39", "primaryDark": "#6f232c"}, "papel": {"name": "Papel e tinta", "bg": "#f5f5f2", "card": "#ffffff", "border": "#d4d4d0", "text": "#14213d", "muted": "#46506b", "primary": "#1d3a6e", "primaryDark": "#14284f"}, "grafite": {"name": "Grafite", "bg": "#17181a", "card": "#232528", "border": "#3a3d42", "text": "#f2f2f0", "muted": "#c4c6c9", "primary": "#8fb3d9", "primaryDark": "#6f97c4"}};
 const THEME_PRESETS_KEY="__theme_presets__";
 const THEME_NAMES_KEY="__theme_names__";
+const THEME_NAMES_EN_KEY="__theme_names_en__";
+const INITIAL_THEME="marfim";
 const escHTML=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const VISITOR_THEME_KEY="panahi-visitor-theme";
 const TP_FIELDS=["bg","card","border","text","muted","primary","primaryDark"];
@@ -1299,6 +1301,7 @@ function fillThemeEditor(id){
   TP_FIELDS.forEach(f=>{const el=document.getElementById("tp-"+f);if(el)el.value=t[f]});
   const ti=document.getElementById("themeEditorTitle");if(ti)ti.textContent="✏️ Ajustar o tema “"+t.name+"”";
   const ni=document.getElementById("tp-name");if(ni&&document.activeElement!==ni)ni.value=t.name;
+  const ne=document.getElementById("tp-name-en");if(ne&&document.activeElement!==ne)ne.value=window.__themeNameEn(id);
   const rb=document.getElementById("themeRestore");if(rb)rb.disabled=!hasPreset(id);
   fillEyebrowFields(id);
 }
@@ -1311,21 +1314,22 @@ function fillEyebrowFields(id){
 function markTheme(id){window.__activeTheme=THEMES_BASE[id]?id:"default";markThemeCards();fillThemeEditor(window.__activeTheme)}
 // ---- tema escolhido pelo visitante ----
 function getVisitorTheme(){try{const v=localStorage.getItem(VISITOR_THEME_KEY);return v&&THEMES_BASE[v]?v:null}catch(e){return null}}
+window.__themeNameEn=id=>{const n=(window.__themeNamesEn||{})[id];return typeof n==="string"?n.trim():""};
 function cacheLoaderColors(){try{const bg=getComputedStyle(document.body).backgroundColor;const fg=getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()||"#38bdf8";localStorage.setItem("panahi-loader-colors",JSON.stringify({bg:bg,fg:fg}))}catch(e){}}
 function renderThemePop(){
   const pop=document.getElementById("themePop");if(!pop)return;
-  const vt=getVisitorTheme();const pubTh=(window.__published||{})[THEME_KEY];
-  const cur=vt||(THEMES_BASE[pubTh]?pubTh:"default");
+  const vt=getVisitorTheme();
+  const cur=vt||INITIAL_THEME;
   pop.innerHTML="";
   Object.keys(THEMES_BASE).forEach(id=>{const t=getTheme(id);const b=document.createElement("button");b.type="button";b.className="theme-opt"+(id===cur?" active":"");b.dataset.theme=id;b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",id===cur?"true":"false");b.innerHTML='<span class="theme-dots"><i style="background:'+t.bg+'"></i><i style="background:'+t.card+'"></i><i style="background:'+t.primary+'"></i></span><span class="theme-opt-name" data-pt="'+escHTML(t.name)+'">'+escHTML(t.name)+'</span>';pop.appendChild(b)});
-  if(vt){const r=document.createElement("button");r.type="button";r.className="theme-opt theme-reset";r.dataset.theme="";r.textContent="↺ Usar o tema do site";r.dataset.pt="↺ Usar o tema do site";pop.appendChild(r)}
+  if(vt&&vt!==INITIAL_THEME){const r=document.createElement("button");r.type="button";r.className="theme-opt theme-reset";r.dataset.theme="";r.textContent="↺ Usar o tema do site";r.dataset.pt="↺ Usar o tema do site";pop.appendChild(r)}
 }
 window.__themeNamesList=()=>Object.keys(THEMES_BASE).map(id=>getTheme(id).name);
 function setVisitorTheme(id){
   try{if(id)localStorage.setItem(VISITOR_THEME_KEY,id);else localStorage.removeItem(VISITOR_THEME_KEY)}catch(e){}
   const pub=window.__published||{};
   if(id){applyPalette(id)}
-  else{const th=pub[THEME_KEY];applyPalette(th);const bg=pub[BG_KEY];if(bg&&!(paletteActive(th)&&bg===getTheme(th).bg))applyTheme(bg)}
+  else{applyPalette(INITIAL_THEME);const bg=pub[BG_KEY];if(bg&&pub[THEME_KEY]===INITIAL_THEME)applyTheme(bg)}
   renderThemePop();cacheLoaderColors();
 }
 function syncNavTheme(){/* o botão de tema agora é um item móvel do menu (data-nav-id="theme") */}
@@ -2005,9 +2009,11 @@ function applySiteData(pub,loc){
   window.__published=pub||{};
   {const lp=loc[THEME_PRESETS_KEY];window.__themePresets=(isEditor&&lp!==undefined)?((lp&&typeof lp==="object")?lp:{}):((pub[THEME_PRESETS_KEY]&&typeof pub[THEME_PRESETS_KEY]==="object")?pub[THEME_PRESETS_KEY]:{})}
   {const ln=loc[THEME_NAMES_KEY];const nv=(isEditor&&ln!==undefined)?ln:pub[THEME_NAMES_KEY];window.__themeNames=(nv&&typeof nv==="object")?nv:{}}
+  {const le=loc[THEME_NAMES_EN_KEY];const nv=(isEditor&&le!==undefined)?le:pub[THEME_NAMES_EN_KEY];window.__themeNamesEn=(nv&&typeof nv==="object")?nv:{}}
   const vt=isEditor?null:getVisitorTheme();
-  const th=vt||((isEditor&&loc[THEME_KEY]!==undefined)?loc[THEME_KEY]:pub[THEME_KEY]);applyPalette(th);
-  const bg=vt?null:((isEditor&&loc[BG_KEY])||pub[BG_KEY]);if(bg&&!(paletteActive(th)&&bg===getTheme(th).bg))applyTheme(bg);
+  const th=vt||INITIAL_THEME;applyPalette(th);
+  const savedTh=(isEditor&&loc[THEME_KEY]!==undefined)?loc[THEME_KEY]:pub[THEME_KEY];
+  const bg=(!vt&&savedTh===INITIAL_THEME)?((isEditor&&loc[BG_KEY])||pub[BG_KEY]):null;if(bg)applyTheme(bg);
   const al=(isEditor&&loc[ALIGN_KEY])||pub[ALIGN_KEY];if(al)applyAlign(al);
   applyAddedItems(pub,loc);applyRemovedItems(pub,loc);
   applyAll(pub,loc);updateCaptionLinkPresentation();applyColorSettings(pub,loc);applyLayoutSettings(pub,loc);applyFavicon(pub,loc);applyLinkEdits(pub,loc);applyAlignEdits(pub,loc);applyFontSizes(pub,loc);
@@ -2020,7 +2026,7 @@ function finishSiteSetup(pub,loc){
   if(isEditor){
     const bgI=document.getElementById("bgColorPicker");const bg=(loc[BG_KEY]!==undefined?loc[BG_KEY]:pub[BG_KEY]);if(bgI&&bg)bgI.value=bg;
     const alS=document.getElementById("textAlignSelect");const al=(loc[ALIGN_KEY]!==undefined?loc[ALIGN_KEY]:pub[ALIGN_KEY]);if(alS&&al)alS.value=al;
-    {const g=k=>loc[k]!==undefined?loc[k]:pub[k];const pw=parseInt(g(POSTER_KEY),10)||210;const r=document.getElementById("posterWidthRange");if(r){r.value=pw;document.getElementById("posterWidthVal").textContent=pw}const so=document.getElementById("tabsOrientSelect");if(so)so.value=g(TABS_KEY)==="horizontal"?"horizontal":"vertical";const hw=g(H1W_KEY),hh=g(H1H_KEY);const hwv=(hw===undefined||isNaN(parseInt(hw,10)))?72:parseInt(hw,10);const hhv=(hh===undefined||isNaN(parseInt(hh,10)))?1:parseInt(hh,10);const hwr=document.getElementById("h1LineWRange"),hhr=document.getElementById("h1LineHRange");if(hwr){hwr.value=hwv;document.getElementById("h1LineWVal").textContent=hwv}if(hhr){hhr.value=hhv;document.getElementById("h1LineHVal").textContent=hhv}const fsel=document.getElementById("siteFontSelect");if(fsel){const fv=g(FONT_KEY);fsel.value=FONTS[fv]?fv:"times"}const fsr=document.getElementById("fontScaleRange");if(fsr){const sv=parseInt(g(FSCALE_KEY),10)||100;fsr.value=sv;document.getElementById("fontScaleVal").textContent=sv+"%"}const sbr=document.getElementById("sbWidthRange");if(sbr){const bv=parseInt(g(SBW_KEY),10)||6;sbr.value=bv;document.getElementById("sbWidthVal").textContent=bv}const ngr=document.getElementById("navGapRange");if(ngr){const gv=parseInt(g(NAVGAP_KEY),10)||19;ngr.value=gv;document.getElementById("navGapVal").textContent=gv}const nsr=document.getElementById("navScaleRange");if(nsr){const nv=parseInt(g(NAVSCALE_KEY),10)||100;nsr.value=nv;document.getElementById("navScaleVal").textContent=nv+"%"}{renderThemeGrid();const tv=(loc[THEME_KEY]!==undefined)?loc[THEME_KEY]:pub[THEME_KEY];markTheme(tv)}}
+    {const g=k=>loc[k]!==undefined?loc[k]:pub[k];const pw=parseInt(g(POSTER_KEY),10)||210;const r=document.getElementById("posterWidthRange");if(r){r.value=pw;document.getElementById("posterWidthVal").textContent=pw}const so=document.getElementById("tabsOrientSelect");if(so)so.value=g(TABS_KEY)==="horizontal"?"horizontal":"vertical";const hw=g(H1W_KEY),hh=g(H1H_KEY);const hwv=(hw===undefined||isNaN(parseInt(hw,10)))?72:parseInt(hw,10);const hhv=(hh===undefined||isNaN(parseInt(hh,10)))?1:parseInt(hh,10);const hwr=document.getElementById("h1LineWRange"),hhr=document.getElementById("h1LineHRange");if(hwr){hwr.value=hwv;document.getElementById("h1LineWVal").textContent=hwv}if(hhr){hhr.value=hhv;document.getElementById("h1LineHVal").textContent=hhv}const fsel=document.getElementById("siteFontSelect");if(fsel){const fv=g(FONT_KEY);fsel.value=FONTS[fv]?fv:"times"}const fsr=document.getElementById("fontScaleRange");if(fsr){const sv=parseInt(g(FSCALE_KEY),10)||100;fsr.value=sv;document.getElementById("fontScaleVal").textContent=sv+"%"}const sbr=document.getElementById("sbWidthRange");if(sbr){const bv=parseInt(g(SBW_KEY),10)||6;sbr.value=bv;document.getElementById("sbWidthVal").textContent=bv}const ngr=document.getElementById("navGapRange");if(ngr){const gv=parseInt(g(NAVGAP_KEY),10)||19;ngr.value=gv;document.getElementById("navGapVal").textContent=gv}const nsr=document.getElementById("navScaleRange");if(nsr){const nv=parseInt(g(NAVSCALE_KEY),10)||100;nsr.value=nv;document.getElementById("navScaleVal").textContent=nv+"%"}{renderThemeGrid();markTheme(INITIAL_THEME)}}
     COLOR_SETTINGS.forEach(cs=>{const inp=document.getElementById(cs.id);if(!inp)return;const v=(loc[cs.key]!==undefined)?loc[cs.key]:pub[cs.key];inp.value=validHex(v)&&v.length===7?v:cs.def});
   }
 }
@@ -2432,6 +2438,13 @@ function setThemeName(name){
  ni.addEventListener("input",()=>setThemeName(ni.value));
  ni.addEventListener("blur",()=>{if(!ni.value.trim())ni.value=getTheme(window.__activeTheme||"default").name});
  document.getElementById("tp-name-reset").addEventListener("click",()=>{setThemeName("");ni.value=getTheme(window.__activeTheme||"default").name});}
+document.getElementById("tp-name-en").addEventListener("input",e=>{
+  const id=window.__activeTheme||INITIAL_THEME,cur=Object.assign({},window.__themeNamesEn||{}),v=e.target.value.trim();
+  if(v)cur[id]=v;else delete cur[id];
+  window.__themeNamesEn=cur;
+  commitSetting(THEME_NAMES_EN_KEY,Object.keys(cur).length?cur:"","");
+  renderThemePop();
+});
 // seletor de tema do visitante
 {const sw=document.getElementById("themeSwitch"),btn=document.getElementById("themeSwitchBtn"),pop=document.getElementById("themePop");
  if(sw&&btn&&pop){
@@ -2730,7 +2743,7 @@ nodes().forEach(n=>{const pt=original(n),t=en&&d[clean(pt)];
 if(t){const v=pt.match(/^\s*/)[0]+t+pt.match(/\s*$/)[0];n.__pt=pt;n.__en=v;if(n.nodeValue!==v)n.nodeValue=v}else if(n.nodeValue!==pt)n.nodeValue=pt});
 root.lang=en?'en':'pt-BR';const i=$('searchInput');if(i)i.placeholder=en?'Search':'Pesquisar';
 // seletor de temas (fica fora da varredura de texto): troca só quando o texto muda, para não gerar laço no observador
-document.querySelectorAll('#themePop [data-pt]').forEach(el=>{const pt=el.dataset.pt,v=en?(d[clean(pt)]||pt):pt;if(el.textContent!==v)el.textContent=v});
+document.querySelectorAll('#themePop [data-pt]').forEach(el=>{const pt=el.dataset.pt,o=el.closest('[data-theme]'),own=o&&o.dataset.theme?window.__themeNameEn(o.dataset.theme):'',v=en?(own||d[clean(pt)]||pt):pt;if(el.textContent!==v)el.textContent=v});
 requestAnimationFrame(lockNav)}
 const BR='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#009b3a" d="M0 0h20v14H0z"/><path fill="#fedf00" d="M10 1.5 18.5 7 10 12.500 1.500 7z"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg>';
 const US='<svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#fff" d="M0 0h20v14H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h20M0 5h20M0 9h20M0 13h20"/><path fill="#3c3b6e" d="M0 0h9v8H0z"/></svg>';
@@ -2785,7 +2798,7 @@ const NAMES={inicio:'Início',filmes:'Filmes','bibliografia-topicos':'Bibliograf
 let items=[];
 function count(){const d=dict();$('leCount').textContent=items.filter(i=>d[i[0]]).length+' de '+items.length+' traduzidos'}
 function filter(){const q=$('leFind').value.toLowerCase(),d=dict();[...$('leList').children].forEach((r,i)=>r.style.display=(!q||items[i][0].toLowerCase().includes(q))&&!($('leMissing').checked&&d[items[i][0]])?'':'none')}
-function openEditor(){const m=new Map(),d=dict();nodes().forEach(n=>{const t=clean(original(n));if(!m.has(t)){const s=n.parentElement.closest('[id="timeline"],section[id]');m.set(t,s?NAMES[s.id]||s.id:'Menu e rodapé')}});(window.__themeNamesList?window.__themeNamesList():[]).concat(['↺ Usar o tema do site']).forEach(n=>{const t=clean(n);if(!m.has(t))m.set(t,'Temas de cores')});
+function openEditor(){const m=new Map(),d=dict();nodes().forEach(n=>{const t=clean(original(n));if(!m.has(t)){const s=n.parentElement.closest('[id="timeline"],section[id]');m.set(t,s?NAMES[s.id]||s.id:'Menu e rodapé')}});['↺ Usar o tema do site'].forEach(n=>{const t=clean(n);if(!m.has(t))m.set(t,'Temas de cores')});
 items=[...m];
 $('leList').textContent='';items.forEach(([pt,where])=>{const r=document.createElement('div');r.className='le-row';const a=document.createElement('div'),s=document.createElement('small'),t=document.createElement('textarea');s.textContent=where;a.append(s,pt);t.placeholder='Escreva em inglês';t.value=d[pt]||'';
 t.oninput=()=>{const all=load(),o=Object.assign({},(window.__published||{})[KEY],all[KEY]);o[pt]=t.value.trim();all[KEY]=o;try{localStorage.setItem(STORE,JSON.stringify(all))}catch(e){alert('Não foi possível salvar: armazenamento cheio. Exporte o conteúdo.')}count()};
