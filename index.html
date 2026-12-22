@@ -663,6 +663,33 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 #finalidade .purpose-box{text-align:var(--purpose-align,var(--text-align))}
 #finalidade .purpose-item p *{text-align:inherit!important}
 </style>
+<style id="ajustes-v5">
+/* ===== Carregando: pôsteres e vídeos só aparecem quando estiverem completos ===== */
+.films-grid img.film-poster.media-loading,.video-frame.media-loading iframe{opacity:0}
+.films-grid img.film-poster{transition:opacity .3s ease}
+.films-grid img.film-poster.media-loading{transition:none}
+.film-card.poster-loading::before{content:"";position:absolute;top:0;left:0;width:100%;aspect-ratio:2/3;background:radial-gradient(circle,transparent 17px,rgba(128,128,128,.28) 18px 19px,transparent 20px);pointer-events:none}
+.film-card.poster-loading::after,.video-frame.media-loading::after{content:"";position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;left:50%;border-radius:50%;border:2px solid transparent;border-top-color:var(--primary);animation:loaderSpin .9s linear infinite;pointer-events:none}
+.film-card.poster-loading::after{top:calc((var(--poster-h,0px))/2)}
+.video-frame.media-loading::after{top:50%;border-color:rgba(128,128,128,.35);border-top-color:var(--primary)}
+@media (prefers-reduced-motion:reduce){.film-card.poster-loading::after,.video-frame.media-loading::after{animation:loaderPulse 1.4s ease-in-out infinite}}
+/* ===== Pesquisa: botão "x" com a mesma altura da barra ===== */
+.search-box .search-close{align-self:stretch;height:auto}
+/* ===== Celular e tablet: idiomas abrem à direita do botão ===== */
+@media (max-width:700px),(max-width:1100px) and (pointer:coarse){
+.nav-lang-li .lang-btn{position:relative}
+.nav-lang-li{position:relative}
+.nav-links .lang-menu{top:50%;bottom:auto;right:auto;left:calc(100% + 8px);transform:translateY(-50%);flex-direction:row;gap:6px}
+.nav-links .lang-menu[hidden]{display:none}
+}
+</style>
+<style id="ordenacao-filmes-css">
+.film-sort{display:flex;justify-content:center;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.film-sort select{font:inherit;font-size:.95rem;background:var(--box);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.35rem .6rem}
+.film-duration{color:var(--muted);font-size:.78rem;line-height:1.3;margin:-.3rem 0 .55rem}
+.dur-value{display:inline-block;min-width:2.5em;text-align:center}
+body:not(.edit-mode) .film-duration.sem-duracao{display:none}
+</style>
 </head>
 <body class="tl-collapsed">
 <div id="siteLoader" role="status" aria-label="Carregando o site"><div class="loader-ring"></div></div>
@@ -786,12 +813,15 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="container">
 <h2 class="section-title" data-key="films-title">Filmes</h2>
 <p class="section-subtitle" data-key="films-subtitle">Filmografia selecionada. Clique nos links para ver a página no Letterboxd ou acessar o filme.</p>
+<div class="film-sort"><label for="filmSort">Ordenar por:</label>
+<select id="filmSort"><option value="old">Mais antigo</option><option value="new">Mais recente</option><option value="short">Mais curto</option><option value="long">Mais longo</option></select></div>
 <div class="films-grid">
 <article class="film-card" data-film-id="film1">
 <img class="film-poster" loading="lazy" decoding="async" data-key="film1-poster" data-resize-key="film1-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=The+White+Balloon" alt="Pôster de The White Balloon" />
 <div class="film-info">
 <h3 data-key="film1-title">O Balão Branco (The White Balloon)</h3>
 <div class="film-meta" data-key="film1-meta">1995 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film1-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film1-synopsis">Razieh, uma menina de sete anos, percorre as ruas de Teerã em busca de um peixe dourado para o Ano Novo iraniano. Quando perde o dinheiro que a mãe lhe deu, precisa da ajuda de estranhos para recuperá-lo.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film1" data-key="synopsis-button-title">Sinopse</button>
@@ -807,6 +837,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film2-title">O Espelho (The Mirror)</h3>
 <div class="film-meta" data-key="film2-meta">1996 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film2-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film2-synopsis">Uma menina iraniana decide voltar para casa sozinha depois que sua mãe se atrasa para buscá-la na escola. O filme mistura ficção e realidade de forma inovadora.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film2" data-key="synopsis-button-title">Sinopse</button>
@@ -822,6 +853,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film3-title">O Círculo (The Circle)</h3>
 <div class="film-meta" data-key="film3-meta">2000 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film3-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film3-synopsis">Um dia na vida de várias mulheres iranianas que enfrentam restrições e desigualdades em uma sociedade dominada por homens. O filme foi proibido no Irã.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film3" data-key="synopsis-button-title">Sinopse</button>
@@ -837,6 +869,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film4-title">Ouro Carmim (Crimson Gold)</h3>
 <div class="film-meta" data-key="film4-meta">2003 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film4-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film4-synopsis">Hossein, um entregador de pizzas, testemunha diariamente a desigualdade social em Teerã. Quando encontra uma bolsa com recibos de uma joalheria de luxo, tenta devolvê-la, mas é barrado por causa de sua aparência.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film4" data-key="synopsis-button-title">Sinopse</button>
@@ -852,6 +885,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film5-title">Fora de Jogo (Offside)</h3>
 <div class="film-meta" data-key="film5-meta">2006 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film5-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film5-synopsis">Um grupo de meninas iranianas tenta entrar disfarçado em um estádio de futebol para assistir a uma partida da Copa do Mundo. Elas são detidas e mantidas em uma área isolada.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film5" data-key="synopsis-button-title">Sinopse</button>
@@ -867,6 +901,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film6-title">Isto Não É um Filme (This Is Not a Film)</h3>
 <div class="film-meta" data-key="film6-meta">2011 · Direção: Jafar Panahi e Mojtaba Mirtahmasb</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film6-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film6-synopsis">Filmado em segredo no apartamento de Panahi durante sua prisão domiciliar, o documentário mostra o cotidiano do cineasta enquanto ele luta contra a proibição de fazer filmes.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film6" data-key="synopsis-button-title">Sinopse</button>
@@ -882,6 +917,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film7-title">Cortinas Fechadas (Closed Curtain)</h3>
 <div class="film-meta" data-key="film7-meta">2013 · Direção: Jafar Panahi e Kambuzia Partovi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film7-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film7-synopsis">Um roteirista recluso e seu cão abrigam uma jovem que foge da polícia em uma casa isolada à beira-mar. O filme foi rodado clandestinamente no Irã.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film7" data-key="synopsis-button-title">Sinopse</button>
@@ -897,6 +933,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film8-title">Táxi (Taxi)</h3>
 <div class="film-meta" data-key="film8-meta">2015 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film8-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film8-synopsis">Panahi dirige um táxi amarelo pelas ruas de Teerã e conversa com passageiros que representam diferentes camadas da sociedade iraniana. O filme ganhou o Urso de Ouro em Berlim.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film8" data-key="synopsis-button-title">Sinopse</button>
@@ -912,6 +949,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film9-title">Três Faces (3 Faces)</h3>
 <div class="film-meta" data-key="film9-meta">2018 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film9-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film9-synopsis">Três atrizes em diferentes estágios de suas carreiras se cruzam em uma jornada que mistura ficção e documentário, explorando o papel da mulher no cinema iraniano.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film9" data-key="synopsis-button-title">Sinopse</button>
@@ -927,6 +965,7 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 <div class="film-info">
 <h3 data-key="film10-title">Sem Ursos (No Bears)</h3>
 <div class="film-meta" data-key="film10-meta">2022 · Direção: Jafar Panahi</div>
+<div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="film10-duration"></span> <span>min</span></div>
 <p class="film-synopsis" data-key="film10-synopsis">Panahi interpreta a si mesmo, dividido entre a direção de um filme na Turquia e a vida em uma vila iraniana na fronteira, onde segredos e tradições locais ameaçam sua estadia.</p>
 <div class="film-actions">
 <button type="button" class="synopsis-btn" data-synopsis-for="film10" data-key="synopsis-button-title">Sinopse</button>
@@ -1213,6 +1252,48 @@ body.tl-collapsed .timeline-head{padding-top:4px}
 </div>
 <div class="image-modal-actions"><button id="videoModalClear" type="button">Limpar link</button><button id="videoModalCancel" type="button">Cancelar</button><button id="videoModalSave" type="button">Salvar</button></div>
 </div></div>
+<script id="ajustes-v5-js">
+(function(){
+// Animação de carregamento (não altera o conteúdo nem o JSON)
+const POSTER=".films-grid img.film-poster";
+function poster(img,loading){
+  img.classList.toggle("media-loading",loading);
+  const card=img.closest(".film-card");if(!card)return;
+  if(loading)card.style.setProperty("--poster-h",(img.offsetHeight||img.offsetWidth*1.5)+"px");
+  card.classList.toggle("poster-loading",loading);
+}
+const checkPoster=img=>poster(img,!img.complete);
+function done(e){
+  const el=e.target;if(!el||!el.matches)return;
+  if(el.matches(POSTER))poster(el,false);
+  else if(el.matches(".video-frame iframe"))el.parentElement.classList.remove("media-loading");
+}
+document.addEventListener("load",done,true);
+document.addEventListener("error",done,true);
+function scan(node){
+  if(node.nodeType!==1)return;
+  const all=sel=>(node.matches(sel)?[node]:[]).concat(Array.from(node.querySelectorAll(sel)));
+  all(POSTER).forEach(checkPoster);
+  all("iframe").forEach(f=>{if(f.parentElement&&f.parentElement.classList.contains("video-frame"))f.parentElement.classList.add("media-loading")});
+}
+new MutationObserver(list=>list.forEach(m=>{
+  if(m.type==="attributes"){if(m.target.matches(POSTER))checkPoster(m.target)}
+  else m.addedNodes.forEach(scan);
+})).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});
+document.querySelectorAll(POSTER).forEach(checkPoster);
+// Menu de temas sempre dentro da tela
+const pop=document.getElementById("themePop");
+function fitPop(){
+  if(!pop||pop.hidden)return;
+  pop.style.left="0px";
+  const r=pop.getBoundingClientRect(),max=document.documentElement.clientWidth-8;
+  let dx=Math.min(0,max-r.right);
+  if(r.left+dx<8)dx=8-r.left;
+  pop.style.left=dx+"px";
+}
+if(pop){new MutationObserver(fitPop).observe(pop,{attributes:true,attributeFilter:["hidden"],childList:true});window.addEventListener("resize",fitPop)}
+})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -1439,7 +1520,7 @@ function applySizes(p,l){document.querySelectorAll("[data-resize-key]").forEach(
 function applyLinkEdits(p,l){document.querySelectorAll("[data-link-key]").forEach(a=>{const k=LINK_PREFIX+a.dataset.linkKey;const v=(isEditor&&l[k]!==undefined)?l[k]:p&&p[k];if(v!==undefined)a.href=v})}
 function applyAlignEdits(p,l){document.querySelectorAll("[data-key]:not(img)").forEach(el=>{const k=ALIGN_PREFIX+el.dataset.key;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);if(v)el.style.textAlign=v})}
 function applyFontSizes(p,l){document.querySelectorAll("[data-key]:not(img)").forEach(el=>{const k=FONT_PREFIX+el.dataset.key;const v=(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);if(v)el.style.fontSize=v})}
-function buildNewFilmHTML(id){return'<article class="film-card" data-film-id="'+id+'"><img class="film-poster" loading="lazy" decoding="async" data-key="'+id+'-poster" data-resize-key="'+id+'-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Novo+filme" alt="Pôster do novo filme" /><div class="film-info"><h3 data-key="'+id+'-title">Novo filme</h3><div class="film-meta" data-key="'+id+'-meta">Ano · Direção</div><p class="film-synopsis" data-key="'+id+'-synopsis">Sinopse do filme. Edite aqui.</p><div class="film-actions"><button type="button" class="synopsis-btn" data-synopsis-for="'+id+'" data-key="synopsis-button-title">Sinopse</button><div class="film-links"><a data-key="film-letterboxd-label" data-link-key="'+id+'-letterboxd" href="#" target="_blank" rel="noopener">Letterboxd</a><a data-key="film-access-label" data-link-key="'+id+'-access" href="#" target="_blank" rel="noopener">Acesso</a></div></div></div></article>'}
+function buildNewFilmHTML(id){return'<article class="film-card" data-film-id="'+id+'"><img class="film-poster" loading="lazy" decoding="async" data-key="'+id+'-poster" data-resize-key="'+id+'-poster" src="https://via.placeholder.com/300x450/1e293b/38bdf8?text=Novo+filme" alt="Pôster do novo filme" /><div class="film-info"><h3 data-key="'+id+'-title">Novo filme</h3><div class="film-meta" data-key="'+id+'-meta">Ano · Direção</div><div class="film-duration"><span>Duração:</span> <span class="dur-value" data-key="'+id+'-duration"></span> <span>min</span></div><p class="film-synopsis" data-key="'+id+'-synopsis">Sinopse do filme. Edite aqui.</p><div class="film-actions"><button type="button" class="synopsis-btn" data-synopsis-for="'+id+'" data-key="synopsis-button-title">Sinopse</button><div class="film-links"><a data-key="film-letterboxd-label" data-link-key="'+id+'-letterboxd" href="#" target="_blank" rel="noopener">Letterboxd</a><a data-key="film-access-label" data-link-key="'+id+'-access" href="#" target="_blank" rel="noopener">Acesso</a></div></div></div></article>'}
 function buildNewBiblioHTML(id){return'<div class="biblio-item" data-biblio-id="'+id+'" data-resize-key="'+id+'"><h3 data-key="'+id+'-title">Novo texto</h3><p data-key="'+id+'-desc">Descrição do texto. Edite aqui.</p><a class="pdf-link" data-key="'+id+'-link-text" data-link-key="'+id+'-link" href="#" target="_blank" rel="noopener">Abrir PDF ↗</a></div>'}
 function buildNewTimelineHTML(id){return'<li class="timeline-item" data-timeline-id="'+id+'"><div class="timeline-date" data-key="'+id+'-date">Data</div><p class="timeline-text" data-key="'+id+'-text">Descrição do acontecimento.</p></li>'}
 function buildNewSideHTML(type,id){return'<div class="side-item" data-side-type="'+type+'" data-side-id="'+id+'"><h4 class="side-item-title" data-key="'+id+'-title">'+(type==="textos"?"Novo texto":"Nova notícia")+'</h4><p class="side-item-text" data-key="'+id+'-text">Descrição. Edite aqui.</p><a class="side-item-link" data-key="'+id+'-link-text" data-link-key="'+id+'-link" href="#" target="_blank" rel="noopener">Abrir link externo ↗</a></div>'}
@@ -2829,7 +2910,7 @@ $('editPanelPositionReset').addEventListener('click',()=>{panel.style.width=pane
 const hint=document.querySelector('.edit-hint'),x=document.createElement('button');x.type='button';x.className='hint-close';x.textContent='✕';x.setAttribute('aria-label','Fechar aviso');x.onclick=()=>hint.classList.add('closed');hint.appendChild(x);
 // Idiomas
 const KEY='__i18n_en__',STORE='panahi-site-edits-v1',PREF='panahi-lang';
-const BASE={'Este filme não está disponível em nenhuma plataforma no momento.':'This film is not currently available on any platform.','Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
+const BASE={'Ordenar por:':'Sort by:','Duração:':'Duration:','Este filme não está disponível em nenhuma plataforma no momento.':'This film is not currently available on any platform.','Início':'Home','Filmes':'Films','Bibliografia':'Bibliography','Vídeos':'Videos','Material Bibliográfico':'Bibliographic Material','Finalidade':'Purpose','Sobre':'About','Sinopse':'Synopsis','Acesso':'Access','Abrir PDF ↗':'Open PDF ↗','Contato':'Contact','Fechar':'Close','↺ Usar o tema do site':'↺ Use the site theme'};
 const SKIP='script,style,noscript,select,.edit-toolbar,.edit-panel,.edit-hint,.draft-indicator,.image-modal,.align-toolbar,#langEditor,.search-results,.theme-pop,.nav-lang-li,.video-clone,.link-btn,.remove-btn,.resize-btn,#siteLoader';
 const editing=()=>body.classList.contains('edit-mode');
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}};
@@ -2921,6 +3002,40 @@ document.addEventListener("click",e=>{if(!nav.classList.contains("open"))return;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open"))close()});
 window.addEventListener("orientationchange",close);
 nav.addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(sync,0)});
+})();
+</script>
+<script id="ordenacao-filmes-js">
+(function(){
+const grid=document.querySelector('.films-grid'),sel=document.getElementById('filmSort'),label=document.querySelector('.film-sort label');
+if(!grid||!sel)return;
+const order=new Map();let next=0,queued=false;
+const num=(c,q,re)=>{const e=c.querySelector(q),m=e&&e.textContent.match(re);return m?+m[0]:0};
+function sort(){
+  queued=false;
+  const cards=[...grid.querySelectorAll(':scope > .film-card')];
+  cards.forEach(c=>{if(!order.has(c))order.set(c,next++);const d=c.querySelector('.film-duration');if(d)d.classList.toggle('sem-duracao',!num(c,'.dur-value',/\d+/))});
+  // não move os cartões enquanto um texto está sendo digitado
+  if(grid.contains(document.activeElement)&&document.activeElement.isContentEditable)return;
+  const year=c=>num(c,'.film-meta',/(19|20)\d\d/)||9999,age=(a,b)=>year(a)-year(b)||order.get(a)-order.get(b),mode=sel.value;
+  const sorted=[...cards].sort((a,b)=>{
+    if(mode==='old')return age(a,b);
+    if(mode==='new')return age(b,a);
+    const x=num(a,'.dur-value',/\d+/),y=num(b,'.dur-value',/\d+/);
+    if(!x||!y)return !x-!y||age(a,b);
+    return (mode==='short'?x-y:y-x)||age(a,b);
+  });
+  if(sorted.some((c,i)=>c!==cards[i]))sorted.forEach(c=>grid.appendChild(c));
+}
+const later=()=>{if(!queued){queued=true;requestAnimationFrame(sort)}};
+function options(){
+  const en=label.textContent.trim().startsWith('Sort'),t=en?['Oldest','Newest','Shortest','Longest']:['Mais antigo','Mais recente','Mais curto','Mais longo'];
+  [...sel.options].forEach((o,i)=>o.textContent=t[i]);
+}
+sel.addEventListener('change',sort);
+grid.addEventListener('focusout',()=>setTimeout(later,0));
+new MutationObserver(later).observe(grid,{childList:true,subtree:true,characterData:true});
+new MutationObserver(options).observe(label,{childList:true,subtree:true,characterData:true});
+options();later();
 })();
 </script>
 </body>
