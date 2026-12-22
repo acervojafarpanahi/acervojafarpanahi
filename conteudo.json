@@ -715,12 +715,13 @@
     "papel": "Bright",
     "grafite": "Dark"
   },
-  "access-unavailable-text": "Atualmente, esse filme não está disponível em nenhuma plataforma.",
+  "access-unavailable-text": "Atualmente, este filme não está disponível em nenhuma plataforma.",
   "__link__film1-access": "#indisponivel",
   "__link__film2-access": "#indisponivel",
   "__link__film3-access": "#indisponivel",
   "__link__film4-access": "#indisponivel",
   "__link__film5-access": "#indisponivel",
   "__link__film8-access": "#indisponivel",
-  "__link__film_mxw0zz97_ipnl-access": "#indisponivel"
+  "__link__film_mxw0zz97_ipnl-access": "#indisponivel",
+  "film-letterboxd-label": "Letterboxd"
 }
