@@ -75,7 +75,7 @@
   "film8-synopsis": "Curta-metragem sobre o terremoto que atingiu a região de Ardekoul.",
   "film9-synopsis": "<div><span style=\"font-size: 13.44px;\">Várias mulheres à margem da sociedade tentam sobreviver em meio a um Irã contemporâneo que constantemente as oprime.</span></div>",
   "film10-synopsis": "<div><span style=\"font-size: 13.44px;\">Hussein é um entregador de pizza que testemunha diariamente as desigualdades sociais do Irã contemporâneo.&nbsp;</span></div>",
-  "film_mxw0pdla_rxc9-synopsis": "Durante uma partida de futebol da Copa do Mundo de 2006, várias jovens tentam entrar no estádio para torcer para a seleção iraniana, mas são barradas e detidas pelos guardas.",
+  "film_mxw0pdla_rxc9-synopsis": "Durante uma partida de futebol das eliminatórias da Copa do Mundo de 2006, várias jovens tentam entrar no estádio para torcer para a seleção iraniana, mas são barradas e detidas pelos guardas.",
   "film5-title": "O Exame Final/Akharin Emtehan",
   "film5-meta": "1992 · Direção: Jafar Panahi",
   "film6-title": "O Balão Branco/Badkonak-e sefid",
@@ -720,7 +720,11 @@
     "3 Faces/Se rokh": "3 Faces/Se rokh",
     "Life/Shahed": "Life/Shahed",
     "Sem Ursos/Khers nist": "No Bears/Khers nist",
-    "Foi Apenas Um Acidente/Yek tasadof-e sadeh": "It Was Just An Accident/Yek tasadof-e sadeh"
+    "Foi Apenas Um Acidente/Yek tasadof-e sadeh": "It Was Just An Accident/Yek tasadof-e sadeh",
+    "ABNT": "ABNT",
+    "APA": "APA",
+    "Chicago": "Chicago",
+    "Durante uma partida de futebol das eliminatórias da Copa do Mundo de 2006, várias jovens tentam entrar no estádio para torcer para a seleção iraniana, mas são barradas e detidas pelos guardas.": "During a 2006 World Cup qualifying soccer match, several young women attempt to enter the stadium to cheer for the Iranian national team, but they are stopped and detained by guards."
   },
   "__nav_gap__": "12",
   "__align__bibliografia-o-circulo-label": "center",
@@ -818,5 +822,7 @@
   "film_mxw117lm_yr1m-duration": "19",
   "film_mxw118k2_ie23-duration": "18",
   "film_mxw119eu_sdt6-duration": "107",
-  "film_mxw11aak_eduu-duration": "104"
+  "film_mxw11aak_eduu-duration": "104",
+  "cite-subtitulo": "acervo digital",
+  "__link__film8-letterboxd": "https://letterboxd.com/film/ardekoul-1997/"
 }
