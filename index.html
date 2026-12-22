@@ -645,6 +645,12 @@ footer{padding:2rem 0 calc(5.5rem + env(safe-area-inset-bottom,0px))}
 .contact-box p{text-align:center}
 .footer-contact .add-row{margin-top:.9rem}
 }
+/* botão de seta interno removido: a barrinha lateral abre e fecha a barra */
+#timelineToggle{display:none}
+body.tl-collapsed .timeline-head{padding-top:4px}
+/* alinhamento do texto da finalidade */
+#finalidade .purpose-box{text-align:var(--purpose-align,var(--text-align))}
+#finalidade .purpose-item p *{text-align:inherit!important}
 </style>
 </head>
 <body class="tl-collapsed">
@@ -1135,6 +1141,7 @@ footer{padding:2rem 0 calc(5.5rem + env(safe-area-inset-bottom,0px))}
 <div class="color-row"><span>Tamanho do texto</span><input type="range" class="poster-range" id="fontScaleRange" min="80" max="130" step="5" value="100" /><b id="fontScaleVal" style="font-size:12px;color:var(--text);min-width:40px;text-align:right">100%</b><button type="button" class="mini-reset" id="fontScaleReset" title="Voltar ao padrão">↺</button></div>
 </details>
 <div class="color-row"><span>Abas da barra lateral</span><select id="tabsOrientSelect"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></div>
+<div class="color-row"><span style="flex:1;">Alinhamento do texto da finalidade</span><select id="purposeAlignSelect"><option value="">Padrão do site</option><option value="left">Esquerda</option><option value="center">Centralizado</option><option value="right">Direita</option><option value="justify">Justificado</option></select></div>
 <div class="color-row"><span style="flex:1;">Alinhamento padrão</span><select id="textAlignSelect"><option value="left">Esquerda</option><option value="center">Centralizado</option><option value="right">Direita</option><option value="justify">Justificado</option></select></div>
 </div>
 <div id="imageModal" class="image-modal"><div class="image-modal-content">
@@ -1399,7 +1406,8 @@ function applySbWidth(v){const n=parseInt(v,10);if(n>=3&&n<=14)document.document
 function applyFont(id){const r=document.documentElement.style;if(id&&id!=="times"&&FONTS[id]){ensureFont(id);r.setProperty("--font",FONTS[id].stack)}else r.removeProperty("--font")}
 function applyFontScale(v){const n=parseInt(v,10);if(n>=70&&n<=140&&n!==100)document.documentElement.style.setProperty("--font-scale",String(n/100));else document.documentElement.style.removeProperty("--font-scale")}
 function applyH1Line(w,h){const r=document.documentElement.style;const nw=parseInt(w,10),nh=parseInt(h,10);if(nw>=0&&nw<=400)r.setProperty("--h1-line-w",nw+"px");else r.removeProperty("--h1-line-w");if(nh>=1&&nh<=10)r.setProperty("--h1-line-h",nh+"px");else r.removeProperty("--h1-line-h")}
-function applyLayoutSettings(p,l){const g=k=>(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);applyPosterWidth(g(POSTER_KEY));applyTabsOrient(g(TABS_KEY));applyH1Line(g(H1W_KEY),g(H1H_KEY));applyFont(g(FONT_KEY));applyFontScale(g(FSCALE_KEY));applySbWidth(g(SBW_KEY));applyNavOrder(g(NAV_ORDER_KEY));applyNavOffsets(g(NAV_OFFSETS_KEY));applyNavStyle(g(NAVGAP_KEY),g(NAVSCALE_KEY))}
+function applyPurposeAlign(v){const r=document.documentElement.style;const ok=["left","center","right","justify"].includes(v);if(ok)r.setProperty("--purpose-align",v);else r.removeProperty("--purpose-align");const s=document.getElementById("purposeAlignSelect");if(s)s.value=ok?v:""}
+function applyLayoutSettings(p,l){const g=k=>(isEditor&&l[k]!==undefined)?l[k]:(p&&p[k]);applyPurposeAlign(g("__purpose_align__"));applyPosterWidth(g(POSTER_KEY));applyTabsOrient(g(TABS_KEY));applyH1Line(g(H1W_KEY),g(H1H_KEY));applyFont(g(FONT_KEY));applyFontScale(g(FSCALE_KEY));applySbWidth(g(SBW_KEY));applyNavOrder(g(NAV_ORDER_KEY));applyNavOffsets(g(NAV_OFFSETS_KEY));applyNavStyle(g(NAVGAP_KEY),g(NAVSCALE_KEY))}
 function applyAlign(v){document.documentElement.style.setProperty("--text-align",v)}
 function getMergedList(pa,la){const m=new Map();(pa||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x)});if(isEditor)(la||[]).forEach(x=>{if(x&&x.id)m.set(x.id,x)});return Array.from(m.values())}
 function getMergedSet(pa,la){const s=new Set();(pa||[]).forEach(x=>s.add(x));if(isEditor)(la||[]).forEach(x=>s.add(x));return s}
@@ -2577,6 +2585,13 @@ COLOR_SETTINGS.forEach(cs=>{
   const onPick=()=>{applyColorSetting(cs,inp.value);commit(inp.value)};
   inp.addEventListener("input",onPick);inp.addEventListener("change",onPick);
   if(rst)rst.addEventListener("click",()=>{applyColorSetting(cs,"");inp.value=cs.def;commit("")});
+});
+document.getElementById("purposeAlignSelect").addEventListener("change",e=>{
+  const v=e.target.value;applyPurposeAlign(v);commitSetting("__purpose_align__",v,"");
+  // vale para a caixa inteira: limpa alinhamentos individuais dos parágrafos
+  const ed=loadEdits(),pub=window.__published||{};
+  document.querySelectorAll("#finalidade .purpose-item [data-key]").forEach(el=>{const k=ALIGN_PREFIX+el.dataset.key;el.style.textAlign="";if(pub[k]!==undefined)ed[k]="";else delete ed[k]});
+  saveEdits(ed);updateIndicator(pub,ed);
 });
 const alignSelect=document.getElementById("textAlignSelect");
 alignSelect.addEventListener("change",()=>{applyAlign(alignSelect.value);const ed=loadEdits();ed[ALIGN_KEY]=alignSelect.value;saveEdits(ed);updateIndicator(window.__published||{},ed)});
