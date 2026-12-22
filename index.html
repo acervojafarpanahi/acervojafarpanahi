@@ -619,6 +619,33 @@ main,section,footer{overflow-x:clip;max-width:100%}
 .home-photo .caption *:not(a){width:auto!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-indent:0!important;position:static!important;text-align:left!important;white-space:normal!important}
 }
 </style>
+<style id="ajustes-v4">
+/* ===== Caixas das abas da barra lateral (cores editáveis no menu Editar) ===== */
+.side-tab{background:var(--tab-bg,transparent);color:var(--tab-text,var(--muted));border-color:var(--tab-border,var(--border))}
+.side-tab:hover{background:var(--tab-bg,var(--bg));color:var(--tab-text,var(--text));filter:brightness(.96)}
+.side-tab.active{background:var(--tab-active-bg,var(--primary));color:var(--tab-active-text,var(--film-link-text));border-color:var(--tab-active-bg,var(--primary))}
+/* ===== Barrinha lateral: fecha quando aberta, abre quando fechada ===== */
+.timeline-edge{transition:left .3s ease,background .2s,color .2s}
+body.tl-collapsed .timeline-edge{display:flex;left:44px}
+body.tl-collapsed .timeline-edge svg{transform:rotate(180deg)}
+@media (max-width:900px),(max-width:1100px) and (pointer:coarse),(max-height:500px) and (pointer:coarse){
+body.tl-collapsed .timeline-edge{left:calc(36px + env(safe-area-inset-left,0px));width:18px}
+body.nav-open.tl-collapsed .timeline-edge{opacity:0;pointer-events:none}
+}
+/* ===== Rodapé e contato em celular ===== */
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+footer{padding:2rem 0 calc(5.5rem + env(safe-area-inset-bottom,0px))}
+.footer-inner{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:1.6rem;text-align:center}
+.footer-contact{order:1;flex:0 0 auto;width:100%;max-width:360px;align-items:stretch;text-align:center}
+.footer-copy{order:2;flex:0 0 auto;width:100%!important;height:auto!important;min-height:0;max-height:none!important;margin:0!important;transform:none!important;padding-top:1.4rem;border-top:1px solid var(--border);text-align:center;font-size:.85rem;line-height:1.55}
+.contact-heading{display:flex;align-items:center;gap:.8rem;width:100%;margin:0 0 .9rem;padding:0;background:none;border:0;border-radius:0;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+.contact-heading::before,.contact-heading::after{content:"";flex:1;height:1px;background:var(--border)}
+.contact-list{align-items:stretch;gap:.6rem;margin:0}
+.contact-box{width:100%!important;min-width:0;height:auto!important;max-height:none!important;margin:0;padding:.75rem 1rem;transform:none!important;text-align:center;overflow-wrap:anywhere}
+.contact-box p{text-align:center}
+.footer-contact .add-row{margin-top:.9rem}
+}
+</style>
 </head>
 <body class="tl-collapsed">
 <div id="siteLoader" role="status" aria-label="Carregando o site"><div class="loader-ring"></div></div>
@@ -1071,6 +1098,13 @@ main,section,footer{overflow-x:clip;max-width:100%}
 <div class="color-row"><span>Largura da linha do título</span><input type="range" class="poster-range" id="h1LineWRange" min="0" max="400" step="4" value="72" /><b id="h1LineWVal" style="font-size:12px;color:var(--text);min-width:34px;text-align:right">72</b><button type="button" class="mini-reset" id="h1LineWReset" title="Voltar ao padrão">↺</button></div>
 <div class="color-row"><span>Espessura da linha do título</span><input type="range" class="poster-range" id="h1LineHRange" min="1" max="10" step="1" value="1" /><b id="h1LineHVal" style="font-size:12px;color:var(--text);min-width:34px;text-align:right">1</b><button type="button" class="mini-reset" id="h1LineHReset" title="Voltar ao padrão">↺</button></div>
 </details>
+<details class="panel-group"><summary>🗂️ Caixas das abas da barra lateral</summary>
+<div class="color-row"><input type="color" id="tabBgPicker" value="#f0ebdf" /><span>Fundo das abas</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><input type="color" id="tabTextPicker" value="#4a463f" /><span>Texto das abas</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><input type="color" id="tabBorderPicker" value="#d3cbb9" /><span>Borda das abas</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><input type="color" id="tabActiveBgPicker" value="#8c2f39" /><span>Fundo da aba selecionada</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+<div class="color-row"><input type="color" id="tabActiveTextPicker" value="#0f172a" /><span>Texto da aba selecionada</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
+</details>
 <details class="panel-group"><summary>🕒 Cores da linha do tempo</summary>
 <div class="color-row"><input type="color" id="tlLinePicker" value="#334155" /><span>Linha vertical</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
 <div class="color-row"><input type="color" id="tlDotPicker" value="#38bdf8" /><span>Marcadores (bolinhas)</span><button type="button" class="mini-reset" title="Voltar ao padrão">↺</button></div>
@@ -1226,6 +1260,11 @@ const FONTS={
 const H1W_KEY="__h1_line_width__";
 const H1H_KEY="__h1_line_height__";
 const COLOR_SETTINGS=[
+  {key:"__tab_bg_color__",id:"tabBgPicker",def:"#f0ebdf",names:["--tab-bg"],vars:c=>({"--tab-bg":c})},
+  {key:"__tab_text_color__",id:"tabTextPicker",def:"#4a463f",names:["--tab-text"],vars:c=>({"--tab-text":c})},
+  {key:"__tab_border_color__",id:"tabBorderPicker",def:"#d3cbb9",names:["--tab-border"],vars:c=>({"--tab-border":c})},
+  {key:"__tab_active_bg_color__",id:"tabActiveBgPicker",def:"#8c2f39",names:["--tab-active-bg"],vars:c=>({"--tab-active-bg":c})},
+  {key:"__tab_active_text_color__",id:"tabActiveTextPicker",def:"#0f172a",names:["--tab-active-text"],vars:c=>({"--tab-active-text":c})},
   {key:"__divider_color__",id:"dividerPicker",def:"#38bdf8",names:["--divider","--divider-glow"],vars:c=>{const[r,g,b]=hexToRgb(c);return{"--divider":c,"--divider-glow":"rgba("+r+","+g+","+b+",.45)"}}},
   {key:"__box_color__",id:"boxPicker",def:"#1e293b",names:["--box"],vars:c=>({"--box":c})},
   {key:"__side_box_color__",id:"sideBoxPicker",def:"#0f172a",names:["--side-box"],vars:c=>({"--side-box":c})},
@@ -1814,6 +1853,8 @@ function setTimelineCollapsed(collapsed){
   document.body.classList.toggle("tl-open",!collapsed);
   const btn=document.getElementById("timelineToggle");
   if(btn){btn.textContent=collapsed?"▶":"◀";btn.title=collapsed?"Expandir painel":"Recolher painel"}
+  const edge=document.getElementById("timelineEdge");
+  if(edge){const t=collapsed?"Abrir barra lateral":"Fechar barra lateral";edge.title=t;edge.setAttribute("aria-label",t);edge.setAttribute("aria-expanded",String(!collapsed))}
   try{localStorage.setItem("panahi-timeline-collapsed",collapsed?"1":"0")}catch(e){}
 }
 function initTimelineCollapse(){
@@ -2693,7 +2734,7 @@ const menuBtn=document.getElementById("menuBtn");const navLinks=document.getElem
 menuBtn.addEventListener("click",()=>navLinks.classList.toggle("open"));
 document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
 document.getElementById("timelineToggle").addEventListener("click",e=>{e.stopPropagation();setTimelineCollapsed(!document.body.classList.contains("tl-collapsed"))});
-document.getElementById("timelineEdge").addEventListener("click",e=>{e.stopPropagation();setTimelineCollapsed(true)});
+document.getElementById("timelineEdge").addEventListener("click",e=>{e.stopPropagation();setTimelineCollapsed(!document.body.classList.contains("tl-collapsed"))});
 // Clicar fora da barra lateral aberta fecha a barra (desativado no modo de edição, para não atrapalhar a edição).
 document.addEventListener("click",e=>{
   const b=document.body;
