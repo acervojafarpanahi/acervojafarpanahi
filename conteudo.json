@@ -137,7 +137,7 @@
     "width": "208px",
     "height": "316px"
   },
-  "films-subtitle": "Filmes em que Panahi desempenhou o papel de diretor. Estão incluídos curtas e longas-metragens.&nbsp;<br><div style=\"\">O botão \"Acesso\" indica onde os filmes podem ser assistidos por meio de plataformas oficiais.<br>Os pôsteres exibidos têm finalidade estritamente catalográfica e informativa, permanecendo os direitos reservados às respectivas produtoras e distribuidoras.<span style=\"color: rgb(197, 205, 214);\"></span></div><div style=\"color: rgb(208, 22, 22);\"></div><div></div>",
+  "films-subtitle": "Filmes em que Panahi desempenhou o papel de diretor. Estão incluídos curtas e longas-metragens.&nbsp;<div><br><div style=\"\">O botão \"Acesso\" indica onde os filmes podem ser assistidos por meio de plataformas oficiais.</div><div style=\"\"><br>Os pôsteres exibidos têm finalidade estritamente catalográfica e informativa, permanecendo os direitos reservados às respectivas produtoras e distribuidoras.<span style=\"color: rgb(197, 205, 214);\"></span></div><div style=\"color: rgb(208, 22, 22);\"></div><div></div></div>",
   "films-title": "Filmes",
   "sobre-title": "SOBRE",
   "biblio-subtitle": "Levantamentos de documentos importantes e que podem auxiliar na compreensão de suas obras e de sua trajetória.<br>",
@@ -497,7 +497,7 @@
   "__film_lb_color__": "",
   "__film_ac_color__": "",
   "__film_link_text_color__": "",
-  "bibliography-topics-subtitle": "<div>Textos selecionados por temas e por filmes. É possível conferir o título, o nome dos autores e das autoras, o ano de publicação e os links para as fontes originais.</div>",
+  "bibliography-topics-subtitle": "<div>Textos selecionados por temas e por filmes. É possível conferir o título, o nome dos autores e das autoras, o ano de publicação e os links para as fontes originais.</div><div><br></div><div>Ao pesquisar sobre alguns filmes, não encontrei muitas produções sobre eles (em alguns casos, não encontrei qualquer produção). Caso confira alguma seção e veja que não há nada, vale a pena conferir na seção \"Textos gerais\", onde estão incluídos textos que se debruçam sobre mais de um filme.</div>",
   "nav-finalidade": "Finalidade",
   "finalidade-title": "Finalidade deste site",
   "finalidade-p1": "<div style=\"font-size: 13.12px; font-style: normal; text-align: left;\">Este acervo surge da ideia de que não valia a pena manter aquilo que tenho apenas comigo. Há alguns anos venho pesquisando sobre o Panahi, e acredito que parte importante da pesquisa é poder transformar as informações em algo público.&nbsp;<br><br>O site foi desenvolvido exclusivamente para fins acadêmicos, educacionais e de pesquisa.<br></div>",
@@ -727,7 +727,8 @@
     "Durante uma partida de futebol das eliminatórias da Copa do Mundo de 2006, várias jovens tentam entrar no estádio para torcer para a seleção iraniana, mas são barradas e detidas pelos guardas.": "During a 2006 World Cup qualifying soccer match, several young women attempt to enter the stadium to cheer for the Iranian national team, but they are stopped and detained by guards.",
     "Textos selecionados por temas e por filmes. É possível conferir o título, o nome dos autores e das autoras, o ano de publicação e os links para as fontes originais.": "Texts selected by theme and by film. The title, the names of the authors, the year of publication, and links to the original sources are available.",
     "Projeto independente, sem fins lucrativos. Conteúdo autoral sob licença CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br); imagens e materiais de terceiros pertencem aos respectivos detentores.": "Independent, non-profit project. Original content is licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br); images and third-party materials belong to their respective owners.",
-    "Nota de transparência: foram utilizadas ferramentas de inteligência artificial (Claude e DeepSeek) para a programação e para a estruturação do site.": "Transparency note: artificial intelligence tools (Claude and DeepSeek) were used for the programming and structuring of the website."
+    "Nota de transparência: foram utilizadas ferramentas de inteligência artificial (Claude e DeepSeek) para a programação e para a estruturação do site.": "Transparency note: artificial intelligence tools (Claude and DeepSeek) were used for the programming and structuring of the website.",
+    "Ao pesquisar sobre alguns filmes, não encontrei muitas produções sobre eles (em alguns casos, não encontrei qualquer produção). Caso confira alguma seção e veja que não há nada, vale a pena conferir na seção \"Textos gerais\", onde estão incluídos textos que se debruçam sobre mais de um filme.": "When researching some of the films, I could not find many articles about them (in some cases, I could not find any). If you check a section and notice that there is nothing available, it is worth checking the section \"General Articles\", in which I included articles that analyze more than one film."
   },
   "__nav_gap__": "12",
   "__align__bibliografia-o-circulo-label": "center",
@@ -827,5 +828,8 @@
   "film_mxw119eu_sdt6-duration": "107",
   "film_mxw11aak_eduu-duration": "104",
   "cite-subtitulo": "acervo digital",
-  "__link__film8-letterboxd": "https://letterboxd.com/film/ardekoul-1997/"
+  "__link__film8-letterboxd": "https://letterboxd.com/film/ardekoul-1997/",
+  "__fontsize__bibliography-topics-subtitle": "16px",
+  "__align__bibliography-topics-subtitle": "center",
+  "__fontsize__films-subtitle": "16px"
 }
